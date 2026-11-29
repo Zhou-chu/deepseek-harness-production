@@ -194,6 +194,8 @@ def main():
     home = stage / 'home'
     manifest = json.loads(archive.read_text(encoding='utf-8-sig'))
     target = manifest['id']
+    if not isinstance(target, str) or not re.fullmatch(r'session-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}', target):
+        raise ValueError('Invalid archive session identifier')
     original = next((home / 'sessions').glob(f'*/{target}/session.v4.jsonl.zstd')).stat()
     assert original.st_mtime_ns // 1_000_000 == manifest['modifiedSourceMs'] and original.st_size == manifest['compressedSourceBytes']
     env = {k: v for k, v in os.environ.items() if not re.search(r'^(DSH_|HCP_|MNEMON_|THOUGHTDAG_|NODE_|.*_PROXY$)|TOKEN|SECRET|PASSWORD|API_?KEY', k, re.I)}
