@@ -1,5 +1,6 @@
 import { request, chromium } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
+import { requestMetrics } from './request-metrics.mjs'
 
 export const fixtureId = 'session-00000000-0000-4000-8000-000000000041'
 
@@ -30,7 +31,9 @@ export async function inspectHistory({ origin, token, sid, requireRecent, edge =
     const pageRequests = new Map()
     const pending = new Map()
     const idleStreams = new Set()
+    const metrics = requestMetrics(origin)
     page.on('request', req => {
+      metrics.start(req, performance.now())
       const url = new URL(req.url())
       const path = url.pathname
       if (url.origin === origin) pending.set(req, { path: path.startsWith('/api/') ? path : req.resourceType(),
@@ -49,6 +52,7 @@ export async function inspectHistory({ origin, token, sid, requireRecent, edge =
       } catch {}
     })
     page.on('response', response => {
+      metrics.headers(response.request())
       const entry = pageRequests.get(response.request())
       if (!entry) return
       entry.httpStatus = response.status()
@@ -68,11 +72,13 @@ export async function inspectHistory({ origin, token, sid, requireRecent, edge =
       }
     })
     page.on('requestfailed', req => {
+      metrics.finish(req, performance.now(), true)
       pending.delete(req)
       const entry = pageRequests.get(req)
       if (entry) entry.failed = true
     })
     page.on('requestfinished', req => {
+      metrics.finish(req, performance.now())
       pending.delete(req)
       const stat = requests.get(req)
       if (stat) list.push({ cursor: stat.cursor, ms: Math.round(performance.now() - stat.ms) })
@@ -112,7 +118,7 @@ export async function inspectHistory({ origin, token, sid, requireRecent, edge =
       }))
       const stats = list.map(({ cursor, ms }) => ({ recent: cursor === 'sidebar:recent', ms }))
       const pendingStats = [...pending.values()].filter(({ path }) => ['/api/session/list','/api/session/page','/api/session/events'].includes(path)).map(({path,started}) => ({path,ms:Math.round(performance.now()-started)}))
-      throw new Error('Sidebar session unavailable ' + JSON.stringify({ counts, list: stats, pending: pendingStats }))
+      throw new Error('Sidebar session unavailable ' + JSON.stringify({ counts, list: stats, pending: pendingStats, network: metrics.snapshot(performance.now()) }))
     }
     const sidebarMs = Math.round(performance.now() - start)
     const clicked = performance.now()
@@ -148,7 +154,7 @@ export async function inspectHistory({ origin, token, sid, requireRecent, edge =
         const selected = await row.getAttribute('aria-selected', { timeout: 500 }).catch(() => null)
         throw new Error('History page did not append ' + JSON.stringify({ page: i + 1, previous: snapshots.at(-1).nodes,
           nodes: await seats.count(), state, selected, requests: [...pageRequests.values()].slice(-8),
-          pending: [...pending.values()].slice(0, 16).map(({ path, started }) => ({ path, ms: Math.round(performance.now() - started) })) }))
+          network: metrics.snapshot(performance.now()), pending: [...pending.values()].slice(0, 16).map(({ path, started }) => ({ path, ms: Math.round(performance.now() - started) })) }))
       }
       snapshots.push(await snapshot())
     }
@@ -177,7 +183,7 @@ export async function inspectHistory({ origin, token, sid, requireRecent, edge =
       expect([...idleStreams], 'An unopened plugin panel does not occupy an HTTP stream').toEqual([])
     }
     expect(list.length).toBeGreaterThan(0)
-    return { sidebarMs, openMs, list, timing, historyPages: snapshots, olderRanges: olderRanges.length,
+    return { sidebarMs, openMs, list, timing, network: metrics.snapshot(performance.now()), historyPages: snapshots, olderRanges: olderRanges.length,
       pageRequests: [...pageRequests.values()].filter(entry => entry.before !== null) }
   } finally {
     if (browser) await browser.close()
