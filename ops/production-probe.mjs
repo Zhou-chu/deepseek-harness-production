@@ -75,7 +75,7 @@ if (mode === 'idle') {
   proof = { replayLimitMiB: 256, archivePages: 2, browser: null }
   if (mode === 'browser' || mode === 'history') {
     proof.browser = await inspectHistory({ origin, token, sid, edge: true, requireRecent: mode === 'browser',
-      step: name => { phase = name } }, expect)
+      step: name => { phase = name }, onDiagnostic: data => console.error('production-probe-diagnostic ' + JSON.stringify(data)) }, expect)
   }
   phase = 'plugin-inventory'
   const inventoryStart = performance.now()

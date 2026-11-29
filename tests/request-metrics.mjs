@@ -44,3 +44,20 @@ export function requestMetrics(origin) {
     },
   }
 }
+
+// Keep only aggregate timing and result shape. Never include addresses, URLs,
+// cursor/sequence values, response text or arbitrary server error strings.
+export function historyRequestSummary(entries, now) {
+  const paths = ['/api/session/page', '/api/session/events']
+  return Array.from(entries).filter(row => paths.includes(row.path)).slice(-8).map(row => {
+    const data = { kind: row.path.endsWith('/page') ? 'page' : 'events', older: Number.isInteger(row.before),
+      elapsedMs: duration(row.requested, now) }
+    for (const key of ['httpStatus', 'responseMs', 'serverMs', 'queuedMs', 'totalMs', 'records']) {
+      if (Number.isFinite(row[key]) && row[key] >= 0) data[key] = Math.round(row[key])
+    }
+    for (const key of ['ok', 'hasMore', 'failed']) {
+      if (typeof row[key] === 'boolean') data[key] = row[key]
+    }
+    return data
+  })
+}
