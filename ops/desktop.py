@@ -212,6 +212,8 @@ def promote(run_id, commit, plans):
         probe('idle')
     except subprocess.SubprocessError:
         return {'phase': 'deferred', 'isolation': qualification, 'commit': commit}
+    if api('git/ref/heads/main')['object']['sha'] != commit:
+        return {'phase': 'deferred', 'isolation': qualification, 'commit': commit}
     snapshot = OPS / 'backups' / str(run_id)
     snapshot.mkdir(parents=True, exist_ok=True)
     write(snapshot / 'files.json', [{'path': key, 'previousSha256': sha(before) if before is not None else None,
@@ -229,10 +231,20 @@ def promote(run_id, commit, plans):
         manage('Start')
         production = probe('browser')
         return {'phase': 'deployed', 'files': len(changed), 'isolation': qualification, 'qualification': production}
-    except BaseException:
+    except BaseException as error:
+        details = {'kind': type(error).__name__}
+        if isinstance(error, subprocess.CalledProcessError) and error.stderr:
+            lines = error.stderr.decode(errors='replace').splitlines()
+            phases = [line for line in lines if line.startswith('ExpectError: ') or line.startswith('TimeoutError: ')]
+            if phases:
+                details['browserPhase'] = phases[0][:900]
+        try:
+            write(snapshot / 'acceptance-failure.json', details)
+        except OSError:
+            pass
         restored = restore(snapshot)
         report(commit, 'browser', 'rolled-back')
-        return {'phase': 'rolled-back', 'qualification': restored}
+        return {'phase': 'rolled-back', 'qualification': restored, 'failure': details}
 
 
 def poll():

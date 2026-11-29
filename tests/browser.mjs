@@ -90,9 +90,10 @@ export async function inspectHistory({ origin, token, sid, requireRecent, produc
       })) }
     })
     if (requireRecent) {
-      const recent = list.find(t => t.cursor === 'sidebar:recent')
-      expect(recent, 'The browser used the recent-session RPC').toBeDefined()
-      expect(recent.ms, 'Recent-session RPC duration in the browser ' + JSON.stringify(timing)).toBeLessThan(12000)
+      const recent = list.filter(t => t.cursor === 'sidebar:recent')
+      expect(recent.length, 'The browser used the recent-session RPC').toBeGreaterThan(0)
+      expect(Math.max(...recent.map(item => item.ms)), 'Recent-session RPC duration in the browser ' + JSON.stringify(timing)).toBeLessThan(12000)
+      expect(sidebarMs, 'GTEP is available in the sidebar after a cold navigation').toBeLessThan(35000)
     }
     expect(list.length).toBeGreaterThan(0)
     return { sidebarMs, openMs, list, timing, historyPages: snapshots, olderRanges: new Set(history).size }

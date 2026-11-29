@@ -71,7 +71,12 @@
     "src/preview.ts": "6fb2d673b3e66b280d3e6f3d678e65545ccce02fd2672a5acdf8e4f3c3543c31",
     "src/vite-env.d.ts": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5"
   },
-  "overlays": {},
+  "overlays": {
+    "dist/index.html": {
+      "sha256": "717ebd965d73f8d6df680e5172f17c8294f2aaa4b11708fc23a21a314eb6b99e",
+      "sourceSha256": "271698ef62d4cc9a10a5f0aa28d0f4f6cd5e16fe04734908c3eab477a8da0ec1"
+    }
+  },
   "package": "@deepseek-ai/dsh-web-frontend",
   "version": "0.2.2-rc.5"
 }
