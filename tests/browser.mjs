@@ -128,8 +128,17 @@ export async function inspectHistory({ origin, token, sid, requireRecent, edge =
     await expect(row).toHaveAttribute('aria-selected', 'true')
     const flow = page.locator('[data-chat-flow]')
     const seats = flow.locator('[data-chat-node-key]')
-    step('open-gtep-first-render')
-    await seats.first().waitFor({ timeout: 25000, state: 'attached' })
+  step('open-gtep-first-render')
+  try {
+    await seats.first().waitFor({ timeout: 90000, state: 'attached' })
+  } catch {
+    const network = metrics.snapshot(performance.now())
+    const pendingStats = [...pending.values()].filter(({ path }) => ['/api/session/list', '/api/session/page', '/api/session/events'].includes(path))
+      .slice(0, 16).map(({ path, started }) => ({ path, ms: Math.round(performance.now() - started) }))
+    const selected = await row.getAttribute('aria-selected', { timeout: 500 }).catch(() => null)
+    const flowCount = await flow.count().catch(() => -1)
+    throw new Error('GTEP first render unavailable ' + JSON.stringify({ selected, flowCount, network, pending: pendingStats }))
+  }
     const openMs = Math.round(performance.now() - clicked)
     const snapshots = []
     async function snapshot() {

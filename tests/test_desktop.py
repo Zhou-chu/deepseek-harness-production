@@ -25,6 +25,10 @@ class DeploymentDiagnosticTests(unittest.TestCase):
         err = subprocess.CalledProcessError(1, ['node'], stderr=b'production-probe-failure {"phase":"plugin-inventory","name":"Error"}\n')
         self.assertEqual(failure_details('browser-acceptance', err)['probe'], {'phase':'plugin-inventory','name':'Error'})
 
+    def test_preserves_gtep_first_render_diagnostics(self):
+        err = subprocess.CalledProcessError(1, ['node'], stderr=b'Error: GTEP first render unavailable {"selected":"true","network":{},"pending":[]}\n')
+        self.assertIn('GTEP first render unavailable', failure_details('browser-acceptance', err)['browserPhase'])
+
     def test_omits_unstructured_stderr_and_secret_values(self):
         err = subprocess.CalledProcessError(2, ['node'], stderr=b'TimeoutError: unrelated private session text\n')
         self.assertEqual(failure_details('start-service', err), {'kind':'CalledProcessError','stage':'start-service','exitCode':2})
