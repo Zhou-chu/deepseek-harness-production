@@ -9,12 +9,14 @@ export async function launchToken(log) {
   return [...text.matchAll(/https?:\/\/[^\s/]+\/\?token=([A-Za-z0-9_-]+)/g)].at(-1)?.[1]
 }
 
-export async function inspectHistory({ origin, token, sid, requireRecent, edge = false }, expect) {
+export async function inspectHistory({ origin, token, sid, requireRecent, edge = false, step = () => {} }, expect) {
+  step('browser-authentication')
   const auth = await request.newContext({ baseURL: origin })
   let browser
   try {
     const login = await auth.get('/?token=' + encodeURIComponent(token), { timeout: 25000 })
     if (!login.ok()) throw new Error('Launch authentication failed')
+    step('browser-launch')
     browser = await chromium.launch(edge ? { channel: 'msedge' } : {})
     const context = await browser.newContext({ storageState: await auth.storageState() })
     const page = await context.newPage()
@@ -82,9 +84,12 @@ export async function inspectHistory({ origin, token, sid, requireRecent, edge =
       }
     })
     const start = performance.now()
+    step('browser-navigation')
     await page.goto(origin, { waitUntil: 'domcontentloaded', timeout: 35000 })
+    step('sidebar-header')
     await page.locator('[data-sidebar-workspace-header]').waitFor({ timeout: 40000 })
     const row = page.locator(`[data-row-key="session:${sid}"]`)
+    step('sidebar-gtep-row')
     await expect.poll(async () => {
       if (await row.count()) return true
       await page.evaluate(() => {
@@ -100,6 +105,7 @@ export async function inspectHistory({ origin, token, sid, requireRecent, edge =
     }, { timeout: 38000, message: 'GTEP row loaded through the sidebar' }).toBe(true)
     const sidebarMs = Math.round(performance.now() - start)
     const clicked = performance.now()
+    step('open-gtep')
     await row.click({ timeout: 12000 })
     await expect(row).toHaveAttribute('aria-selected', 'true')
     const flow = page.locator('[data-chat-flow]')
@@ -114,6 +120,7 @@ export async function inspectHistory({ origin, token, sid, requireRecent, edge =
     }
     snapshots.push(await snapshot())
     for (let i = 0; i < 3; i++) {
+      step(`history-page-${i + 1}`)
       const button = flow.locator('[data-chat-history="idle"] button:not(:disabled)')
       await button.waitFor({ timeout: 15000, state: 'attached' })
       const count = await seats.count()
@@ -133,6 +140,7 @@ export async function inspectHistory({ origin, token, sid, requireRecent, edge =
       snapshots.push(await snapshot())
     }
     const olderRanges = [...new Set(history)]
+    step('native-rendering')
     expect(olderRanges.length).toBeGreaterThanOrEqual(3)
     expect(olderRanges.every((before, i) => i === 0 || before < olderRanges[i - 1]),
       'Each history request moved further back').toBe(true)
@@ -148,6 +156,7 @@ export async function inspectHistory({ origin, token, sid, requireRecent, edge =
       })) }
     })
     if (requireRecent) {
+      step('sidebar-duration')
       const recent = list.filter(t => t.cursor === 'sidebar:recent')
       expect(recent.length, 'The browser used the recent-session RPC').toBeGreaterThan(0)
       expect(Math.max(...recent.map(item => item.ms)), 'Recent-session RPC duration in the browser ' + JSON.stringify(timing)).toBeLessThan(12000)

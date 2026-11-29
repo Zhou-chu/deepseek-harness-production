@@ -235,6 +235,13 @@ def promote(run_id, commit, plans):
         details = {'kind': type(error).__name__}
         if isinstance(error, subprocess.CalledProcessError) and error.stderr:
             lines = error.stderr.decode(errors='replace').splitlines()
+            diagnostic = next((line.removeprefix('production-probe-failure ') for line in lines
+                               if line.startswith('production-probe-failure ')), None)
+            if diagnostic is not None:
+                try:
+                    details['probe'] = json.loads(diagnostic)
+                except json.JSONDecodeError:
+                    pass
             phases = [line for line in lines if line.startswith(('ExpectError: ', 'TimeoutError: ', 'Error: History page did not append '))]
             if phases:
                 details['browserPhase'] = phases[0][:900]
