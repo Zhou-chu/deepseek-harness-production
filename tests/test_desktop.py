@@ -1,11 +1,36 @@
-import sys, unittest, subprocess, tempfile, importlib.util
+import sys, unittest, subprocess, tempfile, importlib.util, types
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'ops'))
 from desktop import failure_details
-spec = importlib.util.spec_from_file_location(
-    'profile_rehearsal', Path(__file__).resolve().parents[1] / 'ops' / 'profile-rehearsal.py')
-profile_rehearsal = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(profile_rehearsal)
+
+def load_profile_rehearsal():
+    fake = types.ModuleType('yaml')
+    class FakeLoader:
+        yaml_implicit_resolvers = {}
+        @classmethod
+        def add_implicit_resolver(cls, *args, **kwargs):
+            pass
+        @classmethod
+        def add_constructor(cls, *args, **kwargs):
+            pass
+    fake.SafeLoader = FakeLoader
+    fake.safe_dump = lambda *args, **kwargs: ''
+    fake.load = lambda *args, **kwargs: []
+    previous = sys.modules.get('yaml')
+    sys.modules['yaml'] = fake
+    try:
+        spec = importlib.util.spec_from_file_location(
+            'profile_rehearsal', Path(__file__).resolve().parents[1] / 'ops' / 'profile-rehearsal.py')
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module
+    finally:
+        if previous is None:
+            del sys.modules['yaml']
+        else:
+            sys.modules['yaml'] = previous
+
+profile_rehearsal = load_profile_rehearsal()
 
 class DeploymentDiagnosticTests(unittest.TestCase):
     def test_preserves_stage_exit_code_and_numeric_sidebar_metrics(self):
