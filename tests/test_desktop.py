@@ -1,7 +1,36 @@
-import sys, unittest, subprocess
+import sys, unittest, subprocess, tempfile, importlib.util, types
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'ops'))
 from desktop import failure_details
+
+def load_profile_rehearsal():
+    fake = types.ModuleType('yaml')
+    class FakeLoader:
+        yaml_implicit_resolvers = {}
+        @classmethod
+        def add_implicit_resolver(cls, *args, **kwargs):
+            pass
+        @classmethod
+        def add_constructor(cls, *args, **kwargs):
+            pass
+    fake.SafeLoader = FakeLoader
+    fake.safe_dump = lambda *args, **kwargs: ''
+    fake.load = lambda *args, **kwargs: []
+    previous = sys.modules.get('yaml')
+    sys.modules['yaml'] = fake
+    try:
+        spec = importlib.util.spec_from_file_location(
+            'profile_rehearsal', Path(__file__).resolve().parents[1] / 'ops' / 'profile-rehearsal.py')
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module
+    finally:
+        if previous is None:
+            del sys.modules['yaml']
+        else:
+            sys.modules['yaml'] = previous
+
+profile_rehearsal = load_profile_rehearsal()
 
 class DeploymentDiagnosticTests(unittest.TestCase):
     def test_preserves_stage_exit_code_and_numeric_sidebar_metrics(self):
@@ -29,6 +58,40 @@ class DeploymentDiagnosticTests(unittest.TestCase):
         err = subprocess.CalledProcessError(2, ['node'], stderr=b'TimeoutError: unrelated private session text\n')
         self.assertEqual(failure_details('start-service', err), {'kind':'CalledProcessError','stage':'start-service','exitCode':2})
         self.assertEqual(failure_details('replace-managed-files', OSError('private path')), {'kind':'OSError','stage':'replace-managed-files'})
+
+class QualificationBridgeTests(unittest.TestCase):
+    def test_stages_override_only_bridge_files(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            base = root / 'base'
+            code = base / 'source/home/.native-history/archive/plugin'
+            code.mkdir(parents=True)
+            source_prefix = (base / 'runtime/0.2.2-rc.5/node_modules/@deepseek-ai').as_uri() + '/'
+            (code / 'archive-bridge.mjs').write_text(
+                "import './archive-handoff.mjs'\n"
+                f"const prefix = '{source_prefix}'\n",
+                encoding='utf-8')
+            (base / 'source/home/.native-history/archive/manifest.json').write_text('{}', encoding='utf-8')
+            (base / 'source/home/.native-history/archive/0.zst').write_bytes(b'x')
+            stage = root / 'stage'
+            home = stage / 'home'
+            home.mkdir(parents=True)
+            runtime = stage / 'runtime'
+            (runtime / 'node_modules/@deepseek-ai').mkdir(parents=True)
+            overrides = stage / 'bridge-overrides'
+            overrides.mkdir()
+            (overrides / 'archive-handoff.mjs').write_text('export const value = 1\n', encoding='utf-8')
+            original = profile_rehearsal.BASE
+            profile_rehearsal.BASE = base
+            try:
+                bridge = profile_rehearsal.stage_bridge(
+                    home, runtime, base / 'source/home/.native-history/archive/manifest.json')
+            finally:
+                profile_rehearsal.BASE = original
+            staged = home / '.native-history/archive/plugin/archive-handoff.mjs'
+            self.assertTrue(staged.is_file())
+            self.assertTrue(bridge.is_file())
+            self.assertIn((runtime / 'node_modules/@deepseek-ai').as_uri(), bridge.read_text(encoding='utf-8'))
 
 if __name__ == '__main__':
     unittest.main()
