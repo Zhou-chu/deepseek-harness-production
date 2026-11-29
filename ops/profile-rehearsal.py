@@ -211,11 +211,16 @@ def stage_bridge(home, runtime, archive):
     modules = runtime / 'node_modules/@deepseek-ai'
     (dest / 'plugin').mkdir(exist_ok=True)
     prefix = (BASE / 'runtime/0.2.2-rc.5/node_modules/@deepseek-ai').as_uri() + '/'
-    for item in code.glob('*.mjs'):
-        candidate = home.parent / 'bridge-overrides' / item.name
-        source = candidate if candidate.is_file() else item
+    overrides = home.parent / 'bridge-overrides'
+    names = {item.name for item in code.glob('*.mjs')}
+    names.update(item.name for item in overrides.glob('*.mjs'))
+    for name in sorted(names):
+        candidate = overrides / name
+        source = candidate if candidate.is_file() else code / name
+        if not source.is_file():
+            continue
         text = source.read_text(encoding='utf-8').replace(prefix, modules.as_uri() + '/')
-        (dest / 'plugin' / item.name).write_text(text, encoding='utf-8')
+        (dest / 'plugin' / name).write_text(text, encoding='utf-8')
     return dest / 'plugin/archive-bridge.mjs'
 
 
