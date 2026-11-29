@@ -5,7 +5,7 @@
     "README.md": "280b316eeaab80cf833a61bc581596ec39aea5fe23e75fb9bae4274a587e1429",
     "README.zh.md": "0e38a3d7f6cecdd745075118c5a5c0403dddd29e2e0fbdc88e97e953229e1bdd",
     "lib/index.js": "4dbacd5d35857b9682a8a4cc46500a7f2594fbb642c0df66d693e0eeeef75a92",
-    "lib/plugin-meta-cache.mjs": "03de0ddc07b5fae96b5092c9d31b036c930d5728eae84e50bd201578b5c8d268",
+    "lib/plugin-meta-cache.mjs": "50301bea65bb55a956aa1f14a1e97633337b7939281a09cebc2dca1a6ae3e529",
     "lib/typert.host.d.ts": "5e2d26ee86d0fe170dac8cd3f5854e67bdea334c57f40a5766ace57b8304c17d",
     "lib/typert.host.js": "9f9553cde998132628af4152b6d29b43ac6a3a119bea19084e5ec1748215037c",
     "lib/typert.remote-client.d.ts": "7081d9de4fe1473cbae99a93558c10cebb1d3b4538581d157f334e8598211a00",
@@ -28,11 +28,11 @@
   },
   "overlays": {
     "lib/index.js": {
-      "sha256": "c740f94ea0946542a136386076ce63dc236840b892f47a54eabed2129a527553",
+      "sha256": "5752ba175b75b8c2577ca1b018f9e68ae92a60e3bc63095b0c2f3ea2b897888c",
       "sourceSha256": "4dbacd5d35857b9682a8a4cc46500a7f2594fbb642c0df66d693e0eeeef75a92"
     },
     "lib/plugin-meta-cache.mjs": {
-      "sha256": "03de0ddc07b5fae96b5092c9d31b036c930d5728eae84e50bd201578b5c8d268",
+      "sha256": "50301bea65bb55a956aa1f14a1e97633337b7939281a09cebc2dca1a6ae3e529",
       "sourceSha256": null
     }
   },

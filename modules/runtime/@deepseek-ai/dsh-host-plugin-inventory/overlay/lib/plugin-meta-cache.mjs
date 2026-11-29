@@ -44,7 +44,11 @@ export function createPluginMetaCache({ ttlMs = DEFAULT_TTL_MS, maxEntries = DEF
     const value = packages.metaOf(specifier, base)
     const size = sizeOf(value)
     if (size <= maxBytes) {
-      while (entries.size > 0 && (entries.size >= maxEntries || bytes + size > maxBytes)) remove(entries.keys().next().value)
+      for (;;) {
+        if (entries.size === 0) break
+        if (entries.size < maxEntries && bytes + size <= maxBytes) break
+        remove(entries.keys().next().value)
+      }
       entries.set(key, { at, value, bytes: size })
       bytes += size
     }
