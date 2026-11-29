@@ -200,8 +200,25 @@ def failure_details(stage, error):
     details['exitCode'] = error.returncode
     if stage != 'browser-acceptance' or not error.stderr:
         return details
+    lines = error.stderr.decode(errors='replace').splitlines()
+    probe_prefix = 'production-probe-failure '
+    allowed_phases = ('configuration', 'readiness', 'authentication', 'activity', 'replay-limit',
+        'latest-page-api', 'older-page-api', 'browser-authentication', 'browser-launch', 'browser-navigation',
+        'sidebar-header', 'sidebar-gtep-row', 'open-gtep', 'history-page-1', 'history-page-2',
+        'history-page-3', 'native-rendering', 'sidebar-duration', 'same-process')
+    for line in lines:
+        if not line.startswith(probe_prefix):
+            continue
+        try:
+            payload = json.loads(line[len(probe_prefix):])
+            if payload['phase'] in allowed_phases:
+                details['probe'] = {'phase': payload['phase'], **{key: payload[key] for key in ('name', 'code', 'cause')
+                    if isinstance(payload.get(key), str) and re.fullmatch(r'[a-zA-Z0-9_/-]{1,80}', payload[key])}}
+        except (TypeError, KeyError, ValueError, AttributeError):
+            pass
+        break
     prefix = 'Error: Sidebar session unavailable '
-    for line in error.stderr.decode(errors='replace').splitlines():
+    for line in lines:
         if not line.startswith(prefix):
             continue
         try:

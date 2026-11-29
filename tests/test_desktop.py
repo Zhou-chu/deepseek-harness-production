@@ -17,6 +17,10 @@ class DeploymentDiagnosticTests(unittest.TestCase):
         self.assertNotIn('private', result)
         self.assertIn('"recent":true', result)
 
+    def test_preserves_existing_probe_stage_without_raw_error_message(self):
+        err = subprocess.CalledProcessError(1, ['node'], stderr=b'production-probe-failure {"phase":"latest-page-api","name":"TypeError","cause":"ETIMEDOUT","message":"private session"}\n')
+        self.assertEqual(failure_details('browser-acceptance', err)['probe'], {'phase':'latest-page-api','name':'TypeError','cause':'ETIMEDOUT'})
+
     def test_omits_unstructured_stderr_and_secret_values(self):
         err = subprocess.CalledProcessError(2, ['node'], stderr=b'TimeoutError: unrelated private session text\n')
         self.assertEqual(failure_details('start-service', err), {'kind':'CalledProcessError','stage':'start-service','exitCode':2})
