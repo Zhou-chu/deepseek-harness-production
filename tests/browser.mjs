@@ -85,19 +85,30 @@ export async function inspectHistory({ origin, token, sid, requireRecent, edge =
     await page.goto(origin, { waitUntil: 'domcontentloaded', timeout: 35000 })
     await page.locator('[data-sidebar-workspace-header]').waitFor({ timeout: 40000 })
     const row = page.locator(`[data-row-key="session:${sid}"]`)
-    await expect.poll(async () => {
-      if (await row.count()) return true
-      await page.evaluate(() => {
-        const groups = [...document.querySelectorAll('[data-row-key^="workspace:"]')]
-        const candidates = groups.filter(n => /gtep/i.test(n.innerText + n.dataset.rowKey))
-        for (const group of candidates.length ? candidates : groups) {
-          if (group.getAttribute('aria-expanded') === 'false') group.click()
-          else [...document.querySelectorAll('button[data-row-key^="overflow:"][aria-expanded="false"]')]
-            .find(n => n.dataset.rowKey === 'overflow:' + group.dataset.rowKey.slice('workspace:'.length))?.click()
-        }
-      })
-      return false
-    }, { timeout: 38000, message: 'GTEP row loaded through the sidebar' }).toBe(true)
+    try {
+      await expect.poll(async () => {
+        if (await row.count()) return true
+        await page.evaluate(() => {
+          const groups = [...document.querySelectorAll('[data-row-key^="workspace:"]')]
+          const candidates = groups.filter(n => /gtep/i.test(n.innerText + n.dataset.rowKey))
+          for (const group of candidates.length ? candidates : groups) {
+            if (group.getAttribute('aria-expanded') === 'false') group.click()
+            else [...document.querySelectorAll('button[data-row-key^="overflow:"][aria-expanded="false"]')]
+              .find(n => n.dataset.rowKey === 'overflow:' + group.dataset.rowKey.slice('workspace:'.length))?.click()
+          }
+        })
+        return false
+      }, { timeout: 38000, message: 'GTEP row loaded through the sidebar' }).toBe(true)
+    } catch {
+      const counts = await page.evaluate(() => ({
+        workspaces: document.querySelectorAll('[data-row-key^="workspace:"]').length,
+        sessions: document.querySelectorAll('[data-row-key^="session:"]').length,
+        overflow: document.querySelectorAll('[data-row-key^="overflow:"]').length,
+      }))
+      const stats = list.map(({ cursor, ms }) => ({ recent: cursor === 'sidebar:recent', ms }))
+      const pendingStats = [...pending.values()].filter(({ path }) => ['/api/session/list','/api/session/page','/api/session/events'].includes(path)).map(({path,started}) => ({path,ms:Math.round(performance.now()-started)}))
+      throw new Error('Sidebar session unavailable ' + JSON.stringify({ counts, list: stats, pending: pendingStats }))
+    }
     const sidebarMs = Math.round(performance.now() - start)
     const clicked = performance.now()
     await row.click({ timeout: 12000 })

@@ -106,7 +106,9 @@ def replace(target, content):
 
 def report(commit, phase, result):
     try:
-        run('node', 'ops/sentry.mjs', commit, phase, result, timeout=12)
+        status = run('node', 'ops/sentry.mjs', commit, phase, result, timeout=12).decode(errors='replace').strip()
+        if status in ('Sentry not configured', 'Sentry event accepted'):
+            print(status, flush=True)
     except (subprocess.SubprocessError, OSError):
         print('Observability delivery failed', flush=True)
 
@@ -224,18 +226,24 @@ def promote(run_id, commit, plans):
             output.parent.mkdir(parents=True, exist_ok=True)
             output.write_bytes(before)
     write(OPS / 'pending.json', {'run': run_id, 'commit': commit})
+    stage = 'stop-service'
     try:
         manage('Stop')
+        stage = 'replace-managed-files'
         for key, path, before, content in changed:
             replace(path, content)
+        stage = 'start-service'
         manage('Start')
+        stage = 'browser-acceptance'
         production = probe('browser')
         return {'phase': 'deployed', 'files': len(changed), 'isolation': qualification, 'qualification': production}
     except BaseException as error:
-        details = {'kind': type(error).__name__}
+        details = {'kind': type(error).__name__, 'stage': stage}
+        if isinstance(error, subprocess.CalledProcessError):
+            details['exitCode'] = error.returncode
         if isinstance(error, subprocess.CalledProcessError) and error.stderr:
             lines = error.stderr.decode(errors='replace').splitlines()
-            phases = [line for line in lines if line.startswith(('ExpectError: ', 'TimeoutError: ', 'Error: History page did not append '))]
+            phases = [line for line in lines if line.startswith(('ExpectError: ', 'TimeoutError: ', 'Error: History page did not append ', 'Error: Sidebar session unavailable '))]
             if phases:
                 details['browserPhase'] = phases[0][:900]
         try:
