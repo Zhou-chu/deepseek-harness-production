@@ -193,6 +193,35 @@ def qualify_isolated(plans):
                     if (latest / name).is_file(): shutil.copyfile(latest / name, saved / name)
 
 
+def failure_details(stage, error):
+    details = {'kind': type(error).__name__, 'stage': stage}
+    if not isinstance(error, subprocess.CalledProcessError):
+        return details
+    details['exitCode'] = error.returncode
+    if stage != 'browser-acceptance' or not error.stderr:
+        return details
+    prefix = 'Error: Sidebar session unavailable '
+    for line in error.stderr.decode(errors='replace').splitlines():
+        if not line.startswith(prefix):
+            continue
+        try:
+            raw = json.loads(line[len(prefix):])
+            counts = raw['counts']
+            def number(value):
+                if type(value) is not int or not 0 <= value <= 10000000:
+                    raise ValueError('Invalid diagnostic counter')
+                return value
+            stats = {'counts': {key: number(counts[key]) for key in ('workspaces', 'sessions', 'overflow')},
+                'list': [{'recent': row['recent'] is True, 'ms': number(row['ms'])} for row in raw['list'][:8]],
+                'pending': [{'path': row['path'], 'ms': number(row['ms'])} for row in raw['pending'][:8]
+                    if row['path'] in ('/api/session/list', '/api/session/page', '/api/session/events')]}
+            details['browserPhase'] = prefix + json.dumps(stats, separators=(',', ':'))
+        except (TypeError, KeyError, ValueError):
+            pass
+        break
+    return details
+
+
 def promote(run_id, commit, plans):
     changed = [(key, target, before, content) for key, target, before, content in plans if before != content]
     if not changed:
@@ -238,14 +267,7 @@ def promote(run_id, commit, plans):
         production = probe('browser')
         return {'phase': 'deployed', 'files': len(changed), 'isolation': qualification, 'qualification': production}
     except BaseException as error:
-        details = {'kind': type(error).__name__, 'stage': stage}
-        if isinstance(error, subprocess.CalledProcessError):
-            details['exitCode'] = error.returncode
-        if isinstance(error, subprocess.CalledProcessError) and error.stderr:
-            lines = error.stderr.decode(errors='replace').splitlines()
-            phases = [line for line in lines if line.startswith(('ExpectError: ', 'TimeoutError: ', 'Error: History page did not append ', 'Error: Sidebar session unavailable '))]
-            if phases:
-                details['browserPhase'] = phases[0][:900]
+        details = failure_details(stage, error)
         try:
             write(snapshot / 'acceptance-failure.json', details)
         except OSError:
