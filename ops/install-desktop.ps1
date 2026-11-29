@@ -15,9 +15,17 @@ foreach ($name in 'desktop.py','bundle.py','activity.mjs','production-probe.mjs'
 Copy-Item -LiteralPath "$root/tests/browser.mjs" -Destination "$control/tests/browser.mjs" -Force
 Copy-Item -LiteralPath "$root/tests/request-metrics.mjs" -Destination "$control/tests/request-metrics.mjs" -Force
 Copy-Item -LiteralPath "$root/package.json", "$root/package-lock.json" -Destination $control -Force
-$tools = @{python=$python}
-foreach ($exe in 'gh','node','pwsh') { $tools[$exe] = (Get-Command $exe -ErrorAction Stop).Source }
 $previous = if (Test-Path "$base/desktop.json") { Get-Content -LiteralPath "$base/desktop.json" -Raw | ConvertFrom-Json } else { $null }
+$tools = @{python=$python}
+foreach ($exe in 'gh','node') { $tools[$exe] = (Get-Command $exe -ErrorAction Stop).Source }
+$pwsh = Get-Command pwsh -ErrorAction SilentlyContinue
+if ($null -ne $pwsh) {
+    $tools['pwsh'] = $pwsh.Source
+} elseif ($previous -and $previous.tools -and $previous.tools.pwsh -and (Test-Path -LiteralPath $previous.tools.pwsh)) {
+    $tools['pwsh'] = $previous.tools.pwsh
+} else {
+    $tools['pwsh'] = (Get-Command powershell.exe -ErrorAction Stop).Source
+}
 $fixture = if ($previous -and $previous.fixtureHome -and (Test-Path -LiteralPath $previous.fixtureHome)) {
     $previous.fixtureHome
 } else {
