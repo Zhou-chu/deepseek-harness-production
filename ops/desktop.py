@@ -204,7 +204,8 @@ def failure_details(stage, error):
     probe_prefix = 'production-probe-failure '
     allowed_phases = ('configuration', 'readiness', 'authentication', 'activity', 'replay-limit',
         'latest-page-api', 'older-page-api', 'browser-authentication', 'browser-launch', 'browser-navigation',
-        'sidebar-header', 'sidebar-gtep-row', 'open-gtep', 'history-page-1', 'history-page-2',
+        'sidebar-header', 'sidebar-gtep-row', 'open-gtep', 'open-gtep-click', 'open-gtep-selected',
+        'open-gtep-first-render', 'history-page-1', 'history-page-2',
         'history-page-3', 'native-rendering', 'sidebar-duration', 'same-process')
     for line in lines:
         if not line.startswith(probe_prefix):

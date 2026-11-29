@@ -92,7 +92,7 @@ export async function inspectHistory({ origin, token, sid, requireRecent, edge =
     const row = page.locator(`[data-row-key="session:${sid}"]`)
     try {
       await expect.poll(async () => {
-        if (await row.count()) return true
+        if (await row.isVisible()) return true
         await page.evaluate(() => {
           const groups = [...document.querySelectorAll('[data-row-key^="workspace:"]')]
           const candidates = groups.filter(n => /gtep/i.test(n.innerText + n.dataset.rowKey))
@@ -116,11 +116,13 @@ export async function inspectHistory({ origin, token, sid, requireRecent, edge =
     }
     const sidebarMs = Math.round(performance.now() - start)
     const clicked = performance.now()
-    step('open-gtep')
+    step('open-gtep-click')
     await row.click({ timeout: 12000 })
+    step('open-gtep-selected')
     await expect(row).toHaveAttribute('aria-selected', 'true')
     const flow = page.locator('[data-chat-flow]')
     const seats = flow.locator('[data-chat-node-key]')
+    step('open-gtep-first-render')
     await seats.first().waitFor({ timeout: 25000, state: 'attached' })
     const openMs = Math.round(performance.now() - clicked)
     const snapshots = []
