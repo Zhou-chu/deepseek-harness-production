@@ -4,7 +4,10 @@ import { randomUUID } from 'node:crypto'
 const [release, phase, result] = process.argv.slice(2)
 if (!/^(?:[a-f0-9]{40}|unavailable)$/.test(release) || !['browser', 'deployment'].includes(phase)) process.exit(1)
 const dsn = process.env.DSH_SENTRY_DSN ?? (await readFile('E:/DeepSeekHarness-3199/secrets/sentry-dsn', 'utf8').catch(() => '')).trim()
-if (!dsn) process.exit(0)
+if (!dsn) {
+  console.log('Sentry not configured')
+  process.exit(0)
+}
 const project = new URL(dsn)
 if (project.protocol !== 'https:') process.exit(1)
 const parts = project.pathname.split('/').filter(Boolean)
@@ -22,3 +25,4 @@ const envelope = [
 const response = await fetch(endpoint, { method: 'POST', body: envelope, signal: AbortSignal.timeout(8000),
   headers: { 'Content-Type': 'application/x-sentry-envelope' } })
 if (!response.ok) process.exit(1)
+console.log('Sentry event accepted')

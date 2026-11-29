@@ -106,7 +106,9 @@ def replace(target, content):
 
 def report(commit, phase, result):
     try:
-        run('node', 'ops/sentry.mjs', commit, phase, result, timeout=12)
+        status = run('node', 'ops/sentry.mjs', commit, phase, result, timeout=12).decode(errors='replace').strip()
+        if status in ('Sentry not configured', 'Sentry event accepted'):
+            print(status, flush=True)
     except (subprocess.SubprocessError, OSError):
         print('Observability delivery failed', flush=True)
 
@@ -191,6 +193,52 @@ def qualify_isolated(plans):
                     if (latest / name).is_file(): shutil.copyfile(latest / name, saved / name)
 
 
+def failure_details(stage, error):
+    details = {'kind': type(error).__name__, 'stage': stage}
+    if not isinstance(error, subprocess.CalledProcessError):
+        return details
+    details['exitCode'] = error.returncode
+    if stage != 'browser-acceptance' or not error.stderr:
+        return details
+    lines = error.stderr.decode(errors='replace').splitlines()
+    probe_prefix = 'production-probe-failure '
+    allowed_phases = ('configuration', 'readiness', 'authentication', 'activity', 'replay-limit',
+        'latest-page-api', 'older-page-api', 'browser-authentication', 'browser-launch', 'browser-navigation',
+        'sidebar-header', 'sidebar-gtep-row', 'open-gtep', 'history-page-1', 'history-page-2',
+        'history-page-3', 'native-rendering', 'sidebar-duration', 'same-process')
+    for line in lines:
+        if not line.startswith(probe_prefix):
+            continue
+        try:
+            payload = json.loads(line[len(probe_prefix):])
+            if payload['phase'] in allowed_phases:
+                details['probe'] = {'phase': payload['phase'], **{key: payload[key] for key in ('name', 'code', 'cause')
+                    if isinstance(payload.get(key), str) and re.fullmatch(r'[a-zA-Z0-9_/-]{1,80}', payload[key])}}
+        except (TypeError, KeyError, ValueError, AttributeError):
+            pass
+        break
+    prefix = 'Error: Sidebar session unavailable '
+    for line in lines:
+        if not line.startswith(prefix):
+            continue
+        try:
+            raw = json.loads(line[len(prefix):])
+            counts = raw['counts']
+            def number(value):
+                if type(value) is not int or not 0 <= value <= 10000000:
+                    raise ValueError('Invalid diagnostic counter')
+                return value
+            stats = {'counts': {key: number(counts[key]) for key in ('workspaces', 'sessions', 'overflow')},
+                'list': [{'recent': row['recent'] is True, 'ms': number(row['ms'])} for row in raw['list'][:8]],
+                'pending': [{'path': row['path'], 'ms': number(row['ms'])} for row in raw['pending'][:8]
+                    if row['path'] in ('/api/session/list', '/api/session/page', '/api/session/events')]}
+            details['browserPhase'] = prefix + json.dumps(stats, separators=(',', ':'))
+        except (TypeError, KeyError, ValueError):
+            pass
+        break
+    return details
+
+
 def promote(run_id, commit, plans):
     changed = [(key, target, before, content) for key, target, before, content in plans if before != content]
     if not changed:
@@ -224,20 +272,19 @@ def promote(run_id, commit, plans):
             output.parent.mkdir(parents=True, exist_ok=True)
             output.write_bytes(before)
     write(OPS / 'pending.json', {'run': run_id, 'commit': commit})
+    stage = 'stop-service'
     try:
         manage('Stop')
+        stage = 'replace-managed-files'
         for key, path, before, content in changed:
             replace(path, content)
+        stage = 'start-service'
         manage('Start')
+        stage = 'browser-acceptance'
         production = probe('browser')
         return {'phase': 'deployed', 'files': len(changed), 'isolation': qualification, 'qualification': production}
     except BaseException as error:
-        details = {'kind': type(error).__name__}
-        if isinstance(error, subprocess.CalledProcessError) and error.stderr:
-            lines = error.stderr.decode(errors='replace').splitlines()
-            phases = [line for line in lines if line.startswith(('ExpectError: ', 'TimeoutError: ', 'Error: History page did not append '))]
-            if phases:
-                details['browserPhase'] = phases[0][:900]
+        details = failure_details(stage, error)
         try:
             write(snapshot / 'acceptance-failure.json', details)
         except OSError:

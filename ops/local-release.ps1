@@ -21,6 +21,7 @@ if (-not $UseInstalledDependencies) {
 Invoke-Checked 'python' @('ops/materialize.py','runtime')
 Invoke-Checked 'python' @('ops/bundle.py',$sha,'release/desktop.zip')
 Invoke-Checked 'npm.cmd' @('test')
+Invoke-Checked 'python' @('-m','unittest','discover','-s','tests','-p','test_desktop.py')
 Invoke-Checked 'npm.cmd' @('run','e2e')
 if ((git rev-parse HEAD) -ne $sha -or (git status --porcelain) -or $sha -ne (gh api "repos/$repo/git/ref/heads/main" --jq '.object.sha')) {
     throw 'Source changed during validation'
