@@ -55,7 +55,7 @@
   },
   "overlays": {
     "lib/client.browser.js": {
-      "sha256": "53e163f797e474b05e6176e921cc9c9ac1913c6a7d0b28370bd702d6df26688b",
+      "sha256": "6f9b4ea529da9d2f7cd1180d44234301948ae192854edbfed4a3f2111db2ebd9",
       "sourceSha256": "5f6107953fa764c80b6c06aa161be318ffa0b71e565ac81536fc4267d5d62412"
     }
   },

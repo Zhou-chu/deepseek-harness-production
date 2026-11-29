@@ -144,7 +144,7 @@
       "sourceSha256": null
     },
     "lib/client.js": {
-      "sha256": "70c804c686fac621f7650588918ca97e6dd3ad7b8b16985cc936fbec66197024",
+      "sha256": "4d59d67c5ad78b27fc9c57d2549a1b1ab8bf600e68a66d935162af139e0c9d0e",
       "sourceSha256": null
     },
     "lib/client/core/api.d.ts": {

@@ -26,8 +26,14 @@ export async function inspectHistory({ origin, token, sid, requireRecent, edge =
     const history = []
     const requests = new Map()
     const pageRequests = new Map()
+    const pending = new Map()
+    const idleStreams = new Set()
     page.on('request', req => {
-      const path = new URL(req.url()).pathname
+      const url = new URL(req.url())
+      const path = url.pathname
+      if (url.origin === origin) pending.set(req, { path: path.startsWith('/api/') ? path : req.resourceType(),
+        started: performance.now() })
+      if (url.origin === origin && ['/api/dsh-mcp/events', '/api/dsh-witness/stream'].includes(path)) idleStreams.add(path)
       if (!['/api/session/list', '/api/session/page', '/api/session/events'].includes(path) || req.method() !== 'POST') return
       try {
         const args = req.postDataJSON()?.payload?.args
@@ -45,6 +51,8 @@ export async function inspectHistory({ origin, token, sid, requireRecent, edge =
       if (!entry) return
       entry.httpStatus = response.status()
       entry.responseMs = Math.round(performance.now() - entry.requested)
+      const server = response.headers()['server-timing']?.match(/\bharness;dur=(\d+)/)?.[1]
+      if (server !== undefined) entry.serverMs = Number(server)
       if (entry.path.endsWith('/page')) {
         void response.json().then(({ result }) => {
           entry.ok = result?.ok
@@ -58,12 +66,20 @@ export async function inspectHistory({ origin, token, sid, requireRecent, edge =
       }
     })
     page.on('requestfailed', req => {
+      pending.delete(req)
       const entry = pageRequests.get(req)
       if (entry) entry.failed = true
     })
     page.on('requestfinished', req => {
+      pending.delete(req)
       const stat = requests.get(req)
       if (stat) list.push({ cursor: stat.cursor, ms: Math.round(performance.now() - stat.ms) })
+      const entry = pageRequests.get(req)
+      if (entry) {
+        const { requestStart, responseEnd } = req.timing()
+        entry.queuedMs = Math.round(requestStart)
+        entry.totalMs = Math.round(responseEnd)
+      }
     })
     const start = performance.now()
     await page.goto(origin, { waitUntil: 'domcontentloaded', timeout: 35000 })
@@ -100,19 +116,19 @@ export async function inspectHistory({ origin, token, sid, requireRecent, edge =
     for (let i = 0; i < 3; i++) {
       const button = flow.locator('[data-chat-history="idle"] button:not(:disabled)')
       await button.waitFor({ timeout: 15000, state: 'attached' })
-      const first = await seats.first().getAttribute('data-chat-node-key')
+      const count = await seats.count()
       const ranges = new Set(history).size
       await button.evaluate(element => element.click())
       try {
-        await expect.poll(async () => new Set(history).size > ranges && await seats.count() > 0
-          && await seats.first().getAttribute('data-chat-node-key', { timeout: 500 }) !== first,
+        await expect.poll(async () => new Set(history).size > ranges && await seats.count() > count,
           { timeout: 22000, message: 'Older history was prepended' }).toBe(true)
         await expect(row).toHaveAttribute('aria-selected', 'true')
       } catch {
         const state = await flow.locator('[data-chat-history]').getAttribute('data-chat-history', { timeout: 500 }).catch(() => null)
         const selected = await row.getAttribute('aria-selected', { timeout: 500 }).catch(() => null)
         throw new Error('History page did not append ' + JSON.stringify({ page: i + 1, previous: snapshots.at(-1).nodes,
-          nodes: await seats.count(), state, selected, requests: [...pageRequests.values()].slice(-8) }))
+          nodes: await seats.count(), state, selected, requests: [...pageRequests.values()].slice(-8),
+          pending: [...pending.values()].slice(0, 16).map(({ path, started }) => ({ path, ms: Math.round(performance.now() - started) })) }))
       }
       snapshots.push(await snapshot())
     }
@@ -136,6 +152,7 @@ export async function inspectHistory({ origin, token, sid, requireRecent, edge =
       expect(recent.length, 'The browser used the recent-session RPC').toBeGreaterThan(0)
       expect(Math.max(...recent.map(item => item.ms)), 'Recent-session RPC duration in the browser ' + JSON.stringify(timing)).toBeLessThan(12000)
       expect(sidebarMs, 'GTEP is available in the sidebar after a cold navigation').toBeLessThan(35000)
+      expect([...idleStreams], 'An unopened plugin panel does not occupy an HTTP stream').toEqual([])
     }
     expect(list.length).toBeGreaterThan(0)
     return { sidebarMs, openMs, list, timing, historyPages: snapshots, olderRanges: olderRanges.length,

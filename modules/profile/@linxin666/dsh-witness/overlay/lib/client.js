@@ -497,6 +497,13 @@ window.__ModuleLoader__.load({
         if (this.embedded === next) return
         this.embedded = next
         if (next) this.activate()
+        else this.releaseIdleStream()
+      }
+
+      releaseIdleStream() {
+        if (this.embedded || this.state.open || this.state.busy) return
+        this.events?.close()
+        this.events = undefined
       }
 
       /** 激活数据链路（浮层 open 与原生 embedded 共用的入口）。 */
@@ -506,9 +513,10 @@ window.__ModuleLoader__.load({
         void this.ensureCatalog()
       }
 
-      /** 关闭面板：SSE 保持（后台仍可收完成事件），只隐藏视图。 */
+      /** 活动任务继续接收事件，空闲时释放连接。 */
       close() {
         this.patch({ open: false })
+        this.releaseIdleStream()
       }
 
       toggle() {
@@ -683,9 +691,11 @@ window.__ModuleLoader__.load({
             this.appendMessage(frame.message)
             this.patch({ streaming: undefined, streamingReasoning: undefined, activity: undefined, busy: false })
             void this.refresh()
+            this.releaseIdleStream()
             break
           case 'failed':
             this.patch({ activity: `失败：${frame.message ?? '未知错误'}`, streaming: undefined, streamingReasoning: undefined, busy: false })
+            this.releaseIdleStream()
             break
           default:
             break
@@ -1407,6 +1417,11 @@ window.__ModuleLoader__.load({
       const [, force] = React.useReducer((n) => n + 1, 0)
 
       React.useEffect(() => controller.subscribe(force), [controller])
+      React.useEffect(() => {
+        if (!embedded) return
+        controller.setEmbedded(true)
+        return () => controller.setEmbedded(false)
+      }, [controller, embedded])
 
       // 刷新按钮的瞬时反馈：busy（⟳ 旋转）→ ok/fail 提示 → 自动归位。
       const [refreshState, setRefreshState] = React.useState('idle')
@@ -1664,8 +1679,6 @@ window.__ModuleLoader__.load({
             component: () => h(Panel, { controller, embedded: true }),
           })
           disposers.push(disposeTab)
-          // 常驻可见模式：立即接通 SSE / 模型目录 / 历史刷新（不依赖浮层 open）。
-          controller.setEmbedded(true)
           disableFallback()
           console.info('[dsh-witness] 已注册为 better-sidebar 原生标签')
           return true

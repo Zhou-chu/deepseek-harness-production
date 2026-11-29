@@ -2425,6 +2425,8 @@ window.__ModuleLoader__.load({
         let lastReconnectAt = 0;
         let watchdog = void 0;
         let eventsRetired = false;
+        // A permanent stream uses one of the desktop browser's HTTP/1 connections.
+        const desktopHttp = location.protocol === "http:" && ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
         const scheduleRefresh = () => {
           if (refreshTimer !== void 0) return;
           refreshTimer = setTimeout(() => {
@@ -2446,7 +2448,7 @@ window.__ModuleLoader__.load({
               void refresh(state, actions).catch(() => {
               });
               pollTicks += 1;
-              if (pollTicks % 5 === 0) tryResumeEvents();
+              if (!desktopHttp && pollTicks % 5 === 0) tryResumeEvents();
               tick();
             }, 1e4);
           };
@@ -2575,7 +2577,8 @@ window.__ModuleLoader__.load({
           lastReconnectAt = now;
           connectEvents();
         };
-        connectEvents();
+        if (desktopHttp) startPolling();
+        else connectEvents();
         const onVisible = () => {
           if (document.hidden) return;
           forceReconnect();

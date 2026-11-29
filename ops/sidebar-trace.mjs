@@ -57,25 +57,31 @@ const configs = {
   'dsh-api-session-controller': ['ApiSessionList', ['list', 'summarizeCold', 'projectionsFor']],
   'dsh-session-query': ['SessionCorpus', ['listSessions', 'listSidebarSessions', 'mergeSessionRecords']],
   'dsh-session-persistence-jsonl': ['JsonlSessionPersistence', ['list', 'listSidebar', 'listArtifacts', 'listGenerations',
-    'mapSessionDirectories', 'checkRootEncoding', 'historicalCorpusRevision', 'readGenerationHeader', 'readFirstZstdLine',
+    'mapSessionDirectories', 'checkRootEncoding', 'historicalCorpusRevision', 'stat', 'findLog', 'readGenerationHeader', 'readFirstZstdLine',
     'rememberSidebarCatalog', 'readSidebarCatalog']],
 }
 const callTrace = `globalThis[Symbol.for('dsh.sidebar.rehearsal')].trace`
+const historyTrace = `['session/list', 'session/page'].includes(endpoint)`
 
 registerHooks({
   load(url, context, nextLoad) {
     const out = nextLoad(url, context)
-    const match = /\/@deepseek-ai\/(dsh-[^/]+)\/lib\/index\.js$/.exec(url)
+    const match = /\/@deepseek-ai\/(dsh-[^/]+)\/lib\/(index\.js|native-history-page\.mjs)$/.exec(url)
+      ?? /\/(\.native-history)\/[^/]+\/plugin\/(archive-reader\.mjs)$/.exec(url)
     if (!match || out.source == null) return out
     const name = match[1]
-    if (!(name in configs) && !['dsh-client-connection', 'dsh-api-gateway'].includes(name)) return out
+    if (!(name in configs) && !['dsh-client-connection', 'dsh-api-gateway', '.native-history'].includes(name)) return out
     let body = Buffer.from(out.source).toString('utf8')
-    if (name === 'dsh-client-connection') {
+    if (match[2] === 'native-history-page.mjs' || match[2] === 'archive-reader.mjs') {
+      body = body.replace('const metadata = await ctx.get', `${callTrace}('archive-start', { before: request.beforeSeq ?? null });\nconst metadata = await ctx.get`)
+        .replace('const witness = await stat(', `${callTrace}('archive-metadata', { before: request.beforeSeq ?? null });\nconst witness = await stat(`)
+        .replace('const lines = raw.toString', `${callTrace}('archive-block', { before: request.beforeSeq ?? null });\nconst lines = raw.toString`)
+    } else if (name === 'dsh-client-connection') {
       body = body.replace('const result = await handler(endpoint, message.payload, request.signal, peer);\n\t\t\t\treturn fullResponse(message.rpcId, result);',
-        `const startedAt = performance.now();\nif (endpoint === 'session/list') ${callTrace}('http-arrived', {caller:peer.principal.kind});\nconst result = await handler(endpoint, message.payload, request.signal, peer);\nif (endpoint === 'session/list') ${callTrace}('http-encoded');\nconst response = fullResponse(message.rpcId, result);\nif (endpoint === 'session/list') { ${callTrace}('http-response'); response.headers.set('Server-Timing', 'harness;dur=' + Math.round(performance.now() - startedAt)); }\nreturn response;`)
+        `const startedAt = performance.now();\nif (${historyTrace}) ${callTrace}('http-arrived', {endpoint, caller:peer.principal.kind});\nconst result = await handler(endpoint, message.payload, request.signal, peer);\nif (${historyTrace}) ${callTrace}('http-encoded', {endpoint});\nconst response = fullResponse(message.rpcId, result);\nif (${historyTrace}) { ${callTrace}('http-response', {endpoint}); response.headers.set('Server-Timing', 'harness;dur=' + Math.round(performance.now() - startedAt)); }\nreturn response;`)
     } else if (name === 'dsh-api-gateway') {
       body = body.replace('return encodeRpcResult(await this.invokePrepared(prepared), prepared.descriptor.result);',
-        `if (endpoint === 'session/list') ${callTrace}('gateway-prepared');\nconst value = await this.invokePrepared(prepared);\nif (endpoint === 'session/list') ${callTrace}('gateway-invoked');\nreturn encodeRpcResult(value, prepared.descriptor.result);`)
+        `if (${historyTrace}) ${callTrace}('gateway-prepared', {endpoint});\nconst value = await this.invokePrepared(prepared);\nif (${historyTrace}) ${callTrace}('gateway-invoked', {endpoint});\nreturn encodeRpcResult(value, prepared.descriptor.result);`)
     } else {
       const [type, methods] = configs[name]
       if (name === 'dsh-api-session-controller') body = body.replace('async list(_request, signal) {',
