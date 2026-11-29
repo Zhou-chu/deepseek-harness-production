@@ -84,7 +84,7 @@ def load(archive, commit, last):
 
 
 def manage(action):
-    run('pwsh', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', str(BASE / 'manage-dsh.ps1'), action, timeout=140)
+    run('pwsh', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', str(BASE / 'manage-dsh.ps1'), action, timeout=300)
 
 
 def probe(mode):
