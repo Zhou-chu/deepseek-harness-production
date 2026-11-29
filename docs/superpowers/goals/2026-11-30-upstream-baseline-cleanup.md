@@ -41,3 +41,14 @@ Build a sterile upstream DSH baseline for the exact production version, reproduc
 - 2026-11-30: Production promote started from the local `release/desktop-99ef49f.zip` (1434 managed files) with `DSH GitHub CD` disabled to avoid concurrent deployment. The controller's `ops/bundle.py` was synced with the new `archive-handoff.mjs` allowlist before the retry.
 - 2026-11-30: Removed stale unmanaged runtime backup `index.js.replay-budget-next` (147,409 bytes, no references). `@deepseek-ai/dsh-util-values` is extraneous at the profile top level but is imported by `@linxin666/dsh-witness`; keep it. `@liustack/modlens` has no static reference in the profile patch and remains a cleanup candidate that needs runtime verification, not deletion.
 - 2026-11-30: Next: read the promote receipt, verify production GTEP history and fork behavior, re-enable `DSH GitHub CD`, post Slack/issue results, then open a separate cleanup PR with the audited removals.
+
+## Final status (2026-11-30)
+
+- GTEP fix deployed: `phase=deployed`, 2 managed files replaced, production PID 39112, runtime commit `de09e9b`; controller/main then advanced to `46fcdfa` through the release-hardening PRs.
+- Production acceptance: sidebar 5.46s, GTEP open 2.82s, three history pages 325ms / 1.55s / 66ms, plugin inventory 1.43s, 256 MiB oversized-session rejection passed.
+- Archive behavior: `session/prompt` on the archive returns a typed read-only error; `session/fork` created `session-eeffb7a8-eef4-407c-b42b-346ea02dcfbb` with the handoff message, and cancel was accepted.
+- The hot archive manifest/chunks and plugin directory were found missing during a failed rollback. The source session was intact; regenerated 179,340 events / 811 blocks with matching `compressedSourceBytes` and `modifiedSourceMs`, restored `archive-reader.mjs`, `archive-target.mjs`, and the old bridge, then revalidated the old service before the successful deployment.
+- Release hardening: startup readiness widened to 120 attempts / 300s controller timeout; GTEP warmup now opens the archive with `inspectHistory`; hot-bridge override-only files are staged during qualification. PRs #6, #7, #8, #9 merged.
+- Cleanup performed: removed the stale 147,409-byte `index.js.replay-budget-next`, stopped the three isolated baseline servers and 256 stale headless Edge processes, documented the runtime/profile inventory in `docs/audits/2026-11-30-local-customization-inventory.md`.
+- `DSH GitHub CD` is enabled and idempotent at the current main build; the receipt `attemptedRun` is the successful main run `46297018920`.
+- Remaining cleanup: back up the full desktop plugin directory, reduce/verify profile dependencies (`@liustack/modlens`, old `packages/` backups), and consolidate the two native-history mechanisms. These are follow-up PRs; the production GTEP fix is complete.
