@@ -53,6 +53,10 @@ The first four look like historical backups. Before deleting, verify their packa
 
 This is not the cause of the GTEP bug, but it is easy to misread. Consolidating on the plugin, or documenting why both remain, is a follow-up cleanup. Do not remove the older archive or its environment without confirming the user still wants that history visible.
 
+## Startup readiness
+
+The first production promote after this audit failed at `start-service`: the new service had not finished its first plugin bundle within the previous 45-second readiness window, and the automatic restore used the same window. The service was restored manually and verified. The controller now waits up to 300 seconds, and the production `manage-dsh.ps1` readiness loop uses 120 attempts. This is a deployment timing fix, not a runtime plugin change; keep the browser acceptance and rollback gates unchanged.
+
 ## Next cleanup PRs
 
 1. Review the two small client/command overlays and either document or upstream them.
