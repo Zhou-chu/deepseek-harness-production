@@ -4,6 +4,7 @@ import msvcrt
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import tempfile
 import uuid
@@ -131,10 +132,49 @@ def restore(snapshot):
     return probe('archive')
 
 
+def copy_tree(source, target):
+    result = subprocess.run(['robocopy', str(source), str(target), '/E', '/COPY:DAT', '/DCOPY:DAT', '/XJ',
+        '/MT:8', '/R:1', '/W:1', '/NP', '/NFL', '/NDL'], stdout=subprocess.DEVNULL,
+        timeout=240, creationflags=subprocess.CREATE_NO_WINDOW)
+    if result.returncode >= 8:
+        raise RuntimeError('Could not copy the local rehearsal fixture')
+
+
+def qualify_isolated(plans):
+    settings = read(OPS / 'desktop.json')
+    fixture = Path(settings['fixtureHome']).resolve(strict=True)
+    live = (BASE / 'source/home').resolve(strict=True)
+    assert not fixture.is_relative_to(live)
+    assert next((fixture / 'sessions').glob('*/*/session.*.jsonl.zstd'), None)
+    index = fixture / '.native-history' / Path(settings['gtepArchive']).name / 'manifest.json'
+    assert index.is_file()
+    production_runtime = BASE / 'runtime/0.2.2-rc.5'
+    with tempfile.TemporaryDirectory(prefix='dsh-desktop-preflight-') as stage:
+        stage = Path(stage).resolve()
+        runtime = stage / 'runtime'
+        home = stage / 'home'
+        copy_tree(production_runtime, runtime)
+        copy_tree(fixture / 'sessions', home / 'sessions')
+        copy_tree(fixture / 'storages/session_projcache', home / 'storages/session_projcache')
+        shutil.copy2(fixture / 'storages/workspace.json', home / 'storages/workspace.json')
+        for _, path, _, content in plans:
+            if path.is_relative_to(production_runtime):
+                replace(runtime / path.relative_to(production_runtime), content)
+        return json.loads(run('node', 'ops/fixture-preflight.mjs', str(runtime), str(home), str(index), timeout=290))
+
+
 def promote(run_id, commit, plans):
     changed = [(key, target, before, content) for key, target, before, content in plans if before != content]
     if not changed:
         return {'phase': 'already-installed', 'qualification': probe('archive')}
+    try:
+        probe('idle')
+    except subprocess.SubprocessError:
+        return {'phase': 'deferred'}
+    try:
+        qualification = qualify_isolated(plans)
+    except Exception as error:
+        return {'phase': 'rejected-in-isolation', 'kind': type(error).__name__}
     try:
         probe('idle')
     except subprocess.SubprocessError:
@@ -154,8 +194,8 @@ def promote(run_id, commit, plans):
         for key, path, before, content in changed:
             replace(path, content)
         manage('Start')
-        qualification = probe('browser')
-        return {'phase': 'deployed', 'files': len(changed), 'qualification': qualification}
+        production = probe('browser')
+        return {'phase': 'deployed', 'files': len(changed), 'isolation': qualification, 'qualification': production}
     except BaseException:
         restored = restore(snapshot)
         report(commit, 'browser', 'rolled-back')
@@ -175,21 +215,36 @@ def poll():
             write(receipt, previous)
             report(pending['commit'], 'deployment', 'rolled-back')
         pending_path.unlink()
+    commit = api('git/ref/heads/main')['object']['sha']
+    assert re.fullmatch('[a-f0-9]{40}', commit)
     endpoint = 'actions/workflows/pipeline.yml/runs?branch=main&event=push&status=success&per_page=1'
     rows = api(endpoint)['workflow_runs']
-    if not rows:
-        return {'phase': 'awaiting-github-checks'}
-    selected = rows[0]
-    assert selected['head_repository']['full_name'] == REPOSITORY and selected['head_branch'] == 'main'
-    run_id, commit = selected['id'], selected['head_sha']
-    assert re.fullmatch('[a-f0-9]{40}', commit)
+    if rows and rows[0]['head_sha'] == commit:
+        selected = rows[0]
+        assert selected['head_repository']['full_name'] == REPOSITORY and selected['head_branch'] == 'main'
+        run_id = selected['id']
+        download = ['gh', 'run', 'download', str(run_id), '--repo', REPOSITORY, '--name', 'desktop-release']
+    else:
+        if not read(OPS / 'desktop.json', {}).get('allowVerifiedLocalReleases'):
+            return {'phase': 'awaiting-current-main-checks'}
+        owner = REPOSITORY.split('/')[0]
+        statuses = api(f'commits/{commit}/statuses?per_page=100')
+        status = next((item for item in statuses if item['context'] == 'desktop/local-ci'), None)
+        if not status or status['state'] != 'success' or status['creator']['login'] != owner:
+            return {'phase': 'awaiting-current-main-checks'}
+        tag = 'desktop-' + commit
+        release = api(f'releases/tags/{tag}')
+        assert release['author']['login'] == owner and not release['draft']
+        assert api(f'git/ref/tags/{tag}')['object']['sha'] == commit
+        run_id = release['id']
+        download = ['gh', 'release', 'download', tag, '--repo', REPOSITORY, '--pattern', 'desktop.zip']
     if previous.get('attemptedRun') == run_id:
         return previous
-    if api('git/ref/heads/main')['object']['sha'] != commit:
-        return {'phase': 'awaiting-current-main-checks'}
     with tempfile.TemporaryDirectory(prefix='dsh-release-') as temp:
-        run('gh', 'run', 'download', str(run_id), '--repo', REPOSITORY, '--name', 'desktop-release', '--dir', temp)
+        run(*download, '--dir', temp)
         plans = load(Path(temp) / 'desktop.zip', commit, previous.get('managedFiles', {}))
+        if api('git/ref/heads/main')['object']['sha'] != commit:
+            return {'phase': 'awaiting-current-main-checks'}
         status = promote(run_id, commit, plans)
     if status['phase'] == 'deferred':
         return status

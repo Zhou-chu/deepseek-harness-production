@@ -15,7 +15,7 @@ const eventId = randomUUID().replaceAll('-', '')
 const envelope = [
   { event_id: eventId, dsn, sent_at: new Date().toISOString() },
   { type: 'event' },
-  { event_id: eventId, platform: 'other', level: ['failed', 'rolled-back'].includes(result) ? 'error' : 'info',
+  { event_id: eventId, platform: 'other', level: ['failed', 'rolled-back', 'rejected-in-isolation'].includes(result) ? 'error' : 'info',
     timestamp: Date.now() / 1000, environment: 'desktop-production', release,
     message: `Harness release ${phase}: ${result}`, tags: { phase, result } },
 ].map(value => JSON.stringify(value)).join('\n') + '\n'

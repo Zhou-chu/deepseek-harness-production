@@ -37,6 +37,9 @@ export async function inspectHistory({ origin, token, sid, requireRecent, produc
     const start = performance.now()
     await page.goto(origin, { waitUntil: 'domcontentloaded', timeout: 35000 })
     await page.locator('[data-sidebar-workspace-header]').waitFor({ timeout: 40000 })
+    const preview = page.getByRole('dialog').filter({ has: page.getByRole('heading', { name: /Preview Notice|预览提示|预览公告/ }) })
+    const proceed = preview.getByRole('button', { name: /^(Continue|继续)$/ })
+    if (await proceed.count()) await proceed.click({ timeout: 10000 })
     const row = page.locator(`[data-row-key="session:${sid}"]`)
     await expect.poll(async () => {
       if (await row.count()) return true
@@ -53,7 +56,7 @@ export async function inspectHistory({ origin, token, sid, requireRecent, produc
     }, { timeout: 38000, message: 'GTEP row loaded through the sidebar' }).toBe(true)
     const sidebarMs = Math.round(performance.now() - start)
     const clicked = performance.now()
-    await row.click()
+    await row.click({ timeout: 12000 })
     const flow = page.locator('[data-chat-flow]')
     const seats = flow.locator('[data-chat-node-key]')
     await seats.first().waitFor({ timeout: 25000, state: 'attached' })
