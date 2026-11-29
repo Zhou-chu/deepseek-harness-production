@@ -8,6 +8,7 @@ import re
 import shutil
 import socket
 import subprocess
+import threading
 import time
 import urllib.request
 import uuid
@@ -157,6 +158,47 @@ def http_check(port, token, cursor, timeout):
         'hasOlder': bool(value.get('hasOlder')), 'error': data.get('error', {}).get('code')}
 
 
+def check_plugin_inventory(port, token, timeout=20):
+    """Measure the cold inventory RPC while polling a cheap route for event-loop stalls."""
+    root = f'http://127.0.0.1:{port}'
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+    opener.open(root + '/?token=' + token, timeout=10).close()
+    samples = []
+    stop = threading.Event()
+
+    def poll():
+        while not stop.is_set():
+            start = time.monotonic()
+            try:
+                with opener.open(root + '/api/skin-center/v2/catalog', timeout=5) as response:
+                    response.read()
+                samples.append(round((time.monotonic() - start) * 1000))
+            except TimeoutError:
+                samples.append(5000)
+            except Exception:
+                samples.append(round((time.monotonic() - start) * 1000))
+            stop.wait(.25)
+
+    monitor = threading.Thread(target=poll, daemon=True)
+    monitor.start()
+    try:
+        data, ms = http_rpc(port, token, 'pluginInventory/list', {}, timeout)
+    finally:
+        stop.set()
+        monitor.join(10)
+    value = (data or {}).get('value', {})
+    result = {'ms': ms, 'ok': bool(data and data.get('ok')), 'entries': len(value.get('entries', [])),
+        'presets': len(value.get('agentPresets') or []), 'maxMonitorMs': max(samples, default=0)}
+    if not result['ok']:
+        raise RuntimeError(f"Plugin inventory failed: {result}")
+    if ms >= 5000:
+        raise RuntimeError(f"Plugin inventory blocked the Host for {ms}ms: {result}")
+    if result['maxMonitorMs'] >= 2000:
+        raise RuntimeError(f"Plugin inventory stalled the Host event loop: {result}")
+    return result
+
+
+
 def stage_bridge(home, runtime, archive):
     dest = home / '.native-history' / archive.parent.name
     dest.mkdir(parents=True, exist_ok=True)
@@ -184,6 +226,8 @@ def main():
     cli.add_argument('archive', type=Path)
     cli.add_argument('--full', action='store_true')
     cli.add_argument('--browser', action='store_true')
+    cli.add_argument('--concurrent-readers', type=int, choices=(1, 2), default=1)
+    cli.add_argument('--check-plugin-inventory', action='store_true')
     cli.add_argument('--require-fast', action='store_true')
     cli.add_argument('--legacy-check', action='store_true')
     cli.add_argument('--check-over-budget', action='store_true')
@@ -191,8 +235,13 @@ def main():
     stage, runtime, archive = (p.resolve(strict=True) for p in (args.stage, args.runtime, args.archive))
     assert not stage.is_relative_to(BASE.resolve())
     home = stage / 'home'
+    presets = BASE / 'source/home/.agent-presets'
+    if presets.is_dir():
+        shutil.copytree(presets, home / '.agent-presets', dirs_exist_ok=True)
     manifest = json.loads(archive.read_text(encoding='utf-8-sig'))
     target = manifest['id']
+    if not isinstance(target, str) or not re.fullmatch(r'session-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}', target):
+        raise ValueError('Invalid archive session identifier')
     original = next((home / 'sessions').glob(f'*/{target}/session.v4.jsonl.zstd')).stat()
     assert original.st_mtime_ns // 1_000_000 == manifest['modifiedSourceMs'] and original.st_size == manifest['compressedSourceBytes']
     env = {k: v for k, v in os.environ.items() if not re.search(r'^(DSH_|HCP_|MNEMON_|THOUGHTDAG_|NODE_|.*_PROXY$)|TOKEN|SECRET|PASSWORD|API_?KEY', k, re.I)}
@@ -221,6 +270,7 @@ def main():
         token = wait_for_boot(process, log)
         assert port != 3199
         print(json.dumps({'port': port, 'pid': process.pid}), flush=True)
+        proof = {}
         browser = None
         if args.browser:
             request = {'address': {'kind': 'session', 'sessionId': target}, 'maxMessages': 120}
@@ -230,19 +280,37 @@ def main():
             request.update(throughSeq=latest['value']['cursor'], beforeSeq=first)
             older, _ = http_rpc(port, token, 'session/page', {'request': request}, 20)
             assert older and older['ok'] and older['value']['records'][-1]['event']['seq'] == first - 1
-            result = subprocess.run([NODE, 'ops/isolated-browser.mjs', str(port), str(log), target], cwd=ROOT,
-                capture_output=True, creationflags=subprocess.CREATE_NO_WINDOW, timeout=155)
-            if result.returncode:
-                (out / 'browser.err.log').write_bytes(result.stderr)
-                raise RuntimeError('Isolated browser acceptance failed')
-            browser = json.loads(result.stdout)
-            print(result.stdout.decode(), flush=True)
+            command = [NODE, 'ops/isolated-browser.mjs', str(port), str(log), target]
+            readers = [subprocess.Popen(command, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                creationflags=subprocess.CREATE_NO_WINDOW) for _ in range(args.concurrent_readers)]
+            results = []
+            try:
+                for reader in readers:
+                    stdout, stderr = reader.communicate(timeout=155)
+                    results.append((reader.returncode, stdout, stderr))
+            finally:
+                for reader in readers:
+                    if reader.poll() is None:
+                        reader.kill()
+                        reader.communicate()
+            for i, (code, stdout, stderr) in enumerate(results):
+                if code:
+                    (out / ('browser.err.log' if i == 0 else f'browser-{i}.err.log')).write_bytes(stderr)
+                    raise RuntimeError('Isolated browser acceptance failed')
+            browser = json.loads(results[0][1])
+            if args.concurrent_readers > 1:
+                (out / 'browser-concurrent.json').write_text(json.dumps([json.loads(row[1]) for row in results], indent=2), encoding='utf-8')
+            print(results[0][1].decode(), flush=True)
             (out / 'browser.json').write_text(json.dumps(browser, indent=2), encoding='utf-8')
-        proof = http_check(port, token, None if args.full else 'sidebar:recent', 30)
-        (out / 'list.json').write_text(json.dumps(proof, indent=2), encoding='utf-8')
-        print(json.dumps(proof), flush=True)
+        recent = http_check(port, token, None if args.full else 'sidebar:recent', 30)
+        (out / 'list.json').write_text(json.dumps(recent, indent=2), encoding='utf-8')
+        print(json.dumps(recent), flush=True)
+        proof.update(recent)
         if args.require_fast:
-            assert proof.get('ok') and proof.get('hasOlder') and proof['ms'] < 12000
+            assert recent.get('ok') and recent.get('hasOlder') and recent['ms'] < 12000
+        if args.check_plugin_inventory:
+            proof['pluginInventory'] = check_plugin_inventory(port, token)
+            print(json.dumps(proof['pluginInventory']), flush=True)
         if browser is not None:
             proof['browser'] = browser
             models, model_ms = http_rpc(port, token, 'session/modelCatalog', {}, 12)

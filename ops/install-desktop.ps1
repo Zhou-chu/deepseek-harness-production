@@ -13,11 +13,26 @@ foreach ($name in 'desktop.py','bundle.py','activity.mjs','production-probe.mjs'
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot $name) -Destination "$control/ops/$name" -Force
 }
 Copy-Item -LiteralPath "$root/tests/browser.mjs" -Destination "$control/tests/browser.mjs" -Force
+Copy-Item -LiteralPath "$root/tests/request-metrics.mjs" -Destination "$control/tests/request-metrics.mjs" -Force
 Copy-Item -LiteralPath "$root/package.json", "$root/package-lock.json" -Destination $control -Force
+$previous = if (Test-Path "$base/desktop.json") { Get-Content -LiteralPath "$base/desktop.json" -Raw | ConvertFrom-Json } else { $null }
 $tools = @{python=$python}
-foreach ($exe in 'gh','node','pwsh') { $tools[$exe] = (Get-Command $exe -ErrorAction Stop).Source }
-$fixture = Join-Path (Split-Path $root -Parent) 'dsh-sidebar-real-20261129/home'
-@{gtepArchive=$Archive;tools=$tools;fixtureHome=$fixture;allowVerifiedLocalReleases=$true} | ConvertTo-Json -Depth 3 | Set-Content -LiteralPath "$base/desktop.json" -Encoding utf8
+foreach ($exe in 'gh','node') { $tools[$exe] = (Get-Command $exe -ErrorAction Stop).Source }
+$pwsh = Get-Command pwsh -ErrorAction SilentlyContinue
+if ($null -ne $pwsh) {
+    $tools['pwsh'] = $pwsh.Source
+} elseif ($previous -and $previous.tools -and $previous.tools.pwsh -and (Test-Path -LiteralPath $previous.tools.pwsh)) {
+    $tools['pwsh'] = $previous.tools.pwsh
+} else {
+    $tools['pwsh'] = (Get-Command powershell.exe -ErrorAction Stop).Source
+}
+$fixture = if ($previous -and $previous.fixtureHome -and (Test-Path -LiteralPath $previous.fixtureHome)) {
+    $previous.fixtureHome
+} else {
+    Join-Path (Split-Path $root -Parent) 'dsh-sidebar-real-20261129/home'
+}
+$allowLocal = if ($previous) { [bool]$previous.allowVerifiedLocalReleases } else { $true }
+@{gtepArchive=$Archive;tools=$tools;fixtureHome=$fixture;allowVerifiedLocalReleases=$allowLocal} | ConvertTo-Json -Depth 3 | Set-Content -LiteralPath "$base/desktop.json" -Encoding utf8
 & npm.cmd ci --prefix $control --ignore-scripts --no-audit --no-fund
 if ($LASTEXITCODE -ne 0) { throw 'Installing desktop controller dependencies failed' }
 & $python -c 'import yaml'
@@ -25,7 +40,9 @@ if ($LASTEXITCODE -ne 0) {
     & $python -m pip install 'PyYAML==6.0.3'
     if ($LASTEXITCODE -ne 0) { throw 'Installing the production profile parser failed' }
 }
-$action = New-ScheduledTaskAction -Execute $python -Argument "`"$control/ops/desktop.py`"" -WorkingDirectory $control
+$pythonw = Join-Path (Split-Path $python) 'pythonw.exe'
+$runner = if (Test-Path -LiteralPath $pythonw) { $pythonw } else { $python }
+$action = New-ScheduledTaskAction -Execute $runner -Argument "`"$control/ops/desktop.py`"" -WorkingDirectory $control
 $trigger = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(1) -RepetitionInterval (New-TimeSpan -Minutes 5)
 $principal = New-ScheduledTaskPrincipal -UserId $identity -LogonType Interactive -RunLevel Limited
 $settings = New-ScheduledTaskSettingsSet -Hidden -MultipleInstances IgnoreNew -StartWhenAvailable -ExecutionTimeLimit (New-TimeSpan -Minutes 30)

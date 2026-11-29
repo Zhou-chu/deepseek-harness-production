@@ -3,6 +3,8 @@ import { randomUUID } from 'node:crypto'
 
 const [release, phase, result] = process.argv.slice(2)
 if (!/^(?:[a-f0-9]{40}|unavailable)$/.test(release) || !['browser', 'deployment'].includes(phase)) process.exit(1)
+const allowedResults = ['failed', 'rolled-back', 'rejected-in-isolation', 'deferred', 'deployed', 'already-installed', 'awaiting-current-main-checks']
+if (!allowedResults.includes(result)) process.exit(1)
 const dsn = process.env.DSH_SENTRY_DSN ?? (await readFile('E:/DeepSeekHarness-3199/secrets/sentry-dsn', 'utf8').catch(() => '')).trim()
 if (!dsn) {
   console.log('Sentry not configured')

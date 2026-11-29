@@ -142,7 +142,7 @@ def copy_tree(source, target):
         raise RuntimeError('Could not copy the local rehearsal fixture')
 
 
-def qualify_isolated(plans):
+def qualify_isolated(plans, *, concurrent_readers=1):
     settings = read(OPS / 'desktop.json')
     fixture = Path(settings['fixtureHome']).resolve(strict=True)
     live = (BASE / 'source/home').resolve(strict=True)
@@ -180,17 +180,25 @@ def qualify_isolated(plans):
             elif path.is_relative_to(bridge):
                 replace(stage / 'bridge-overrides' / path.name, content)
         python = settings.get('tools', {}).get('python', 'python.exe')
+        rehearsal_error = None
         try:
             result = run(python, 'ops/profile-rehearsal.py', str(stage), str(runtime), str(index),
-                '--require-fast', '--browser', '--check-over-budget', timeout=420)
+                '--require-fast', '--browser', '--check-over-budget', '--check-plugin-inventory',
+                '--concurrent-readers', str(concurrent_readers), timeout=420)
             return json.loads(result.decode().splitlines()[-1])
+        except subprocess.CalledProcessError as error:
+            rehearsal_error = error
+            raise
         finally:
             latest = max(stage.glob('run-*'), default=None)
             if latest is not None:
                 saved = OPS / 'preflight-logs' / latest.name
                 saved.mkdir(parents=True, exist_ok=True)
-                for name in ('runtime.err.log', 'browser.err.log', 'list.json', 'browser.json', 'verified.json'):
+                for name in ('runtime.err.log', 'browser.err.log', 'browser-1.err.log', 'browser-concurrent.json', 'list.json', 'browser.json', 'verified.json'):
                     if (latest / name).is_file(): shutil.copyfile(latest / name, saved / name)
+                if rehearsal_error is not None:
+                    (saved / 'rehearsal.out.log').write_bytes(rehearsal_error.stdout or b'')
+                    (saved / 'rehearsal.err.log').write_bytes(rehearsal_error.stderr or b'')
 
 
 def failure_details(stage, error):
@@ -203,8 +211,9 @@ def failure_details(stage, error):
     lines = error.stderr.decode(errors='replace').splitlines()
     probe_prefix = 'production-probe-failure '
     allowed_phases = ('configuration', 'readiness', 'authentication', 'activity', 'replay-limit',
-        'latest-page-api', 'older-page-api', 'browser-authentication', 'browser-launch', 'browser-navigation',
-        'sidebar-header', 'sidebar-gtep-row', 'open-gtep', 'history-page-1', 'history-page-2',
+        'plugin-inventory', 'latest-page-api', 'older-page-api', 'browser-authentication', 'browser-launch', 'browser-navigation',
+        'sidebar-header', 'sidebar-gtep-row', 'open-gtep', 'open-gtep-click', 'open-gtep-selected',
+        'open-gtep-first-render', 'history-page-1', 'history-page-2',
         'history-page-3', 'native-rendering', 'sidebar-duration', 'same-process')
     for line in lines:
         if not line.startswith(probe_prefix):

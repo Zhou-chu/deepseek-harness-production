@@ -1,3 +1,4 @@
+import { ArtifactHeaderCache } from "./artifact-header-cache.mjs";
 import z from "@deepseek-ai/schemastery";
 import { SessionFormatUnsupportedMigrationError, createSessionFormatCatalogWithChildren, historicalSessionFormatCatalog, sessionFormatCatalog } from "@deepseek-ai/dsh-session-format-catalog";
 import { readdirSync } from "node:fs";
@@ -2431,6 +2432,7 @@ var JsonlSessionPersistence = class extends SessionPersistence {
 	sidebarCatalog;
 	sidebarRefresh;
 	sidebarLifetime = new AbortController();
+	artifactHeaderCache = new ArtifactHeaderCache();
 	generationFormat;
 	/**
 	* Bounded LRU of parsed, validated stored logs keyed by session id and
@@ -3273,7 +3275,10 @@ var JsonlSessionPersistence = class extends SessionPersistence {
 			try {
 				return {
 					selected,
-					metadata: await this.readGenerationHeader(selected, void 0, signal)
+					metadata: await this.artifactHeaderCache.read(selected.sourcePath, async () => {
+						try { return fileRevision(await stat(selected.sourcePath, { bigint: true })); }
+						catch (error) { if (isENOENT(error)) return undefined; throw error; }
+					}, () => this.readGenerationHeader(selected, void 0, this.sidebarLifetime.signal), signal)
 				};
 			} catch (error) {
 				if (error instanceof SessionFormatUnsupportedError || error instanceof SessionPersistenceCorruptionError) return {
