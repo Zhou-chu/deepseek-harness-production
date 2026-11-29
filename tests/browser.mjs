@@ -134,7 +134,7 @@ export async function inspectHistory({ origin, token, sid, requireRecent, edge =
     } catch (error) {
       const now = performance.now()
       onDiagnostic({ phase: 'open-gtep-first-render', sidebarMs, elapsedMs: Math.round(now - clicked),
-        requests: historyRequestSummary(pageRequests.values(), now), network: metrics.snapshot(now) })
+        requests: historyRequestSummary(pageRequests.values(), now), network: metrics.snapshot(now), rpcFamilies: metrics.snapshotFamilies(now) })
       throw error
     }
     const openMs = Math.round(performance.now() - clicked)

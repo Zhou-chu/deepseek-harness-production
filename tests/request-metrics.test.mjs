@@ -38,3 +38,21 @@ test('first-render diagnostic retains only bounded request metrics', () => {
   assert.ok(!JSON.stringify(result).includes('private'))
   assert.equal(historyRequestSummary(Array(20).fill(rows[0]), 100).length, 8)
 })
+
+test('RPC families distinguish known pending services and collapse arbitrary paths', () => {
+  const metrics = requestMetrics('http://localhost:1234')
+  const req = path => ({ url: () => 'http://localhost:1234' + path, resourceType: () => 'fetch',
+    timing: () => ({requestStart: 20, responseStart: 30, responseEnd: 40}) })
+  const session = req('/api/session/page?token=private'), other = req('/api/unique-private-value/extra')
+  const model = req('/api/model/catalog')
+  metrics.start(session, 0); metrics.start(other, 10); metrics.start(model, 20)
+  metrics.headers(session); metrics.finish(session, 40); metrics.finish(other, 50, true)
+  const result = metrics.snapshotFamilies(100)
+  assert.equal(result.session.finished, 1)
+  assert.equal(result.session.maxQueueMs, 20)
+  assert.equal(result['other-api'].failed, 1)
+  assert.equal(result.model.awaitingHeaders, 1)
+  assert.equal(result.model.maxPendingMs, 80)
+  assert.deepEqual(Object.keys(result).sort(), ['model','other-api','session'])
+  assert.ok(!JSON.stringify(result).includes('private'))
+})
