@@ -1,0 +1,33 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "45c226082a3062475949e1a4fcbbade93ce9671380871c8a8b3c4021bf9bfd41",
+    "README.md": "8859387a23e3081b6653c2529153e7b48ddb9a28428bb5872321a6242230e3b8",
+    "README.zh.md": "31af6f9922ccad9a0e788d237ab1ef841315ded1ae22764f4b29294ef30ba90c",
+    "lib/index.js": "041a2682ed77a7025ceb9bf659b80db8b788c338cd1aa644f0bcc6bc122a4091",
+    "lib/types/index.d.ts": "90b021295cc5d453b77aa09acb088bb170f08506f7c19be0180893823c594204",
+    "lib/types/index.js": "d8b5df22ab36a5f99033196fb55ba1abb7b7d3f489667b03e795590677b6c51d",
+    "lib/types/redact.d.ts": "e4207bffd1e37edf953bacecc629420c427692fbe2c926b48467ccced2826617",
+    "lib/types/redact.js": "1ac0767fa8c29037f2a1ae125e855e48b3631ea3d3bbc3ba0c061922a1ed26e6",
+    "lib/types/schema.d.ts": "d410d413da526656091ff171ab07a45d9d67c827324709723571ac2956fae11e",
+    "lib/types/schema.js": "d09aa399384019131272ed68434bf54031a1f9d80802577640bfe79283bb9528",
+    "lib/types/types.d.ts": "1ad03f47c7b354a9e95fd5f96f86a455491fa64d7be6c87e4584d1533bcac322",
+    "lib/types/types.js": "c9019b02dd4ba45fc8daac9e6316f9d241989c248f19a3f737262c4608694bd2",
+    "locale/de.json": "7afee43cd25158da7dba9f4fe314065ceca9b6604daa3ee9da62063f9739a43b",
+    "locale/en.json": "43ec5019c95f91fedc80864d587fce6592159ddb655806de763c20510374a5fe",
+    "locale/es.json": "bd29323b343f615281038e8eb5bb593f0958af58681055a549d2f9a9bef75983",
+    "locale/fr.json": "eeaff3b5ca322fb8b68b1230c6e409cd5ee9e13a22abfe82855ae14e9271a76d",
+    "locale/ja.json": "c4539cc2896e86fb5c69fe6b0155d957afaf6147e35b18d011166e3b3db17366",
+    "locale/pt.json": "247841174bf199e26381e5b1191e92612034016ef2b43f5c177a42a308eaca2e",
+    "locale/ru.json": "916748ca47baa8c7a5cb0eb88d531339ed7f23970bfdd90235ca06ae2d1f4728",
+    "locale/zh.json": "e3e50a666a64e2f7acdf1a43ab7d8f1b817e1be2237345cddab10de3d2bb24ec",
+    "package.json": "eceae0d03f6ceecd1ade0d47ac57ce3462ba68e38327e48157e3d661c768c0d8",
+    "src/index.ts": "850ebc83f03ca33555b1713143626d9de38500b491faf229c8728d86967f222f",
+    "src/redact.ts": "901ab42027b7c1bc97451705977fd811dd860c7e69efec7d74ce49db446967dc",
+    "src/schema.ts": "f8bca9076735196c49966e31b729ecb9ed7e3bec4568385f519d3e3d2da50fdc",
+    "src/types.ts": "fde8e28bde0fc1ffe390b53a2975832e1501e55b74b862e1e6c9be7824f97833"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-settings",
+  "version": "0.2.2-rc.5"
+}

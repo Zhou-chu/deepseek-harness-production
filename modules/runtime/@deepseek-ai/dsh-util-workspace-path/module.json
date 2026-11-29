@@ -1,0 +1,17 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "c868e381518626665273b13343f0318ab160e3b6dfc1ad4e3b366eb1b9520ba2",
+    "README.md": "8fde4ac9bcc76892fce4d518ed92e19a317840381fdc430bdd14d31a42f97ff9",
+    "README.zh.md": "523e8899397e64659aa5e4c3a62b6e0f002de42dd5da66ef853f1b27ef8ee34b",
+    "lib/index.js": "c3aecbfa7f41c71c6a8bcf22bd0fdd011d6b991de8481267d350855be127cb56",
+    "lib/types/file-address.d.ts": "0130c5feaf352c89776cc9f91d144f3d6d85e24a3dfe824d5d7374a403c25bae",
+    "lib/types/index.d.ts": "562f87b17b91811d40f5a8e5319389c83c06728a98fae842042990beb53213c2",
+    "package.json": "faf6559b2948666e50e8e5c91f4fbcb19caacc31cec194db0c8b1bd8811533f7",
+    "src/file-address.ts": "e54979d7970c09a777d9917a098ab0de8768c60dd198a97167480ffde9bc8f7c",
+    "src/index.ts": "4969445e5b05d51644a85f7ae0a76d86432fd8ba43906085484cfd154ac341d4"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-util-workspace-path",
+  "version": "0.2.2-rc.5"
+}

@@ -1,0 +1,33 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "bc1d41d691b5ab3d6641352c8db4667737a7f3c9650556d70f4656b89e575223",
+    "README.md": "852036537c2f20418ded6859e191e550549d1095e98fef426b41ff5daa0c4cb8",
+    "README.zh.md": "873469822472888ede5ac8aa6c27df971af19577b42f5c06d660cf287ea61851",
+    "lib/index.js": "970dc4c00c488f11d96cd25ad3bbdc4d034ed754506b2c0c46563b75102291ac",
+    "lib/types/index.d.ts": "b304f2ef27126bff3cff44749fe322ed713aadad01dd8cb32a1ec41f77c12a95",
+    "lib/types/index.js": "3899573c6efd1597e97e1e38c8ce6658aaba5a6044ac9fa998068d6499908045",
+    "lib/types/notice.d.ts": "8f2bee9bda101e73f4aaca1deb63e80028ac5d1b989509ffcb8d585a049fdabd",
+    "lib/types/notice.js": "0e8b5a28ec71431042097d3e8984e4e3113b11e0a587abc5fd0a08b569a6a095",
+    "lib/types/retention.d.ts": "420c3ed5d253e4aa4cdacbff3e1cbb74b991fc83ff1106d9e83bdbe536d3aef4",
+    "lib/types/retention.js": "37db0b5b6b216003f69ff78cab170a232a55cd198bd63d00fe17608da9a8bb1b",
+    "lib/types/types.d.ts": "216e2c69a3ecd1887bdda2b2823eed217fc6b6aa49fb5d243530b0c7f63b8adb",
+    "lib/types/types.js": "7ee1a8ce902263038ee792076c6ba32fb380f52523c4ababc49505c4251bda60",
+    "locale/de.json": "bd4d8ea6a1a4cf2b15b14173f20e31909161fba18c44f70e60b65adb00db882b",
+    "locale/en.json": "1d1c62c1bed3bc557a1a2f3ffdee0d805a56128146f5ca4a1f6465fd3f7f2bc9",
+    "locale/es.json": "d510d1f6fd0b5f5f8cf87bb09c10d37eaaeb5d76a8cc468f2f5fffd16ed5925e",
+    "locale/fr.json": "53d02c67b160365dc8c13b2972bbb55e3684dc20b2afbf296d432abf52a9bc49",
+    "locale/ja.json": "2bd758a87e3636f97082dd432c7dc8da14165aea3425871230a545a69d17ed7d",
+    "locale/pt.json": "1d44fce12f83526a3b63b7109152c2cee3ff4b27c2042bf721f9c449b8b402fe",
+    "locale/ru.json": "2570c326a14408d5bc569492896515ecf31cb66a8449d95c6490d3c88394fa2c",
+    "locale/zh.json": "293ed876bdaf9427137db25dd6bf1eeefdf2230cfd7178cdcd3a67c50b2c0871",
+    "package.json": "f47263e55174f99756885fd4b9252a98a5af688f5b954b268b0558d0e7b0f3f4",
+    "src/index.ts": "ba9f8d0f9369a0f1a9f282b48e6ecda166ec1b368dac0dd2c0c743ae8988b342",
+    "src/notice.ts": "89d9e6caba1388ecbe7eb5149bc4adbd0e270f4683ebfd26d1b3138d0ce9de98",
+    "src/retention.ts": "d5bdb2d450d368361703aa7277ccb91507e9123284f6a3a960303691cd8debf1",
+    "src/types.ts": "55deba8a5eee129cf247c826582fd957f87db50060cab0b8e73e27a85bd9850c"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-spill-policy",
+  "version": "0.2.2-rc.5"
+}

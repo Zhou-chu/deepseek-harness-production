@@ -1,0 +1,31 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "116f69aa3a4db1a66aaad205690ecd739f438dd06383adb5c3c1f62467f9b986",
+    "README.md": "22cc54d7bae3adf92431f21fa29e2a30b665cea000f07bc56e7aaf0f98d81c82",
+    "README.zh.md": "2fa451dbd373a8e9e73e00055383bc9a44560b35db13d41408a7cbfd2a22c196",
+    "lib/index.js": "2fb4e8eea117765b77e41513d21f7ed19663e2c01476f1c7dd9c3fdff561ed53",
+    "lib/typert.host.d.ts": "5e2d26ee86d0fe170dac8cd3f5854e67bdea334c57f40a5766ace57b8304c17d",
+    "lib/typert.host.js": "5d3b65f9e10e272c60ad30b50522e25037bf4bc0078da555fe3f2cd178e75cd6",
+    "lib/typert.remote-client.d.ts": "3c09c97e299a987e268f67be624bb43a0fcc07472cb9e51fa782e70d040a0d2d",
+    "lib/typert.remote-client.js": "7d1083ecdc15e9d35e7bd07a5bbca1900f67150361cb49dae97cb2dfbd4c92c0",
+    "lib/types/index.d.ts": "e88970a16ee8c6c974ea072f1d16db7367a063381d46dee5f5325402ea9c633b",
+    "lib/types/index.js": "5a7df2430a2144d170a25a5d5ff9ae4558b8b4c91b25a53c78d422deaa960e58",
+    "lib/types/types.d.ts": "0bca23a1c75a0a06ce904cb27a19d6de3fead3c00935bfc0c7d85d7eb2c5e343",
+    "lib/types/types.js": "62cccd0f01cb41cfbf304beabf52b60bda45ebe6ced6ca9facb36e2370ddaa5f",
+    "locale/de.json": "001b9c25a8c97ff7432f41f8351ff425389f1d70a5d8331295f7bd4c36c730e8",
+    "locale/en.json": "758235488ee7078f9db6a23f7ba6a47641247bee508dc222d0316a20078b2c89",
+    "locale/es.json": "b0f35b63b8d96c6880ca7565353fda6a0ca11cbc18fe1444783ca59badb3a6a8",
+    "locale/fr.json": "f1b4c2197f4bc98e21a46f1ce4ec0fe38096886f1caa32b2f2b6839d99c4ee7b",
+    "locale/ja.json": "0abfc77cb11e8fafe63a377384ce2bca8d8fc90657adb068e51f3f701d1f5254",
+    "locale/pt.json": "c8e8afc0fd6c6b19f68ca1799498009c7bee91660057db269a5fa537202fa7d0",
+    "locale/ru.json": "2bde49d8ea4caafc9c2c4bacc7720619df10700bdcf403cd3d8eb4af26b3ea3a",
+    "locale/zh.json": "e4a937eed5c4d30e387e036cf3576c55fd8283753f8114ef9fc13fc63d1a82d4",
+    "package.json": "0e9d3c49a7423e6193d6ed67bcbd9fb55006e346ff6dc9c11a8fd746917c8c6e",
+    "src/index.ts": "03b5729262b3d8813c32f3a5b8f22b12f647ab430f9d1e70f2f2cf86fcb88f98",
+    "src/types.ts": "772d59df2473c5212f3d79f5993963232ac68060780a834d00a9f63011d8c458"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-command-feedback",
+  "version": "0.2.2-rc.5"
+}

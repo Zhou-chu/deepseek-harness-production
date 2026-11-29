@@ -1,0 +1,12 @@
+diff --git a/lib/client.js b/lib/client.js
+index fb84b16482287f75347cda98f6661bee2f4709dd..616d4467b6df4a85f153eb7c955eacdf31e86e78 100644
+--- a/lib/client.js
++++ b/lib/client.js
+@@ -512,6 +512,7 @@ window.__ModuleLoader__.load({
+ 			}), "markdown-preview: dictionaries");
+ 			ctx.slots.inject("conversation.chat.turnTail", () => ctx.slots.register({
+ 				name: "conversation.chat.turnTail",
++				id: "dsh-markdown-preview/turn-tail",
+ 				priority: PREVIEW_PRIORITY,
+ 				select: selectPreviewableFiles,
+ 				locale: NS,

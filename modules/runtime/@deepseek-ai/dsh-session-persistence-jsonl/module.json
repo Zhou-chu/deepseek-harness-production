@@ -1,0 +1,53 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "bacd3d3194d26ae97e60e3a7b04c803101b36c416312e103e0415b998311c900",
+    "README.md": "85392cc2c4655582e2d29b7e848d08bf8681bd0cc36c6a30eacfba963821581e",
+    "README.zh.md": "47e3d93e598222214773bbf9173c34d68d5d1a79ebaa7cc712ca1d9342976195",
+    "lib/index.js": "1ece400e3b6acc39b0b037b0251a0c15970de710d8418388c30a7630d64c963c",
+    "lib/types/catalog-migration.d.ts": "dee8e830dca13ab3aaef72c61a0aad5881089ab99095e27dd826dd72386d94a7",
+    "lib/types/format.d.ts": "deccb6e31d3a84a11122b2fb5f4b244aefe5dd3c8d34fe598da7ff4e6b58d294",
+    "lib/types/generation.d.ts": "98e0a24166a91a4c737ab0ea62d2ba0b795aa10a4939f3c3d2db3ed522aacb9c",
+    "lib/types/index.d.ts": "a0508a5c516ad8c293de03df67371dadf0e4ce416959f2865b0f44c75e7f62d4",
+    "lib/types/lease.d.ts": "2b80f7691290130b2815dadcb4eb4fabfaad4b6eb1a93ba818084d41a5e6526e",
+    "lib/types/migration-verifier.d.ts": "a2e1cb89ff8006f07a0195f5fedfc7bc6d20fe1c6ad7d75a992336dac53f2d67",
+    "lib/types/storage.d.ts": "82477803044f5a9e8463384a38b2ab1f9ecc64164c6859580a756f1bc7e55d97",
+    "lib/types/testing/generation.d.ts": "1da765e30572ce0f285798831ec8d3dbc3ecadd6f7a797a4fd735254d1ea06c5",
+    "lib/types/win32.d.ts": "364e6b54a78280ef60dd3a93b521284c1ba52bd640fe7c6e7ddccb096855dcf9",
+    "lib/types/worker.d.ts": "31b66ee58ecf78c8f3ca920919d5fb1226d4bd4056e0c10d2040a13082067d85",
+    "lib/types/zstd-private-decoder.d.ts": "3ac7e1537b6c11ec9cd9e5961311e1e356f704512871ea7006fd8243ec9ac332",
+    "lib/types/zstd-public-decoder.d.ts": "3155e2b6185842374fb0d4f4dd66fd4999d64131e9e17556b8e0bd67d7a777e9",
+    "lib/types/zstd.d.ts": "5a5a0edd38056a002be5a6650a1535942a41bac0d61ba1234b9c04d8d4282438",
+    "lib/worker.cjs": "d327c584cfa2730a9a0fc4e98dafbad36b59d55ba1456798dfcd3cdffa7525ee",
+    "locale/de.json": "513f194372a1a4d1197ff36c073e5be275c73da0381dba30444fc00a1cff4426",
+    "locale/en.json": "42954c226713cf426aad6999000f1e92c03c766e78dfb266931dd84bfae94a8b",
+    "locale/es.json": "e4c251120fdbcdb2f14dacee79587a81a9a664eeeadb7d0610a2fd181ef8ca08",
+    "locale/fr.json": "218a88172c9602a5e4fb7cb9ee0f99967da551f65c8c64eb7c64f6c2156a62f8",
+    "locale/ja.json": "04a12ccf50280430a84b19c9dbb0815741503f127ea01e5ae9e3e0b734da9647",
+    "locale/pt.json": "81c25f5b97f0fa918fea6c2c37ae36a33399d2aa59161b8d130844df0e6924c3",
+    "locale/ru.json": "7b6a32cc346dda2397f93182b32a1f620830db54243255736fcfac14369ab4cf",
+    "locale/zh.json": "35bc0cb94928be56b65e04758ab21b240160385d9046698f54c84dba3f4f51e5",
+    "package.json": "ce8d2e8c745437a06e33ce6b4693013fcf6d05f474c0176c3fff26c8f2ea6c92",
+    "src/catalog-migration.ts": "414ffd8d3ed6b80bb239f54916ec64e6b5f3d06ebc5a0d950922391271d612fa",
+    "src/format.ts": "87d536ead041fb953f866e0191a79b4dbbbc510aee1461706f9cdc2e4c46a038",
+    "src/generation.ts": "43a400aaa47be789173ef4d5dd3226bce374cbfac300c2bff199b5a7d108efd6",
+    "src/index.ts": "1475457333ca86a01f7ea72dcf33de25b02be8b9c670fb32e8b99d8efb54cd81",
+    "src/lease.ts": "377f24b1446382d703d5f1346f44e15a25368a0e7967e5bd41db700a919d7ad8",
+    "src/migration-verifier.ts": "244a5e3b999dae197028cb6f89ce6c0dafbc8c70bb05e6c21f50751f6113c7ab",
+    "src/storage.ts": "57d5fa1d7efd17789d6a223f6aa5e06b79092665bea13f8a23d3bab644d066c3",
+    "src/testing/generation.ts": "247585cd39569c8e157c8f13495403650563c545a9d35e2be2807e803800b7f3",
+    "src/win32.ts": "410402b1b28047db87bea4c7c60794d0f1f7338c7b736e06fa43e476f479f579",
+    "src/worker.ts": "1b5c14f911db5a4061cc1427aef47a58f608b74a1266da72379977dc38cd9805",
+    "src/zstd-private-decoder.ts": "db477a521ef880f8703038b1bee4b30705c59c9f4f5bccacda5c2a978dff0bb5",
+    "src/zstd-public-decoder.ts": "d5ac67fb55c01da8fcf4f73f3500f4b9463cfea0ce1d9e7f02c973ddfb5035a5",
+    "src/zstd.ts": "fb5a0a148b0723fba4083670d6ba654794f40a30815593e99a47694df6945cd8"
+  },
+  "overlays": {
+    "lib/index.js": {
+      "sha256": "1ece400e3b6acc39b0b037b0251a0c15970de710d8418388c30a7630d64c963c",
+      "sourceSha256": "69efef5f84dddf947032bc1425067878fa610416c8885acde2ded9b01230c9b7"
+    }
+  },
+  "package": "@deepseek-ai/dsh-session-persistence-jsonl",
+  "version": "0.2.2-rc.5"
+}

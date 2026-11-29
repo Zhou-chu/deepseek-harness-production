@@ -1,0 +1,30 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "81e3d6180dedffe3e6e3cc820f714ca0d8797df178228b4cbf6e030dc4ca8d56",
+    "README.md": "1901dc49d69989d7cee0febb5f8d2d16af45f8a079c4489c8cc3c714af8da7ad",
+    "README.zh.md": "772105d59fe6f012485607b6fc9f4577a70802a30344d881ae7b216529cedf73",
+    "lib/client.js": "8d5b3495323d68365a81a6c49a066760fb3b7fe6d3e288c5b8855d517022c6f4",
+    "lib/index.js": "55c76f3ce864429a4c0e8a8b61b17b802df5b62a9bde284f5f6b478cb14aa1f5",
+    "lib/types/client/contract.d.ts": "2571f08e30f7b930e8da35237105471de965012f643a6c591ff4817122380392",
+    "lib/types/client/index.d.ts": "4ac5920c361a2cdabada436136a420b05b1166103226a2816acf133f24f20b95",
+    "lib/types/client/resources.d.ts": "31ca56f12347024b134555f088485052a0830d7debf412891f113a030d1282ba",
+    "lib/types/index.d.ts": "e6d5cebeb724f24d61c556da2f57f53c1091d03952ee8bea3ebe119d44f8f6e7",
+    "locale/de.json": "4460c390fc11d638fc15a0986e37b116477bad193302a815587f63bd5b039880",
+    "locale/en.json": "79ce1e01644661c8904e0c17722a065b901175838b7ae6ce27d35f9476c6512f",
+    "locale/es.json": "72cbcae1d11d7d3c4a8c0debf7962b299eb15f531da9180b86989df653215a27",
+    "locale/fr.json": "eece8bc554cdbabbeab58d038105d570d0461347d18fb56e13e9f5918d3eceea",
+    "locale/ja.json": "920624f8f16dff495ff305bd6f7020ed531765da6e1c7bb1c12ff314b3a5cb37",
+    "locale/pt.json": "44e055721a0b30c45aed0b93208c1d9966e9f20735b90ef9bce1482e5adf004d",
+    "locale/ru.json": "1ed81b60779219b358d5370fd25a5f6c27d660d0b097625f9869f64c50de502d",
+    "locale/zh.json": "383c5fe706748605130cf175ed4f9eb3028a02c82de4a5ba0eab91696bf8bfcf",
+    "package.json": "161976159cb2d9b6bc81c0933431d4627dcd95c53a4567cc13cf2f08a9e8f3ba",
+    "src/client/contract.ts": "a97eb6af7a0bac96bd6d9087adf810ec0ba9f832c2bcbdef1496cf1284c4825d",
+    "src/client/index.ts": "01dbbb45cab13b62ed292473b9eeccacc4b184a1cdac61c9af8d50efa34c6011",
+    "src/client/resources.ts": "29af779c2234060d731dde6d78dde5d80897377fd6bfef8873e0a33f988ab46a",
+    "src/index.ts": "ff84bf22e609747a0e28949a6f197918a018047e84b43c09516f9baccb91aa31"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-client-resources",
+  "version": "0.2.2-rc.5"
+}

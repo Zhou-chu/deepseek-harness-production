@@ -1,0 +1,31 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "3d906c18b8e87b615506da6e924f2816b2ffa4fb56e26694ddb37791a1e229d5",
+    "README.md": "280b316eeaab80cf833a61bc581596ec39aea5fe23e75fb9bae4274a587e1429",
+    "README.zh.md": "0e38a3d7f6cecdd745075118c5a5c0403dddd29e2e0fbdc88e97e953229e1bdd",
+    "lib/index.js": "4dbacd5d35857b9682a8a4cc46500a7f2594fbb642c0df66d693e0eeeef75a92",
+    "lib/typert.host.d.ts": "5e2d26ee86d0fe170dac8cd3f5854e67bdea334c57f40a5766ace57b8304c17d",
+    "lib/typert.host.js": "9f9553cde998132628af4152b6d29b43ac6a3a119bea19084e5ec1748215037c",
+    "lib/typert.remote-client.d.ts": "7081d9de4fe1473cbae99a93558c10cebb1d3b4538581d157f334e8598211a00",
+    "lib/typert.remote-client.js": "21ae89a753b4cf37acdd3c60c2e2966b0d7e1b35fe4fd9b6b72fd30832d3681e",
+    "lib/types/index.d.ts": "dfb0c4ec93060fe90b641b1b52fd5d47929566b8321cce95f0c9d7a771fe7eba",
+    "lib/types/index.js": "22c80e3fb9d61f5555e1a9ff14d454d5a312ce7823574a68f6c91959e74e0a3d",
+    "lib/types/types.d.ts": "0e1301c0c73f1a3250605c4ef0d49330a23c471b90a6fde32941a99ad9d743d3",
+    "lib/types/types.js": "01ae2a5b120382f9a648ced7ee8507493a134f216d100fc61600c6c9738235d2",
+    "locale/de.json": "e16207ae401d0049221affc63745c41ac85ca019dee74f833a61e051909d7849",
+    "locale/en.json": "c16579da05f8f8330e03c6437901628685cf5d58873bad987c83f5c8771bda3d",
+    "locale/es.json": "81ce166a9d1865778087448d88c1011a519b60e9486c24f31739a46f7e86d098",
+    "locale/fr.json": "7de4d425a1e2342eb1b7b1db139392e9279152e10dd0277ce342bf04bf1e7dfb",
+    "locale/ja.json": "b6a5e5a08cc3fb6a707203e904ca095f75f230f6f5bb5e9ce60935c9df6bef14",
+    "locale/pt.json": "8dfee960f4fe201607b28687900c25dd828e85568ae8fbcbba8f1ebfa3a2471e",
+    "locale/ru.json": "5a55cf0c28ef7616e9c4d6afa7761bfd0dd8530571e4bddeeb40cca1a6ca76cf",
+    "locale/zh.json": "d1b18974f7f16a666d3bcf5ce0fe3ac15d96ccc655bafaa909bf05964c0c9b84",
+    "package.json": "433eb22a36abab76c70e8de32f4ce2969c664b2cf753e460ad33dac0f5822a81",
+    "src/index.ts": "e8c12615155c5e7a6986db6fa4515071479bf2581d7f19e81d844f82c96cb527",
+    "src/types.ts": "06fbba1b655d3369d14a299ea3cfd60ffa1df6838367d1c78fb180a2198172bd"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-host-plugin-inventory",
+  "version": "0.2.2-rc.5"
+}

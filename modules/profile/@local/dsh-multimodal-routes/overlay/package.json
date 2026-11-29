@@ -1,0 +1,8 @@
+{
+  "name": "@local/dsh-multimodal-routes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Declare image input for models an upstream adapter's hardcoded catalog does not know about.",
+  "main": "lib/index.js",
+  "license": "UNLICENSED"
+}

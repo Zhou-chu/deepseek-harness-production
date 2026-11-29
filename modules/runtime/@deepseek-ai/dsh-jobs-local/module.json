@@ -1,0 +1,29 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "c2ef450261e58871aba6808195620aa6a3d26c7a30518aedd2a843185d179f6c",
+    "README.md": "55de5405effdb7b02359e7a17f798763e2b580ee909cc1362126bfea17025a94",
+    "README.zh.md": "e38414a3aee651eca78dc0665ece7fad8ec24d79923120351c978255ce20baf2",
+    "lib/index.js": "8ff369369641d05999a26872b2df0608ebe7397dbeedb6fc6601fc7ad93a4ec2",
+    "lib/types/events.d.ts": "ab0f1101c4a7b5a2234fa0b2691d2cf44651b7e0327770ba0f13fad0eb6987f2",
+    "lib/types/index.d.ts": "87c2f888ae892e59744b51f07b5f866974f09a3abf71d640258c2fcf8b983ff7",
+    "lib/types/pump.d.ts": "976a5395139216660ff96590ab47868da8a38b331a59c7aa2f7316082c8e843c",
+    "lib/types/ring.d.ts": "f749b55b211657d187d69c77ae9006db7a6f289758c7297f1574091380f5a585",
+    "locale/de.json": "3fce155f847fead708e0137fe10698d21b86c971f9af7fe63f1474cc1ed70fee",
+    "locale/en.json": "36793a69c91552933f06f696ff8f1ab9db0c73ccc89be8e91cf115484907eaaa",
+    "locale/es.json": "69eaa26df5278b53df1f998bfec664e0a2c430880451d5d4a45b4c7c2d74e524",
+    "locale/fr.json": "87d03732c17e8e477445af4725c60b370f94642e4ab73f53cbd004cbf8fec073",
+    "locale/ja.json": "11bc8c415e8a9e50f3260d3f0587918df9afac5ae2a47a96c03396b99b9173be",
+    "locale/pt.json": "03db10c6a539d11f815928e72d4b2981618c4e511871f19cbe4686891609e697",
+    "locale/ru.json": "ae087c9dde6eb32586db40539288e9343a222806ae0f6a30584554284b1fc50c",
+    "locale/zh.json": "3e67862596bfc235708f696ecab88dd1868f7772d4af40612d7904f8d6c9b917",
+    "package.json": "5c30381b190c2b34a9d748413b69c2c85565f5cecc0d5ae97cd34e2d15f2ce87",
+    "src/events.ts": "e0d8eef812e00653f808f4879fb0b4b460f6dea0f5b99c9505319a877018b78c",
+    "src/index.ts": "d25e7abb2f72c7c592405f8dc9a99a17092d5c55d2014bd6e95b672f24d7eb22",
+    "src/pump.ts": "1c26ed31582dd029f59b87c444842d7a4d632b79e509c4f3510a95d275341201",
+    "src/ring.ts": "ce5c351de29390a08cd459bf9b71194a1da6bcfceb6bbdf06ae4b8367528efc9"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-jobs-local",
+  "version": "0.2.2-rc.5"
+}

@@ -1,0 +1,24 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "a23e2b7390eff4ebf29cf07e0315038368942ac11076966453c7cc857601d9bd",
+    "README.md": "35e1a7d2d463aa8d584161d49ac9781df40b652edcf3ef3b5f266cd4d2ceff3b",
+    "README.zh.md": "2a96d9aeef0a449c424a0aafc94591411c938460860256c85c3befbb61d877c5",
+    "cordis.patch.yml": "3f13611403e1c7611b9a9609c0407b30064d1c889c65147dc27d70145e085e57",
+    "lib/index.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+    "lib/types/index.d.ts": "34517205d20e1914b15acc95906b2098a7078fbb9270fdc567eacc3ded9ac8e0",
+    "locale/de.json": "2d8f0d7d3fc3dfa57e77c0a5cb10353a15b4dfa8d3fb37047a317c983df9910d",
+    "locale/en.json": "8476eaa7919e698578bf46552ba08e7a1da642ac042e322526586c80954ab0fd",
+    "locale/es.json": "602b2d8cee852b4126ce623209389961ece07401d92d92620e37283db5076f71",
+    "locale/fr.json": "c035c7767915be557889b6a8723fd72c4f6e64fabdc6e1b3f556775b0c0bdb80",
+    "locale/ja.json": "25b0c3b7040ece7ea794c5f67b0622437fd2e8b2de6790371353b33db5cf951c",
+    "locale/pt.json": "4af577a473d17fd4bb8014d579fbb813998d7b222a0273ebee8a374e1ac9291f",
+    "locale/ru.json": "0a459962d5a3166b5fe4d74fb2496c60d8a4851c0c7e9f7a9c9c7d6e73460677",
+    "locale/zh.json": "2a7657bdf0ed4a28ff436005bc989f793d933d481c3e2dc9c4e2bb215fb1165b",
+    "package.json": "10ca653e584211e6fe551af1bd512d9b129dd3c9aafee8777742e86fd7364677",
+    "src/index.ts": "ae8132bb80c9669a8bb26e67339f9974f82094433dcfd44743a11a6f498caaf0"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-experimental-voice-input-bundle",
+  "version": "0.2.2-rc.5"
+}

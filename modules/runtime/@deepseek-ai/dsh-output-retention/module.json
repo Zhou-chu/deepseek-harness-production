@@ -1,0 +1,15 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "95850473b9e3a42163dd2f7f389a538f39ff8417c6e00f5712f284d3b0892d2e",
+    "README.md": "ec2de90c305fab3329ec0614919fc6975d46c8ef09238348b9c32617721acd39",
+    "README.zh.md": "d5f169860deebedfe2d4b4aa91a5bac06abd4034ea571106c5445aea89e9732e",
+    "lib/index.js": "de82f0000afe5b8cc846aa489ecebb589ed2fa7a1557290284bc8deae8ba9b27",
+    "lib/types/index.d.ts": "cef88ac943895fb777af7c1395cdbacac37dc186fe584903553ea5eebccf9aef",
+    "package.json": "b89076dc45314da04dc7d5a115554201287f01b4ea30352c6464305a82e448f0",
+    "src/index.ts": "fbe1c6ff8c6fc09e62c5b90fb98bcaba2ccddfd4cfe1c8e717a97a085ed405d4"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-output-retention",
+  "version": "0.2.2-rc.5"
+}

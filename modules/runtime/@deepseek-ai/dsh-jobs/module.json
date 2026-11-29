@@ -1,0 +1,31 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "0bf8eebbe9303b2dcf2a47112ab341a0469849113f7d3784bae65879bee175d8",
+    "README.md": "3f54e6694050345db8290a04c565758cad4bc8dfed1c6e20c0bbfdb91e2ab4b3",
+    "README.zh.md": "aa22eef2f82a007e168fca269309c23c9cb11b5b755040ed8ecf6ba9e1c828f6",
+    "lib/index.js": "5a211fa87fba80542ad8591c86ad4be79751d743a683def4355ef0f0fc9c1a85",
+    "lib/types/archive-admission.d.ts": "db07af0c125eeed3f36887ee4996351f8fd370e09303f52cc66de30486652271",
+    "lib/types/archive-admission.js": "bd07b6e184331641ca4f9720c2405097b27040efe23d1eaaa1c68dc351ccc718",
+    "lib/types/brand.d.ts": "dfcd6a3b14b63509e8127fdaa801036503f03ae4d7270b4ed68b1b3d0d5cba07",
+    "lib/types/brand.js": "2a5cca0c8298fe43d0bc3923f5d7b040391e82f978e2421768d3f82ac548ded3",
+    "lib/types/error.d.ts": "3c19aca89a4b4b46c8130b99375607ffc11ab23bac80bbac8349208bdc26fc03",
+    "lib/types/error.js": "2b86d9abe4877d43be1d3714ec81ec2c002237adae485da0b0d0e240ac93aa5f",
+    "lib/types/index.d.ts": "a61640dc4b4418cb04f5bf338b9233c615d4bd22ca52a8888a5071fbdff1cb9f",
+    "lib/types/index.js": "53d4e7e939c9cdcbe97120d664017d89c1ef5a91d56cc37812d246a104e2cc6e",
+    "lib/types/types.d.ts": "dfa69379032dfb95461e9e06e1a88181f12be005129b3540f78eea015fe4dcb1",
+    "lib/types/types.js": "f0761bbfcdfd477f36a2fc181d328cc4e1c89b157cabd00426c4151a67b00ba9",
+    "lib/types/view.d.ts": "d5ea61cf5f40b61b6f9673b944b5769f9509b0d02d18c9316bc8dca76b685d6b",
+    "lib/types/view.js": "a83eb92b29b5f9f747211fd0cc66d44dff47784f77a2b32f96d0d6f8fdf7b4e0",
+    "package.json": "d80af5836d1018fcf1c8126aa50d60a922259a744c74696286ec6b4735b3424c",
+    "src/archive-admission.ts": "eb9c37cb3b2652fcc96f9a5d400f6e0c8a2861b963cd9852627a9d10105cf988",
+    "src/brand.ts": "48e068841864920d101cc2971ec8e772212f72631930e3f4d5dbc67be6d0f661",
+    "src/error.ts": "ff5839f66716a299be5dd0d9b48af36d4b354a44f929ccdb371b4227635f39b3",
+    "src/index.ts": "7c6296b1365d8e139183d4d8314b5ff06201c4b1ed7b68c4ae4475ca391794b1",
+    "src/types.ts": "d7f89fd44ef3e6fc1871d457e6980e84ce1b24a2d3dea146e4442dd11d4a8af5",
+    "src/view.ts": "6e5a2953e4490a4a1fb3aad0d6fbcb2411465e1e0a93a19d0ded83f89f80a6e1"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-jobs",
+  "version": "0.2.2-rc.5"
+}

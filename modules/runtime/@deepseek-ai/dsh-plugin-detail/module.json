@@ -1,0 +1,28 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "ccebb464d7c4ab5d48f6cf74b9176554ef1c8902bad6d60ac3263502310ec16f",
+    "README.md": "f6980a675a2105b29ce50f8018edd3f8152cf2c713951dfbcdc55acd2b004feb",
+    "README.zh.md": "745b6bb555b7660fb1ad8203a9ce3b8dae47aaced943c4dc03c45ac1b1d466e5",
+    "lib/index.js": "47ee52c67c62b35af811e0fcc337622f835d1eee70ff5e78ef3f521df3849dee",
+    "lib/types/document.d.ts": "dec7e867fe6a1ac50f6b8fe749a62e7fa98dffbbf47d40204c94f2d7cccbc478",
+    "lib/types/document.js": "d2ce1c5f445256c6e26e1dc2b935f8dd8507a05c758fc156e0861c79908f549a",
+    "lib/types/files.d.ts": "dcc78ae6170a512256e6028480acc2108abb18f4527d3907defed1018711a1d8",
+    "lib/types/files.js": "f8f42046811d8ff854aea45eb025a61e05e78b4085b88e2d0086d7d92d6429a6",
+    "lib/types/index.d.ts": "f342074d5190ab325ba8bbdea4cb0195e8d40e8a454658b1fc3873620d029d68",
+    "lib/types/index.js": "e65079f69221d39d9adcc7b36349cdf177b92a18c2c1c0a819d605681c55900b",
+    "lib/types/response.d.ts": "0b15cf27abd427e7138278374557af799e7d500135832ce7345fa7c7747eb20a",
+    "lib/types/response.js": "1f52712d19eff773ec749b125985477b5bc8f609dfe90e02187c8932a8c9a5af",
+    "lib/types/types.d.ts": "5fdf6284e7fa60e7350f09fd4e3cf380c29159a4b5629907d4d8ace13c0f8db0",
+    "lib/types/types.js": "cf3a66350c28a7d981239a8dc65d692836d0a7fa00dbb5968e7756cfb0020969",
+    "package.json": "c3be0ee66ff6ed320072f0f8ba3d5543542c1466f1372be6998a9ede93745e4b",
+    "src/document.ts": "c0c8af5d31bfbf0075da0355c5d61213cf036d2792c83e4a52e4472b4fdd7430",
+    "src/files.ts": "9e53e21a04f9ce5d2cc8803af701b2db86acb03fa566f90dc82800567749cd13",
+    "src/index.ts": "bf23e2d8eb62680903a872f4a055d1cb20cb5d116e3a3297d36ffc40e40610c9",
+    "src/response.ts": "d5fd41cbf75c3742c8cccdfe239e31a93bc06ce1b5a68b392fcd2ea91d166c0c",
+    "src/types.ts": "59931e217bdcbdb99ef88727835be21d9b08da9e91517d57de83d0d9a764a422"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-plugin-detail",
+  "version": "0.2.2-rc.5"
+}

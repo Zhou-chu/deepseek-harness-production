@@ -1,0 +1,26 @@
+{
+  "area": "profile",
+  "files": {
+    "README.i18n.yaml": "0f0a6c9cb4a4c2c8c607d287dc73a1ed0abdac6db531a6ae5b0b4b80053f6963",
+    "README.md": "ee8260f1bb5ebca0ed5ee8a1c2329ae674728763e2aaaa200f20f892baa4f575",
+    "README.zh.md": "cc0a682a1c6b3720a2285812d3c0ce1f3b92ed9005e22f36a0adc50efd473bee",
+    "cordis.patch.yml": "54ae93afb233a7df553877da31508d612e11f1abec6200e4cb1fc16a8036a8a3",
+    "lib/client.js": "33048591c1df9069b6b7b91d0093bc8f8b1869ffdd8a574a0b468d68f47c4b47",
+    "lib/degraded-DtoWhWX-.js": "b3810c50a72ff1e394fdf6b7c467ec9bd13322d6b3f29447c6367c65f50d6ffb",
+    "lib/degraded.js": "1237c4be8d1543205ae756ff6d3e3d2484d794c1f53bac42cc9755763ef5b877",
+    "lib/index.js": "fb2978c326018c37aa9a285bec1930a0a73126becf3ee3f8250aff577db33738",
+    "lib/shell-ASnggGNt.js": "d5c09486445924ad21092bf7e7fde2ae6e4565946f5cf2c54963fc031a9cbf1a",
+    "lib/shell-BhksEj57.js": "c9ac6d856627e9d1cabe35707ceb42846bd2d8cfdbc36776c8a9b1d13d7f9f21",
+    "lib/shell-Bq_Sd0VW.js": "f39eda84eb257a906c336052772111181021ce9776d8f9a63897bf9fee8ab3f8",
+    "lib/shell-Cy3SQcUJ.js": "cb55b2d79b0e195fafa5519a9b452836588eb86da691ea3f2ad3c10ea031c957",
+    "lib/shell.js": "fc84de55143e8fdda41747175d0e36b5ae7a5b8d8eef5210eb72bec5198b000a",
+    "lib/shells/package.json": "c8abeafef2ef69fc38336321ed9b8d4e743a3922e1b6eca6e7342587ad984d73",
+    "lib/shells/shell.js": "d3759dda7617ef63eb194b97ee0080fe26608a9d38badcc3183fd4016711eb86",
+    "locale/en.json": "411afff1ab85e8c89a80b368a1400a17ec3b5603f095f0c1aa41791c5abcdc6e",
+    "locale/zh.json": "3740d593a116f4ee403ccb01da19a1ebfaae0fba1f685cc9cff77f5dbfb8054b",
+    "package.json": "d29f6064756360e8cad94448cd623832ae5ce43d231d277435be4adc6eb16cf0"
+  },
+  "overlays": {},
+  "package": "@linxin666/dsh-web-all",
+  "version": "0.4.19"
+}

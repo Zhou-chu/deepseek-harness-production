@@ -1,0 +1,33 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "41e3630236523cff851bbfa434f28e6912e9afb5933095044c67601d946148cc",
+    "README.md": "6dbf9a2e61062c42e4acb4c9ecec29f31c589a3fe026bb59ffb269790b707c54",
+    "README.zh.md": "bd46b45c57bfeed32b11f17317357fec60c9adf33f25c76547f4e79eb92b3d78",
+    "lib/client.js": "ec02a8103f81a027dff31623be04bdc130a33395f3e25cc993b2d43b567d3d15",
+    "lib/index.js": "3350d96219982749205ce04533f3727c8edbb789278bfd0e3f847e7ba41c5811",
+    "lib/types/client/WebSearchCard.d.ts": "29081dbb7b6062e8d6dbe4418edee7793d95f448020786e9ca137d5678d1731a",
+    "lib/types/client/index.d.ts": "8907a8ebe6db50cb7290812ac5c367209ba28d521c6a608fd7e3d9f0cb278df1",
+    "lib/types/client/locales.d.ts": "db87fef97e1011ef49858e1c78f354cff7f083a69d20dad6b54ae00d6e3b5558",
+    "lib/types/client/web-search-card-controller.d.ts": "e889858b63b902376b89eef10bbf9ca70c667d1f4569c7a88231d9b223f4396d",
+    "lib/types/index.d.ts": "e2c0ec445c1d259c88c29e764a52c501d4c2737a6bc783a688ea2caed6816591",
+    "locale/de.json": "fd5780df2ff7351a3544c1566ffb326a6f76c7dd3f20b3b42fb41c79d556266f",
+    "locale/en.json": "8191091534e9e146e58705949229db817d11f6db1c88016f137f011a18cb0b05",
+    "locale/es.json": "71c6909121e42a24c6aaa1eefa954239a679eecdd186799d682d6dcdcd856eaf",
+    "locale/fr.json": "9e4a44c312269bc0aeb1f6e474ac5d7cd5894867a78b249b603cf999e13d0f4b",
+    "locale/ja.json": "754887166e5536fdf743f1f24b180cb9811ecdab2cfcc1b877f1518cbed8da02",
+    "locale/pt.json": "3ed068dc406759a975e75eb8cc03bf8cf9899a5de4e66ca6d7852a64d420c8c7",
+    "locale/ru.json": "d9d0e2b7665a8304cffeaf54e5b694daa976897feece9a4c212361e01e240004",
+    "locale/zh.json": "93a9ed180bb25efff239284ec76d48c06173ab9118e8369fbb25e735b1789e7b",
+    "package.json": "cc7fef80af7f0530a7f57864249ab3c4cd239a70253fe7c4e067203b174f2d9a",
+    "src/client/WebSearchCard.module.css": "79c9586e243b22e69840723ef00c27d2252bf97e287a0e2771c3aeb5be289f8c",
+    "src/client/index.ts": "40c486ca5c77ac397fac65669913d68066c901f9061265f7722089d24e1082a6",
+    "src/client/locales.ts": "da387bcbeb45fbe7f73e655ef7841199f6ba602754cffd0d423d69b3e249c2f8",
+    "src/client/web-search-card-controller.ts": "b7b0af2a9dade7f14c7df207ccac245719f8565b7d072d291ca4e9b9d4cbc776",
+    "src/css-modules.d.ts": "d4395f8ef04ea16601b9b84979df7de5af4ccfeb7b094c510f1442f3d8d5785a",
+    "src/index.ts": "81f48d6f021cb64c7aa113d56096c44f80caf85435f4210aaaec5a722a64cbbb"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-client-ui-settings-web-search",
+  "version": "0.2.2-rc.5"
+}

@@ -1,0 +1,19 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "7e014face0b3de1701fae2f8a0a3d651431cd4bc91847ba981095914c87e3589",
+    "README.md": "a6c3f77b389544b89f9977b1337f96163848d2087b24b9665e7b04582e1bab2a",
+    "README.zh.md": "5415fbab73c9ca7f43765450c244f01e187a318c7a16eaad4b6aecfbd578068b",
+    "lib/index.js": "a02b64f588a546c5278ba35ae4aca9825baf43c5f7a105c864698cb4805c3dd9",
+    "lib/types/index.d.ts": "9d340f262bddb67a2e2979f56c6a82f6dcb40499087d951d146158ca32f216be",
+    "lib/types/index.js": "28b778abc75a49404d94d23f26f414c5c22ecd8d653a0fbb578c03fc3d791d77",
+    "lib/types/types.d.ts": "2822a9a8d95ef8bf1a798ed20d26d01755043381cc7009215b6b5acec1441c16",
+    "lib/types/types.js": "a3d5624d7b915e99429c5585f5d158de3b4d206fbbfafe39363058ac9d24dbaf",
+    "package.json": "509e38d2ccf3b0e243ebd2f1600661c21f26a79acfd0d2ddcc65d40160424395",
+    "src/index.ts": "28f909be0f4b57c28f5dc89ab406a14e414e44f0ba09b0413fb6c3d5bbf270a5",
+    "src/types.ts": "3c8619fae5336a3f9c6fb6c8e2922794add5051d4ec0909c4b9b9d8a435db59c"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-host-directory-picker",
+  "version": "0.2.2-rc.5"
+}

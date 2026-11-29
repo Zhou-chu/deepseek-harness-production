@@ -1,0 +1,33 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "c710c4128c934b094bc148808b071c22bab785360ae4e6f6afeaa2b1193f45fe",
+    "README.md": "3f18ec7b6655de35b73ecf4505bfc8828c4d759e1d653e413f115c9b8e9b0258",
+    "README.zh.md": "3b95d2bd7424f3d9dfa58fc9a32b4c10a791c5a0c4d58d63b913a01f2b80e3d8",
+    "lib/index.js": "f09f60814d4e96a880f41b9fc3832f33c56a28f954f48810d8439ce83ad6ffa8",
+    "lib/types/agent.d.ts": "d10f0bf4618e11c1fedba9cb58b2a26455b6dec62e18e4fc6d0c53dfe15b4a07",
+    "lib/types/assistant-stream.d.ts": "e81ae829fe3f4cf470fd18c7dee019d0643c13b6df5a2b620698b62f1f809b8d",
+    "lib/types/constants.d.ts": "e57529f7cc7e9e4200b8a6c2c4bd48a927872d490a5c40163d9ba34b1278b466",
+    "lib/types/inbox.d.ts": "ec31f7e47ad098c61b5ca8f348af78c54a1f96295b5758470841b469b4b149d4",
+    "lib/types/index.d.ts": "14cddcb21b7ca35f3043b523f79c4265bb508d844c286f7761c1f793a2519a2e",
+    "lib/types/runtime-context.d.ts": "b8bc033f3eec33017e1e68b68de643c4e453bf6988e4eb1b76bc9e71ac09961e",
+    "locale/de.json": "3ef123c2ab010e535383b886392d43caf047fe06dc2872e4816279847088b917",
+    "locale/en.json": "623bd21dbacb0ab21a2330cfe3f65ecdb8c0c144532d3a46082dbf08875073fd",
+    "locale/es.json": "d101ea63c1994ae1fc8b756c78788935d3836af6453ec102a06af1f24d42c212",
+    "locale/fr.json": "0baed1861fb50e1c45e59d68c15aa81fdd195400dcc11aa889d0c0127753d5a7",
+    "locale/ja.json": "895e00ee34130abe0efeeb54e09ab9d57ebb89f0a426ee77ba27406d2cb798f8",
+    "locale/pt.json": "d9b522607522896a6a1f90f284c47501483d5b68d3e138475b4b02c1158b2682",
+    "locale/ru.json": "5eab4ae19dc5a043e660800a97f3bc79938bf94e1aa297cab3ace5abd78cd11c",
+    "locale/zh.json": "4640bf1aa06b93d73759094420d93afe75777658c77fe5c5ab57f47d73937ce0",
+    "package.json": "803301d2b51cafc5be842930e0d8c1ece352a622d545f06af874a2fe5a01dd67",
+    "src/agent.ts": "6fa6bd4c0ab2aaea988b92a3fd079fa38271f4b8065ec325a6ab09ec93eb13c8",
+    "src/assistant-stream.ts": "120d2bec5efeec2aa54bf0e4261a45282936272d610dbbab21eee36b902629de",
+    "src/constants.ts": "435d31d3c8740f5ebaefa5c12f22d7cda8ea8c6d018e6fcda459161174ecc971",
+    "src/inbox.ts": "336e10096a4899cdbef71e68da6896c5ed84c17a95c56729d17b8ba607bac1ca",
+    "src/index.ts": "2a00160a00d818b420dd0c0b7af2d50ba9fd4bdcf66c50d2126eaaf8cfe7d301",
+    "src/runtime-context.ts": "1dd0caf0f3dc4571d768783707580805d1cae4a4ac09f872775891cd013bad8c"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-agent-loop",
+  "version": "0.2.2-rc.5"
+}

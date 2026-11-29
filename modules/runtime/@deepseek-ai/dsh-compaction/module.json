@@ -1,0 +1,28 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "82661557f7ee27c9c28d96977856061e31803950c691c3d2f68ac7a1eb7cd2b3",
+    "README.md": "e6188b799ebad2ff8f07c076e475dbc7f2747b3c06c7febeb825d439b93bec3e",
+    "README.zh.md": "89b3745b1f2079ec06ce9e2052b4604c002796f867f164921b5c53f2d3d65df4",
+    "lib/index.js": "9db5200bd40b7d046e52308c7cbf209fd95946b22c0a7d10b0a082a992b04533",
+    "lib/types/brand.d.ts": "6958b4a52a4ff873fa92bc1d2f280a3e7226c894223b57016dda04fc6cfe70ce",
+    "lib/types/brand.js": "41bd3de34e50da12d5d92367ad2d33ffb773cb11a96956792965f50c5c17da41",
+    "lib/types/checkpoint.d.ts": "70162bea3873a47c630599b899cbc0f206a1eecd0032136cc3965d8d2e15824d",
+    "lib/types/checkpoint.js": "24401c5ad734a3070b5e3bc4b6d39302d7e4a0177a2d7ac9070e4a2ddb9e1643",
+    "lib/types/index.d.ts": "9d065049164a6e965de472c709c06a5531a5953f3e0f09155bb6428a1e85e405",
+    "lib/types/index.js": "8f4a0ee376040c218efd0933135e22f305f4c6f24222804adf1c04374e2f671c",
+    "lib/types/tool-pairing.d.ts": "74cc30a71e78bf17eca234395ae5cf65a3a783df81d0363913b307adf11cd601",
+    "lib/types/tool-pairing.js": "c9cbcec868555d3673703198cbb1bee9054aa3d1f9a53beaf45bb44b1402247b",
+    "lib/types/types.d.ts": "e78ba0fa6991f823d6e6019fee67d214d8c694b289c4f66bbf693410a491ceb2",
+    "lib/types/types.js": "e04a28ae63c690f1b3772d88443c66981b30f0b1426eed1940cd3c45950dae6e",
+    "package.json": "89f56b1c735a320519a13a09032c4c182b8b95496a3868f7b222eb495337a9b6",
+    "src/brand.ts": "f27af81196216a6a50faf5e15da75cdb0935e47e2e78dc3d3fc7ce2dd6733a82",
+    "src/checkpoint.ts": "194c6f7bf0b0a403837cff2815c37f657b35a7713b5a354cb40f64dfb42a44e3",
+    "src/index.ts": "1d50528c7daf5950e79d7edb2fabca48da6682fc536e911c9f64e4d0bdea4ba1",
+    "src/tool-pairing.ts": "30916d32b421553a7753aa56f5e5890bdfa2bf41b0ce3c8f42bd529fd2da4b9a",
+    "src/types.ts": "af47584231f20be810e5d1f354f5f23d1a02995c454b4d2027070b502eae1e22"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-compaction",
+  "version": "0.2.2-rc.5"
+}

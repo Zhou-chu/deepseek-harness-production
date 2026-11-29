@@ -1,0 +1,15 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "6b67026a1cbcf6167173f0b63d442fed1bb30e1abc54e4136970fcfd2d303060",
+    "README.md": "7537ec20df1ec33abc2b4d5f8aaacc63d0a4c40d990cbe205dcd32444efd58a1",
+    "README.zh.md": "963107104df2dde488da40c4c7c808f74802dfb0d3027691e457ee1d9614a05e",
+    "lib/index.js": "f9a79fd5194bb4d6321e6d2d5b5eb72f99c683452e1defbb75fad52f76aed667",
+    "lib/types/index.d.ts": "1ab219e6565f0409c3de305bac6e287c02af2577d01f7b2440b8e82ba55c61bc",
+    "package.json": "be7661493b97078defd5f54a1a4bbec24dbae76269da4d15e543a6e2e63c1602",
+    "src/index.ts": "cadc1aea5b85854f59ca68cee8b7d08c4ebdd378d1c8e081e0031423c262e6b1"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-timeout",
+  "version": "0.2.2-rc.5"
+}

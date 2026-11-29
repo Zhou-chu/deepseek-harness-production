@@ -1,0 +1,17 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "5e69334fcc9efdfa08cfa9d6834cdfe3bd51216a6d5116bb7a129f00780c1d40",
+    "README.md": "70074c2c6937c62f5b13884985736424b65f73902bd8e926e0d7e9d901df39da",
+    "README.zh.md": "8356f0d164247fef8da092b9d0bc1b6ef2819acc2a2af293ca991e686c8c8ad9",
+    "lib/index.js": "796144d50a36bf4e9480dfee62e79de46cd830e2f8fc5d6f28f081d79803546e",
+    "lib/types/coordinator.d.ts": "fee7c3ee77e9c5385f0118bf5368f01a689991cf4a554cc4ccccdb8f021fa691",
+    "lib/types/index.d.ts": "5814c6c4e5200981848c952af712f15bd44e852fd493862e9d870e155f786773",
+    "package.json": "b242a08c61dd77981aa8a090940d75608757def58735b4619187697748e6720b",
+    "src/coordinator.ts": "95b54c800069ec144f66af8acaae30e07805d784abd4e21e22d584b68feae4ae",
+    "src/index.ts": "96f2e1dd7fa7f6cbd4f79cc302b734ddebc08583945a815fa9f183887e7e8ace"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-session-telemetry",
+  "version": "0.2.2-rc.5"
+}

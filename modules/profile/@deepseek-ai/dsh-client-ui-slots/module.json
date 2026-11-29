@@ -1,0 +1,19 @@
+{
+  "area": "profile",
+  "files": {
+    "README.i18n.yaml": "a73abc3a348f544d78249c6002761cb24581e0b595fb421b0d5feba2411a64ff",
+    "README.md": "9bc033c092bbd08b28db7b5c8bf0ea530faae523d79bccdc4cb3685b03355240",
+    "README.zh.md": "74b4d0d21682882e84346366297e35202ce6cdeb7df70010c1835c5e4e275512",
+    "lib/index.js": "9a51dcdca222b68c4f5e4dbc816f6dde0ad99bdf5a3d504f4c7dfa3b4f222a3f",
+    "lib/types/index.d.ts": "f42f77a1ad6c1938ad683af47b60ffe38aeb74ba7564e1a9f0b7a719d4b7b366",
+    "lib/types/renderer.d.ts": "272e0e978b99085d4cca2d03d50d83b667882bcac32a7bd51a49b504c8d7b592",
+    "lib/types/store.d.ts": "c6c5d27d574a09cfe901e77adf7f1687bd26cc93252494c25ecb9dd6f96e6a9a",
+    "package.json": "df7fc303ecba5db49b77f2171c47b5c68805fe38f3142ff60ec9f8fdbc9585d9",
+    "src/index.ts": "88b9a30149c01827ee85dffc0050a723bf3dd7e8485856704804a681eb9c66d7",
+    "src/renderer.ts": "e2f5710f2d7e2459c7ace8fb735bcce0c2c0853935ea8a2e2acd949ea8a1d6ab",
+    "src/store.ts": "4233ae32911848aa771910286e5f41b4c683e8c5b16da190935082ac4249cca0"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-client-ui-slots",
+  "version": "0.2.2-rc.5"
+}

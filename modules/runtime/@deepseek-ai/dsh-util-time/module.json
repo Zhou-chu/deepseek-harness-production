@@ -1,0 +1,25 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "577bf5e65bc3091e630fab760a7eba2cdc8ebb424f09c97940f14f2dc7d0c9b5",
+    "README.md": "80b78216fcf053af9d737893e7d994f802757a6e8a7923cff836fbf82887dfc5",
+    "README.zh.md": "9894a8fb83f9bfcb6d477fe86df50c6f1ee93dc7241e6a949bfdb6ba994a3530",
+    "lib/index.js": "01a46863c3857b09172e80be271f61ad27d269bf1b933e20d852f46581fd9562",
+    "lib/types/cron.d.ts": "a1aef98422e201aa17337711eab3662b90af9a980e2195d40919c9074a6ef20a",
+    "lib/types/duration.d.ts": "7cd8425b8605659d5db220559e01618a0f0064ffef23f7b977310e2dcfb45eb2",
+    "lib/types/index.d.ts": "7056e110968e24903cc11b70e8235a2f4c27d66137d038c0b436b052b9f1db94",
+    "lib/types/instant.d.ts": "8efb15043f2ce3a5f0a97ffcca9a5f995c9299c20cc896ea475bda06a73f5a03",
+    "lib/types/recurrence.d.ts": "81a9c6c5968173b1b3489c23e61d3ac01dcc5040fa5bcb95378dad5c6add68e2",
+    "lib/types/rrule.d.ts": "3fd2591c273956df3c0ca657bd44cd516f2eea564cda34e32234276c69fbd848",
+    "package.json": "d078f5a92670ae767612fb828649e6b14fd65d9e9bee23490f6ef31b53a74d20",
+    "src/cron.ts": "09be93718d0117858e809678782ce894f9d6849b7777068a1ee2878db1efa63f",
+    "src/duration.ts": "1c983f846dfe4353fdf9ec337f28c744782d5de5626672882fe180ad8a74648c",
+    "src/index.ts": "b627fa69938936a4e8125290cd2101588419c96b24bf40173ba4b218fd6d1ed9",
+    "src/instant.ts": "503f8c7c844a2512cf9543653cbcc3643a8996215c570f98ad745a34344c83fd",
+    "src/recurrence.ts": "dd2091dbede8a01ff1bd5fe1b963a75dd56ff5903ae41eddceae6fd9e125bc93",
+    "src/rrule.ts": "e2ec78046deb7b4e2c3ebdefa3e101709460463764bf2e0e260d73f7a475649a"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-util-time",
+  "version": "0.2.2-rc.5"
+}

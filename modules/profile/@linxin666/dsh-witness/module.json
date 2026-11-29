@@ -1,0 +1,114 @@
+{
+  "area": "profile",
+  "files": {
+    "README.md": "a2fb7a101098f2676a3fa3ff3ff2ba0baee323eb1e5445924682730d906b870a",
+    "README.zh.md": "6c3fc4509f6c3aeb709ad6aebb07693dacafc82ea7a62e4aff378d7d0a5b681e",
+    "cordis.patch.yml": "828f5cbe9a3115c84518a0e118424b3dc5d8daa068f94a49fa19d40921826592",
+    "lib/DOCS.md": "6a0a24fbe8b8d22a1012a6395a481a6ef9d57271058b01c11e42195cd9376140",
+    "lib/agent-loop.js": "f84f90a48f0379430e13008b3f92b4517c4ce239e7d7b3d7d1654ae05878ccee",
+    "lib/budget.js": "0a2f747fda7d2157ed07e75a165e68769ac16cc35c23bd34309933e6b100674a",
+    "lib/client.js": "c063b82bff8df6254d2a58e9f27573bc9b5229130f75eb174ab9b45470cb22b6",
+    "lib/config.js": "4e0418a6eaca08b16d63231c90e9e6e394a8c74d66a4bb87ed639bcd3649ade5",
+    "lib/guard.js": "05fddf6960950543fb8abfc1709208f2a675aa83ce6c5eddaab2916d5cf98dc3",
+    "lib/index.js": "69d42d8285fb72bf7068406e0968c8ce9b1fe47aebf78981b084ead64f4a1b23",
+    "lib/invariant.js": "e37509fa10923c9d23c2e0060b1d62f4fb62fb57fd829d6a4a9ee6b21ae06562",
+    "lib/protocol.js": "f6855e298b813aa9c82a4f3f00d550d51e8379d9c8ffccccabf7428ef941dabe",
+    "lib/routes.js": "5865af0e8f9cf2e2392ce86bbcd3db4c3e89f56095ca75442015ceb7afc25a48",
+    "lib/service.js": "428be6b57b245958feb4d12ae7a703112a9c03a0ef90696b487ba70865d9180a",
+    "lib/session-ingest.js": "8285b69ace3ee1cbc68bb9a6d517add02c4f2e36fd5d23094e7c9992b06fa072",
+    "lib/spill.js": "97636d8f73351cc99ba71bd0bbfd98ac011dc70521a7b0187d6caf95a96c7909",
+    "lib/stall-guard.js": "dc9d7e82b3dea74226966fca1b340e4c97fef1938a716f632f07dac93b8dc936",
+    "lib/summarizer.js": "25dea9783b4e6069042e93432e6175740394c82a75ef015f95977cea171dc511",
+    "lib/timeline.js": "3eb3ba43dc9a68a340a71cd240f3bb421442c7515bae79e990e518bf35e4f72d",
+    "lib/tools.js": "d8e090438a1bee93067ac1fc7f9b672b2e962f8c4ffbc829c68c22343cb13a87",
+    "package.json": "fa2a3e347ef7dfc80f9b5af9d43f0dc1a14d7c13b02a5d8d7581cf5e3edd6bfa"
+  },
+  "overlays": {
+    "README.md": {
+      "sha256": "a2fb7a101098f2676a3fa3ff3ff2ba0baee323eb1e5445924682730d906b870a",
+      "sourceSha256": null
+    },
+    "README.zh.md": {
+      "sha256": "6c3fc4509f6c3aeb709ad6aebb07693dacafc82ea7a62e4aff378d7d0a5b681e",
+      "sourceSha256": null
+    },
+    "cordis.patch.yml": {
+      "sha256": "828f5cbe9a3115c84518a0e118424b3dc5d8daa068f94a49fa19d40921826592",
+      "sourceSha256": null
+    },
+    "lib/DOCS.md": {
+      "sha256": "6a0a24fbe8b8d22a1012a6395a481a6ef9d57271058b01c11e42195cd9376140",
+      "sourceSha256": null
+    },
+    "lib/agent-loop.js": {
+      "sha256": "f84f90a48f0379430e13008b3f92b4517c4ce239e7d7b3d7d1654ae05878ccee",
+      "sourceSha256": null
+    },
+    "lib/budget.js": {
+      "sha256": "0a2f747fda7d2157ed07e75a165e68769ac16cc35c23bd34309933e6b100674a",
+      "sourceSha256": null
+    },
+    "lib/client.js": {
+      "sha256": "c063b82bff8df6254d2a58e9f27573bc9b5229130f75eb174ab9b45470cb22b6",
+      "sourceSha256": null
+    },
+    "lib/config.js": {
+      "sha256": "4e0418a6eaca08b16d63231c90e9e6e394a8c74d66a4bb87ed639bcd3649ade5",
+      "sourceSha256": null
+    },
+    "lib/guard.js": {
+      "sha256": "05fddf6960950543fb8abfc1709208f2a675aa83ce6c5eddaab2916d5cf98dc3",
+      "sourceSha256": null
+    },
+    "lib/index.js": {
+      "sha256": "69d42d8285fb72bf7068406e0968c8ce9b1fe47aebf78981b084ead64f4a1b23",
+      "sourceSha256": null
+    },
+    "lib/invariant.js": {
+      "sha256": "e37509fa10923c9d23c2e0060b1d62f4fb62fb57fd829d6a4a9ee6b21ae06562",
+      "sourceSha256": null
+    },
+    "lib/protocol.js": {
+      "sha256": "f6855e298b813aa9c82a4f3f00d550d51e8379d9c8ffccccabf7428ef941dabe",
+      "sourceSha256": null
+    },
+    "lib/routes.js": {
+      "sha256": "5865af0e8f9cf2e2392ce86bbcd3db4c3e89f56095ca75442015ceb7afc25a48",
+      "sourceSha256": null
+    },
+    "lib/service.js": {
+      "sha256": "428be6b57b245958feb4d12ae7a703112a9c03a0ef90696b487ba70865d9180a",
+      "sourceSha256": null
+    },
+    "lib/session-ingest.js": {
+      "sha256": "8285b69ace3ee1cbc68bb9a6d517add02c4f2e36fd5d23094e7c9992b06fa072",
+      "sourceSha256": null
+    },
+    "lib/spill.js": {
+      "sha256": "97636d8f73351cc99ba71bd0bbfd98ac011dc70521a7b0187d6caf95a96c7909",
+      "sourceSha256": null
+    },
+    "lib/stall-guard.js": {
+      "sha256": "dc9d7e82b3dea74226966fca1b340e4c97fef1938a716f632f07dac93b8dc936",
+      "sourceSha256": null
+    },
+    "lib/summarizer.js": {
+      "sha256": "25dea9783b4e6069042e93432e6175740394c82a75ef015f95977cea171dc511",
+      "sourceSha256": null
+    },
+    "lib/timeline.js": {
+      "sha256": "3eb3ba43dc9a68a340a71cd240f3bb421442c7515bae79e990e518bf35e4f72d",
+      "sourceSha256": null
+    },
+    "lib/tools.js": {
+      "sha256": "d8e090438a1bee93067ac1fc7f9b672b2e962f8c4ffbc829c68c22343cb13a87",
+      "sourceSha256": null
+    },
+    "package.json": {
+      "sha256": "fa2a3e347ef7dfc80f9b5af9d43f0dc1a14d7c13b02a5d8d7581cf5e3edd6bfa",
+      "sourceSha256": null
+    }
+  },
+  "package": "@linxin666/dsh-witness",
+  "version": "0.1.0"
+}

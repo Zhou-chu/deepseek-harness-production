@@ -1,0 +1,19 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "95e6c0c978226ece4b62bf938ae600660fa31f0a3c2a4e804e80f2aa276add80",
+    "README.md": "bd182859cb22430ef23e404419c01291f54da0808fcce4e20110659aa5c449b4",
+    "README.zh.md": "a47c7928ae4574dd2380247187850e48a066834534c899cefbc1d81009407a44",
+    "lib/index.js": "60149991bb00588070281c79481c17b8b43ff62ed45222d9f9935ba6b5b17f2b",
+    "lib/types/errno.d.ts": "785d7173d90381bc0d1415ff8a2efca326b47d2b7a5a25bebbd8190aa43d2ecf",
+    "lib/types/index.d.ts": "1baf421685de778a81dc0f03230f6477a0334c3e72e600579ede0492eab84970",
+    "lib/types/types.d.ts": "a8b18ee69151beb9535b02e03add2f5bdf797f861f4a778792cca6222e5922b0",
+    "package.json": "bb409be7352e4ecaa88c5a2d09662c2fc0748726d5908f516ef9add81ebb337c",
+    "src/errno.ts": "009823923cd4bc767d46321b6feed96cfbbc16c2a7c9df20d399f738f61ec589",
+    "src/index.ts": "02ea38efdbe94baf5418fd8bbcb26c2dc2e728679727f0ea4f48a74eaf51f4f3",
+    "src/types.ts": "53215db50dcd3d0060bc3544938ebd0ca6e38954b877211bf26aecd80ea6a575"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-fs",
+  "version": "0.2.2-rc.5"
+}

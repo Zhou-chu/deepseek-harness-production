@@ -1,0 +1,17 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "7d4492b76760378adf6b0c6e609ceca12a8ff6a074588c3c045cd33dd27b88fd",
+    "README.md": "a78f5ea99004e168a32e096b06d45c661736828c414123eba7f6104b55d64280",
+    "README.zh.md": "78012222db4f96c7b5b7446964d31745d5dcd32ab844c9af3a832cb8db9a0288",
+    "lib/index.js": "2829df71d76e08941457d4dd173eac60783e55354921137c8b75e8b5c0d2ecca",
+    "lib/types/index.d.ts": "203beba1f2b00636990eefa4fe763207c1d657987a16531ca89dc6de3713f96e",
+    "lib/types/store.d.ts": "20406af558195dde255de42fbec68cbde95f7488d7ab845dbbd2df58db7cc1eb",
+    "package.json": "19aa6f8d1d03da329f8b7ca1bee56102ea5e89bad8b2ad4f74c31c7af32fab77",
+    "src/index.ts": "074b8f0c3fa2e240effd0a7e65c54be7c14debc1e53bb712334ce20d15affe4a",
+    "src/store.ts": "e2f6c98e271cbae483393ccd1e5212a255def165a8a591d308efbd827af67278"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-scope",
+  "version": "0.2.2-rc.5"
+}

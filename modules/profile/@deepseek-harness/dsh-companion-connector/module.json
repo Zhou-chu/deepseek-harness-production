@@ -1,0 +1,10 @@
+{
+  "area": "profile",
+  "files": {
+    "lib/index.js": "c0510f8c2d265a91d0ca60b267ade590ce2129a934b633ff9f6849cadd613617",
+    "package.json": "8a87ea2638075f009f8e0160437c04e59c1379656320385820418db95798b7b7"
+  },
+  "overlays": {},
+  "package": "@deepseek-harness/dsh-companion-connector",
+  "version": "0.4.0-pcb.1"
+}

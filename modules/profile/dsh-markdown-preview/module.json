@@ -1,0 +1,14 @@
+{
+  "area": "profile",
+  "files": {
+    "README.md": "b048e46e26b1534eea18006f808fd0d3867b4c49b7be99225193f9dac91c4b6f",
+    "README.zh-CN.md": "e9b6b41d498bc96e96bc31d3e3311d70eb2286e52b4e90c4bf8cf4764e01823b",
+    "cordis.patch.yml": "59ac39810b74445e9cc5fde293930fb3b258713080dc41a1ddb89b3a05e2a67a",
+    "lib/client.js": "8c4132ba73c34df6a08414e2a7c62fa5c8fc76beadf3543c229f3655bda2e6b8",
+    "lib/index.js": "dbeb8dd1db0ca1a6923ca9cb69dcf0134e7287ddbe00e77add417c539216434c",
+    "package.json": "7f17fc2a8190f4e149e933d69d33dc1d24ffe0f19a0f4e61774382b1c87e7132"
+  },
+  "overlays": {},
+  "package": "dsh-markdown-preview",
+  "version": "0.4.0"
+}

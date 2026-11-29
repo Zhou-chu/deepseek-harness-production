@@ -1,0 +1,16 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "88d5e592757c38ea39236174dec75be900461794208f5ab0d8f53001e8c5aa4f",
+    "README.md": "72e6c4cb10e7ca5456f3398bb9e2f41cb59cff0fc6a5c3e72072989a5aa500a2",
+    "README.zh.md": "45cfc52254a4ec28629920bc604e1a2b484fcaf84ccc1df23136565deab77980",
+    "cordis.patch.yml": "1a7a094e659c2d775709d0ebcee4d78f8e06fb351096af50bbeef59b5b763aa2",
+    "lib/index.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+    "lib/types/index.d.ts": "63fb9f0c5de9e5f64db77e9bf8c6d3b7a37a73e94fdcea656ade05c37706f533",
+    "package.json": "45efcc83b2a6ae6fcfe5cc7cebae4011f52d8e1e37fbff372cd91e07f4b8fe01",
+    "src/index.ts": "df638244648728c517d35d6e6d97632623566f4bd3dd195d2b96e59b58706366"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-base",
+  "version": "0.2.2-rc.5"
+}

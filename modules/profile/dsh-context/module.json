@@ -1,0 +1,114 @@
+{
+  "area": "profile",
+  "files": {
+    "README.md": "1fa456b0034eebd352ea03112375930c0bb3f2fcb54b9c0864e675e6c44d0db4",
+    "README_de.md": "7f54cd19494c80f622e6a4caaebfb1d2dee0b4440822b34a743d5ebbd72fe76d",
+    "README_en.md": "817b61a9ee81d6dd9e366a0733c2572e4dd558d078ee3422f92daa865edf4102",
+    "README_es.md": "da5939a436622255ddf8eeb6f6d94322d84946fb3971e4c9ef2eb126c79802e7",
+    "README_fr.md": "6c9f7d6a2d423bbf184a4662d776a56141bbc6a420572ba0f39f50d2b8d4d258",
+    "README_ja.md": "2095bc1fa4a5bdfa845e7fbcdc15fabd0e7d7e553c83bf50ecc4af94ad5c4189",
+    "README_pt.md": "e2d3de09614267f29e96e587681b9893345393c13f8e2f5cc991e96cdbbc2367",
+    "README_ru.md": "8ad49f88622c923b29ec07275f4a92f31fb02a1ca6d566c85ad405fd2d82fc23",
+    "cordis.patch.yml": "f0861d79b2b1e5d3189be811f4d530d17fb3012883cf6791fb7713dbda664c29",
+    "lib/client.js": "605d6e57f0a4816ca45217b7a8e3da46887bf9d475f085c3f857cdee2bfeb56f",
+    "lib/index.d.ts": "167fc991b5f518fdfd4a4afb0fbd62246d9c5278ee3ee6739b442a0db974c606",
+    "lib/index.js": "f632846c830a44b374354f2576d451e2bf32787c2043dda30babdd41d0a340d0",
+    "locale/de.json": "89edcaf3fa19be23e0d4a8940b48c5363174ae6ff451ff980f349e58e7d9ce60",
+    "locale/en.json": "1830d8ed4e5190b6e76c17ea8136121e0856e4b999751a3fb2fd397937eec814",
+    "locale/es.json": "968a75b829e4e6b31568f1fe32ad9fa6cd0e95611ec8a94d5ea0cc8c3f7bfb85",
+    "locale/fr.json": "a0055d1424ce3e689fb6a8861b4691da1da1b827d2d533e3410cebf83c967e9a",
+    "locale/ja.json": "bbf298346afa7155aa57fefd00b8190951b5c56c02595d0eb1c452b270849be1",
+    "locale/pt.json": "fd6cb48d7c9ab054c70a5374c5af3888e9d120c76b18a44d718a938a8b3d6a09",
+    "locale/ru.json": "58f3fd0e84f446086b35ca9c9d35b3c62ade42d6321b4a21b54b2d03480bd5f6",
+    "locale/zh.json": "8b0a320fa4e3a9f0be95a846fdb00ee66bff91e0484982ebd116221f75f99572",
+    "package.json": "2e8f41d2fcc13d43388af2e0baa404f651ad3d16ed9a87d1b52c077ac5555d2a"
+  },
+  "overlays": {
+    "README.md": {
+      "sha256": "1fa456b0034eebd352ea03112375930c0bb3f2fcb54b9c0864e675e6c44d0db4",
+      "sourceSha256": null
+    },
+    "README_de.md": {
+      "sha256": "7f54cd19494c80f622e6a4caaebfb1d2dee0b4440822b34a743d5ebbd72fe76d",
+      "sourceSha256": null
+    },
+    "README_en.md": {
+      "sha256": "817b61a9ee81d6dd9e366a0733c2572e4dd558d078ee3422f92daa865edf4102",
+      "sourceSha256": null
+    },
+    "README_es.md": {
+      "sha256": "da5939a436622255ddf8eeb6f6d94322d84946fb3971e4c9ef2eb126c79802e7",
+      "sourceSha256": null
+    },
+    "README_fr.md": {
+      "sha256": "6c9f7d6a2d423bbf184a4662d776a56141bbc6a420572ba0f39f50d2b8d4d258",
+      "sourceSha256": null
+    },
+    "README_ja.md": {
+      "sha256": "2095bc1fa4a5bdfa845e7fbcdc15fabd0e7d7e553c83bf50ecc4af94ad5c4189",
+      "sourceSha256": null
+    },
+    "README_pt.md": {
+      "sha256": "e2d3de09614267f29e96e587681b9893345393c13f8e2f5cc991e96cdbbc2367",
+      "sourceSha256": null
+    },
+    "README_ru.md": {
+      "sha256": "8ad49f88622c923b29ec07275f4a92f31fb02a1ca6d566c85ad405fd2d82fc23",
+      "sourceSha256": null
+    },
+    "cordis.patch.yml": {
+      "sha256": "f0861d79b2b1e5d3189be811f4d530d17fb3012883cf6791fb7713dbda664c29",
+      "sourceSha256": null
+    },
+    "lib/client.js": {
+      "sha256": "605d6e57f0a4816ca45217b7a8e3da46887bf9d475f085c3f857cdee2bfeb56f",
+      "sourceSha256": null
+    },
+    "lib/index.d.ts": {
+      "sha256": "167fc991b5f518fdfd4a4afb0fbd62246d9c5278ee3ee6739b442a0db974c606",
+      "sourceSha256": null
+    },
+    "lib/index.js": {
+      "sha256": "f632846c830a44b374354f2576d451e2bf32787c2043dda30babdd41d0a340d0",
+      "sourceSha256": null
+    },
+    "locale/de.json": {
+      "sha256": "89edcaf3fa19be23e0d4a8940b48c5363174ae6ff451ff980f349e58e7d9ce60",
+      "sourceSha256": null
+    },
+    "locale/en.json": {
+      "sha256": "1830d8ed4e5190b6e76c17ea8136121e0856e4b999751a3fb2fd397937eec814",
+      "sourceSha256": null
+    },
+    "locale/es.json": {
+      "sha256": "968a75b829e4e6b31568f1fe32ad9fa6cd0e95611ec8a94d5ea0cc8c3f7bfb85",
+      "sourceSha256": null
+    },
+    "locale/fr.json": {
+      "sha256": "a0055d1424ce3e689fb6a8861b4691da1da1b827d2d533e3410cebf83c967e9a",
+      "sourceSha256": null
+    },
+    "locale/ja.json": {
+      "sha256": "bbf298346afa7155aa57fefd00b8190951b5c56c02595d0eb1c452b270849be1",
+      "sourceSha256": null
+    },
+    "locale/pt.json": {
+      "sha256": "fd6cb48d7c9ab054c70a5374c5af3888e9d120c76b18a44d718a938a8b3d6a09",
+      "sourceSha256": null
+    },
+    "locale/ru.json": {
+      "sha256": "58f3fd0e84f446086b35ca9c9d35b3c62ade42d6321b4a21b54b2d03480bd5f6",
+      "sourceSha256": null
+    },
+    "locale/zh.json": {
+      "sha256": "8b0a320fa4e3a9f0be95a846fdb00ee66bff91e0484982ebd116221f75f99572",
+      "sourceSha256": null
+    },
+    "package.json": {
+      "sha256": "2e8f41d2fcc13d43388af2e0baa404f651ad3d16ed9a87d1b52c077ac5555d2a",
+      "sourceSha256": null
+    }
+  },
+  "package": "dsh-context",
+  "version": "0.88.0"
+}

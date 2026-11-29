@@ -1,0 +1,31 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "f6e9d7143d301de07f08529489e470cb504b6332d84444fd06868acd8f1dca24",
+    "README.md": "ad12e7fa3f1c5bcf72f415aaecd2fdff97963cbe3f9f3f59c98cbf447518e1b7",
+    "README.zh.md": "566fa62232f229f2ce7c76edaa8fee3a80171f2713fe084adee2107ccdb493f2",
+    "lib/index.js": "bab3d1bd02237e522cd1fdead26311113cbfbd0d4880bd24175f7011722367ff",
+    "lib/typert.host.d.ts": "5e2d26ee86d0fe170dac8cd3f5854e67bdea334c57f40a5766ace57b8304c17d",
+    "lib/typert.host.js": "bb1549b9619a64a0d887e3935d6cc843a01a1112aed9ef45f501177905a9ad25",
+    "lib/typert.remote-client.d.ts": "f60698bd9fd74b1c101efe9f989ee0b7ba4bd0b788388e5b02d212bdadda3d6c",
+    "lib/typert.remote-client.js": "057291429c09e79d0f5ab42ae7a6c4232fed92699149b84d398a3c134831a91f",
+    "lib/types/index.d.ts": "83a96e865a7eaebc8bb0e8676060cc490a01e3b99312d446b6bc58e89da19960",
+    "lib/types/index.js": "76386753cd74432ed164f0980a83183d7ff76e5ab30a742e4cf2a45a6946c4a2",
+    "lib/types/types.d.ts": "fc775e5e8352d4491d6ce0474ea5a9a074fa4f8bc68a1e84f498e06b0829ecb4",
+    "lib/types/types.js": "40906c7e560d1049f9bae6a61996764fcb4ce40e2e326d7a32fb661823ce7013",
+    "locale/de.json": "1e689877402655656d3f2c799bdb56238eccf1e038a9767d317a3ef5838030cf",
+    "locale/en.json": "48b5178d64bdb69180f2fa9ad07339bb20ffb93ac68d925a78b6fdfc3381447c",
+    "locale/es.json": "608250f76820f2386154c48704272cd4e09ca8fb535dfec8de09d15ddcccce2a",
+    "locale/fr.json": "aeb452053d61744d0201d20b7e4633463ce53401fa9230d29fee66980ec00c18",
+    "locale/ja.json": "8bb563ea6b04de9878b5aad6b1b7dc70d83ce1dfe967ad4e82796bd1559d3fb1",
+    "locale/pt.json": "f43be15ecb6c47e21153d83ec0d09767d6b538b3943340b76ee1f8a1a53d18d7",
+    "locale/ru.json": "3eeacd0a8f04c9a8cf9f18d7943239d11b88cc07010e5fccd9d6122afba5c209",
+    "locale/zh.json": "6bfff31ba06c7a8209062e080a93b08e72b5c41ebeae22ce1f90ee14a602c6b1",
+    "package.json": "53460193d4fb5275a76ea68bbf8e34315b1dc73176f9371d65d084d4ab695a00",
+    "src/index.ts": "fcbe84619c864392b0b92be4ecf96b09e5ddaafbf5b3451d2f2cb67152c309bf",
+    "src/types.ts": "17ada71d2bd90dc1c4de37a920a1c74a42d417c73d21d63272bab723722bc70c"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-mcp-manager",
+  "version": "0.2.2-rc.5"
+}

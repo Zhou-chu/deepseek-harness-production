@@ -1,0 +1,219 @@
+{
+  "area": "profile",
+  "files": {
+    "README.md": "210ca7f8351fb24eded16b8bae7129c14286376e72e88473a9e0e882959bfe3e",
+    "README.zh-CN.md": "44443d619c2e50339df71186dde4e12f1ffcd8d1197415553285bafc91098959",
+    "cordis.patch.yml": "7ea8b6d08c8c39b145e52e823a949e3b5c9ea9b3e0a252ac5b8b8d4731f41bf0",
+    "lib/client.js": "465a3add894713b623901a1501944c66183655340b58df0bccf4167ce725d6a4",
+    "lib/index.js": "8eb86bab06b1372b088db12d8463d7c3bf5686e8ab3babb7169db8728f202acb",
+    "package.json": "d1947853954c84e99f0730ad840e57853ae3133c22ddd1da7abda82046ea51d2",
+    "skills/design/SKILL.md": "d231db217df1a35bb36f97ed520e75241b0a074e9363fee121ec9913b3e3254d",
+    "skills/music/SKILL.md": "8ddaeff37993120dd655bb442d328da93ab2bd6c99cc79c0b12e2166d138c013",
+    "skills/sfx/SKILL.md": "a78924cfa53817203e4341046db1e605ffab2af755eac816c8d5c6405f99509b",
+    "skills/tts/SKILL.md": "2bc2c196c85ede4ac20cf45aaa219c55118cda5e456574273d61423302227378",
+    "skills/voice-cast/SKILL.md": "364f8d9dbd8926ce0871ef915467cc8d69292c8d0c9b8e228c1a15ac15c8a6ac",
+    "skills/voice-management/SKILL.md": "5794555a762cad5ec879c4e4325ecfdaf3ffce9db775cd67cc40502237442200",
+    "src/agent-audio-tools.ts": "5514199edfd7efbcc8ecb91d9d658304753810b286c76e937cf8e2da35f0ea8c",
+    "src/audio-engine.ts": "39faf2fc4c6dca0b45a11057ad103f73be991b8148e87a3d40eeb09c8181f136",
+    "src/audio-models.ts": "820bd3471acdcad5689d3a3c371dad420f0b0ff8550612d11d11fd9cf33ac57b",
+    "src/audio-presets.ts": "e2f2e7082539301e8a8529bcbcd153bfbe26ead5ed6e331c38d984875839bd64",
+    "src/audio-scheduler.ts": "8fc5f2737b50b322fc3e32bf571ff1137e85b819aec26e1f45fafce2e2b11d45",
+    "src/audio-store.ts": "09762dc9d2025f899d500f35ddd29ed7648d2e0afb66ae9800cd959765f51ed9",
+    "src/client/api.ts": "6fcdd20df85c5946c95e28705464247ad1758ce6546a6e6770307415f486016c",
+    "src/client/audio-panel.module.css": "356c5a62f7272aee4bcd62c2729113d6873bed7aadc98362ab94ad0e74243b66",
+    "src/client/audio-toolview.module.css": "fd58c1404e8fbfcb65f937f8addc1c34a3011de88877dde79aff192c99075a15",
+    "src/client/channels-form.ts": "9294e1108524e17950b6a7b878a0b4c17050b2e25232d7402be60725c11d8460",
+    "src/client/controller.ts": "5322dc7065d4ca0c229e4a659df63d27e91a8f9b09f52d24f331ce4fd3e2389b",
+    "src/client/css-modules.d.ts": "d99c464424d6d3d2fdd0156314d1f595921f900cbc74c577c183d11c2d767fe9",
+    "src/client/field-specs.ts": "98a8898b6a05e62aa2f2b5290072c871940dcd756d1e61167ec4558121b2ce68",
+    "src/client/helpers.ts": "d88730b4c2772998c5bc1bfeb83c566c8ecdbfdf4a9fce409bfea9145bb6f48f",
+    "src/client/index.ts": "9ea8a6a4c98c17ee1621550a0f6e644c57a0269417e469b7cd32e0cc378eb351",
+    "src/client/library.module.css": "7ba355e2692013ef3b108d3de106290f6cb2a3a9a88be3aef37fb7e0e11e75f3",
+    "src/client/locales.ts": "8ced4069e78c47bbe2e34d93e8ec316cee9304d94ba0cfb31a6894d60048e751",
+    "src/client/panel.module.css": "ea7d57d482b80bd5a507bf05d23dfbb042ae6856e1b87bb476ea551333e8f64f",
+    "src/client/settings-card.module.css": "ca6d7e02ffb5bc407efb556dc5baf299843678e8da809f23e734cd5eeca19129",
+    "src/client/settings-form.ts": "7d4a7f03d135c53b60e01f477663daf47837165e65fc9b4d2359b21e82526edd",
+    "src/client/settings-scope.ts": "cee088e572d5bb5a2a5b445508515aaef60b9d97443a2af513d8f72aae239fc8",
+    "src/client/sidebar-entry.ts": "6aa90af11b99efd8a692d7d6a0ac403af5468a6a83985b8b86bfd051a8b0029c",
+    "src/client/voices.module.css": "0aaa2bc8b194fd11093c0198dd92c803e8c05e2ac5c582afa8a54561a7c0e699",
+    "src/index.ts": "93cbcf05d9cb7d86077d31c06f8937fdcf6f4e8a9bf813de986eefce4ff21ab0",
+    "src/prompt-enhance.ts": "222d69caaaa7c0ffec4af0c363155183c651f97a18c7d3dda933dcde64243160",
+    "src/protocol.ts": "3fc796bef1994f4fd4ddc891adebbba57a51be1a85869a9443c978527e4146de",
+    "src/routes.ts": "f5635d61b59f55928e6b37dbee1ee717e4cecb33cd81bcb3cf2dbc8c561a9296",
+    "src/voice-cast.ts": "118c9d6d0ff980fdef341632099c891458ebfff55c98e4d5b269135529de6965",
+    "src/voice-manager.ts": "f74158eca39d3b39b68099e67d37f6e15edcba14b263f29d01b8802a5a69ae7c",
+    "src/voice-recommend.ts": "8975f7e6313a81010321b93fde3125b356c76cb17fe40608bb013f25ecb06164"
+  },
+  "overlays": {
+    "README.md": {
+      "sha256": "210ca7f8351fb24eded16b8bae7129c14286376e72e88473a9e0e882959bfe3e",
+      "sourceSha256": null
+    },
+    "README.zh-CN.md": {
+      "sha256": "44443d619c2e50339df71186dde4e12f1ffcd8d1197415553285bafc91098959",
+      "sourceSha256": null
+    },
+    "cordis.patch.yml": {
+      "sha256": "7ea8b6d08c8c39b145e52e823a949e3b5c9ea9b3e0a252ac5b8b8d4731f41bf0",
+      "sourceSha256": null
+    },
+    "lib/client.js": {
+      "sha256": "465a3add894713b623901a1501944c66183655340b58df0bccf4167ce725d6a4",
+      "sourceSha256": null
+    },
+    "lib/index.js": {
+      "sha256": "8eb86bab06b1372b088db12d8463d7c3bf5686e8ab3babb7169db8728f202acb",
+      "sourceSha256": null
+    },
+    "package.json": {
+      "sha256": "d1947853954c84e99f0730ad840e57853ae3133c22ddd1da7abda82046ea51d2",
+      "sourceSha256": null
+    },
+    "skills/design/SKILL.md": {
+      "sha256": "d231db217df1a35bb36f97ed520e75241b0a074e9363fee121ec9913b3e3254d",
+      "sourceSha256": null
+    },
+    "skills/music/SKILL.md": {
+      "sha256": "8ddaeff37993120dd655bb442d328da93ab2bd6c99cc79c0b12e2166d138c013",
+      "sourceSha256": null
+    },
+    "skills/sfx/SKILL.md": {
+      "sha256": "a78924cfa53817203e4341046db1e605ffab2af755eac816c8d5c6405f99509b",
+      "sourceSha256": null
+    },
+    "skills/tts/SKILL.md": {
+      "sha256": "2bc2c196c85ede4ac20cf45aaa219c55118cda5e456574273d61423302227378",
+      "sourceSha256": null
+    },
+    "skills/voice-cast/SKILL.md": {
+      "sha256": "364f8d9dbd8926ce0871ef915467cc8d69292c8d0c9b8e228c1a15ac15c8a6ac",
+      "sourceSha256": null
+    },
+    "skills/voice-management/SKILL.md": {
+      "sha256": "5794555a762cad5ec879c4e4325ecfdaf3ffce9db775cd67cc40502237442200",
+      "sourceSha256": null
+    },
+    "src/agent-audio-tools.ts": {
+      "sha256": "5514199edfd7efbcc8ecb91d9d658304753810b286c76e937cf8e2da35f0ea8c",
+      "sourceSha256": null
+    },
+    "src/audio-engine.ts": {
+      "sha256": "39faf2fc4c6dca0b45a11057ad103f73be991b8148e87a3d40eeb09c8181f136",
+      "sourceSha256": null
+    },
+    "src/audio-models.ts": {
+      "sha256": "820bd3471acdcad5689d3a3c371dad420f0b0ff8550612d11d11fd9cf33ac57b",
+      "sourceSha256": null
+    },
+    "src/audio-presets.ts": {
+      "sha256": "e2f2e7082539301e8a8529bcbcd153bfbe26ead5ed6e331c38d984875839bd64",
+      "sourceSha256": null
+    },
+    "src/audio-scheduler.ts": {
+      "sha256": "8fc5f2737b50b322fc3e32bf571ff1137e85b819aec26e1f45fafce2e2b11d45",
+      "sourceSha256": null
+    },
+    "src/audio-store.ts": {
+      "sha256": "09762dc9d2025f899d500f35ddd29ed7648d2e0afb66ae9800cd959765f51ed9",
+      "sourceSha256": null
+    },
+    "src/client/api.ts": {
+      "sha256": "6fcdd20df85c5946c95e28705464247ad1758ce6546a6e6770307415f486016c",
+      "sourceSha256": null
+    },
+    "src/client/audio-panel.module.css": {
+      "sha256": "356c5a62f7272aee4bcd62c2729113d6873bed7aadc98362ab94ad0e74243b66",
+      "sourceSha256": null
+    },
+    "src/client/audio-toolview.module.css": {
+      "sha256": "fd58c1404e8fbfcb65f937f8addc1c34a3011de88877dde79aff192c99075a15",
+      "sourceSha256": null
+    },
+    "src/client/channels-form.ts": {
+      "sha256": "9294e1108524e17950b6a7b878a0b4c17050b2e25232d7402be60725c11d8460",
+      "sourceSha256": null
+    },
+    "src/client/controller.ts": {
+      "sha256": "5322dc7065d4ca0c229e4a659df63d27e91a8f9b09f52d24f331ce4fd3e2389b",
+      "sourceSha256": null
+    },
+    "src/client/css-modules.d.ts": {
+      "sha256": "d99c464424d6d3d2fdd0156314d1f595921f900cbc74c577c183d11c2d767fe9",
+      "sourceSha256": null
+    },
+    "src/client/field-specs.ts": {
+      "sha256": "98a8898b6a05e62aa2f2b5290072c871940dcd756d1e61167ec4558121b2ce68",
+      "sourceSha256": null
+    },
+    "src/client/helpers.ts": {
+      "sha256": "d88730b4c2772998c5bc1bfeb83c566c8ecdbfdf4a9fce409bfea9145bb6f48f",
+      "sourceSha256": null
+    },
+    "src/client/index.ts": {
+      "sha256": "9ea8a6a4c98c17ee1621550a0f6e644c57a0269417e469b7cd32e0cc378eb351",
+      "sourceSha256": null
+    },
+    "src/client/library.module.css": {
+      "sha256": "7ba355e2692013ef3b108d3de106290f6cb2a3a9a88be3aef37fb7e0e11e75f3",
+      "sourceSha256": null
+    },
+    "src/client/locales.ts": {
+      "sha256": "8ced4069e78c47bbe2e34d93e8ec316cee9304d94ba0cfb31a6894d60048e751",
+      "sourceSha256": null
+    },
+    "src/client/panel.module.css": {
+      "sha256": "ea7d57d482b80bd5a507bf05d23dfbb042ae6856e1b87bb476ea551333e8f64f",
+      "sourceSha256": null
+    },
+    "src/client/settings-card.module.css": {
+      "sha256": "ca6d7e02ffb5bc407efb556dc5baf299843678e8da809f23e734cd5eeca19129",
+      "sourceSha256": null
+    },
+    "src/client/settings-form.ts": {
+      "sha256": "7d4a7f03d135c53b60e01f477663daf47837165e65fc9b4d2359b21e82526edd",
+      "sourceSha256": null
+    },
+    "src/client/settings-scope.ts": {
+      "sha256": "cee088e572d5bb5a2a5b445508515aaef60b9d97443a2af513d8f72aae239fc8",
+      "sourceSha256": null
+    },
+    "src/client/sidebar-entry.ts": {
+      "sha256": "6aa90af11b99efd8a692d7d6a0ac403af5468a6a83985b8b86bfd051a8b0029c",
+      "sourceSha256": null
+    },
+    "src/client/voices.module.css": {
+      "sha256": "0aaa2bc8b194fd11093c0198dd92c803e8c05e2ac5c582afa8a54561a7c0e699",
+      "sourceSha256": null
+    },
+    "src/index.ts": {
+      "sha256": "93cbcf05d9cb7d86077d31c06f8937fdcf6f4e8a9bf813de986eefce4ff21ab0",
+      "sourceSha256": null
+    },
+    "src/prompt-enhance.ts": {
+      "sha256": "222d69caaaa7c0ffec4af0c363155183c651f97a18c7d3dda933dcde64243160",
+      "sourceSha256": null
+    },
+    "src/protocol.ts": {
+      "sha256": "3fc796bef1994f4fd4ddc891adebbba57a51be1a85869a9443c978527e4146de",
+      "sourceSha256": null
+    },
+    "src/routes.ts": {
+      "sha256": "f5635d61b59f55928e6b37dbee1ee717e4cecb33cd81bcb3cf2dbc8c561a9296",
+      "sourceSha256": null
+    },
+    "src/voice-cast.ts": {
+      "sha256": "118c9d6d0ff980fdef341632099c891458ebfff55c98e4d5b269135529de6965",
+      "sourceSha256": null
+    },
+    "src/voice-manager.ts": {
+      "sha256": "f74158eca39d3b39b68099e67d37f6e15edcba14b263f29d01b8802a5a69ae7c",
+      "sourceSha256": null
+    },
+    "src/voice-recommend.ts": {
+      "sha256": "8975f7e6313a81010321b93fde3125b356c76cb17fe40608bb013f25ecb06164",
+      "sourceSha256": null
+    }
+  },
+  "package": "dsh-audiogen",
+  "version": "0.4.26"
+}

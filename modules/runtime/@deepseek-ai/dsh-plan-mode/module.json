@@ -1,0 +1,30 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "f8042eb26a4256330ed475bf8572aa2f735158ff5475d403b02dd94e6c560a1e",
+    "README.md": "52127a3cfed26c9054d63cde1b633b8457f93c00cfb7ac74023ca1324ce4dc37",
+    "README.zh.md": "d830b911952d0ef637e11e3fdb258e12074d24683a3df136221d49acc5f8c2e6",
+    "lib/index.js": "5f9ee37cd7bc3922c05148504700ac25eb2179099d494c5721380cd71363ced0",
+    "lib/types/client.d.ts": "0c2e24f8f4a429a2bf5f618d4a4cbb1d317fa2a1ec7af692032346c40540370e",
+    "lib/types/client.js": "d35e43b7aad9a2f1a7e4d9e1b4ef1eb7e80a98efc8eae0addc2d01019b5a06a2",
+    "lib/types/index.d.ts": "d4119154db8efb6b4f0425e45347a7363451fb880ad5312138cf15632cb174b7",
+    "lib/types/index.js": "39fefa199f1ba3c634c6dc9becbcf77b0efc9ba0bbed49d808e8239ca3c4d912",
+    "lib/types/types.d.ts": "ae95b62a636c40adfa532a54b227fc48ce6fdd6447d1e8f99a2e64bb48c4b61d",
+    "lib/types/types.js": "c1aebcb1adb4e99015c75674b57b3c8773a738dd249177383f4da5ec8ac06f17",
+    "locale/de.json": "0052dfd0a941533c70b7af18691cba77349a2b205b90afae77fae575fd49a711",
+    "locale/en.json": "a61ddf585effb2197d15b6387c4b855767b23060f6437f0f791e6250e3f96a3c",
+    "locale/es.json": "c2e229f94620c690bcceddf56643cf9ca8fd44af0d5fed9bec203c28b0a5841d",
+    "locale/fr.json": "bf8094243e95107619eb6a519fe7821d513177002b095581ca8a775251532dfa",
+    "locale/ja.json": "8da7caa46278f90e32cb816d7590956715db0edb45b3892f578a279f62d21530",
+    "locale/pt.json": "a6aabc1ca0920b99e21df45278a1bc9466e2005389c3c3978141cc5f46876ba9",
+    "locale/ru.json": "d97d417e84164cbb9e05d7a84075cf350e8435d3477f8cbad834d43691f22d08",
+    "locale/zh.json": "cc327cdf165cfbdebc9d509239c432a88ff22cfdf76d22161d6ff9e34c61d06b",
+    "package.json": "c1127193ee0d10ba0de0ad18c988cc7cb356bccebbfa56d87c40b2139c1cbd1d",
+    "src/client.ts": "ddbed822b3fd8dc48a50df1180de5894253423dfbfd79bb5e4ba0bb5aeed5895",
+    "src/index.ts": "c03bc85db4669205ef5375a0bcfa0fa70fd69c4ffc503b455adc756f5c4419e3",
+    "src/types.ts": "6c1c6c1748fcc3b2d74c4945376287558d47534b686b1b7ac6c525edb7ffcce0"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-plan-mode",
+  "version": "0.2.2-rc.5"
+}

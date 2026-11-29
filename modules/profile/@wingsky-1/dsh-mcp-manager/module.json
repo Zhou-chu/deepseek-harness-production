@@ -1,0 +1,649 @@
+{
+  "area": "profile",
+  "files": {
+    "README.en.md": "11103b7ecf2ebd8873630f6598e3078d475750382db060607e0d22b668fb6e9f",
+    "README.md": "20b5061f15a06a1062651521f95af003f6405f45aa4d706d5f806fbf8ddfbc69",
+    "cordis.patch.yml": "e89378f08e6178defa2205b6a0ee65a518bf8563c567d31da7ecd2d44deddb77",
+    "lib/client.js": "70c804c686fac621f7650588918ca97e6dd3ad7b8b16985cc936fbec66197024",
+    "lib/client/core/api.d.ts": "f9821f816e2847271168656d7dbb53c0c9b4c081cbfb515db00a0927f7e6cee7",
+    "lib/client/core/constants.d.ts": "d14ff64852b729e9f09192c26ea0780deff775e0276bb3497513b195b4a17301",
+    "lib/client/core/current-session.d.ts": "05afdd79424b751755808c9ba0377052a48a7ad714eb439606b760ae52ddd9a6",
+    "lib/client/core/dom.d.ts": "f4229fa4c057f0608af5124ca3b49bd2bdc86b09c5012e43d1d53eba40367c78",
+    "lib/client/core/i18n.d.ts": "548b54f856d58598ff49b1788b92004125107c3aacc303f2bd25311af64f494a",
+    "lib/client/core/session.d.ts": "6314c851f21a504271b10aa12924090ff510651b26bc55a586f11a419a5cf5d5",
+    "lib/client/core/state.d.ts": "3cbc48df64313cea44223e49e2e01767f8289398de35a5bae929aa8aabf12316",
+    "lib/client/float/float.d.ts": "7666eb62d72d444d7820a88c4293d2be313aebd0fbf4c7f97219b790b2cc35fd",
+    "lib/client/float/panel.d.ts": "909c91378aa0f00fa588284fb94be0ff2d835597b67fbe94793db5354d3fedf1",
+    "lib/client/float/quick-add.d.ts": "b4d93326b492401cf8180ba92a2a6448ee06975d63409c7ebb56e560ba7e03db",
+    "lib/client/float/servers.d.ts": "c7462b0944e7df303d8f371d07377e6f13495575569b342a6bea409087167273",
+    "lib/client/index.d.ts": "f88c745d5d2c8747b433996d1367c674cf1a1f570a05e910ab2c156bbcfb8510",
+    "lib/client/locales.d.ts": "d7f9e73b4e850e4fc1e7561fb427ddc01fa03c2aa131cc4ff5cab9ed2e1ca480",
+    "lib/client/settings/settings-card.d.ts": "23b77f5b27cc060ef87092234eeee29a6bae2d8ad2bd5a29cc1d6c54154611f5",
+    "lib/index.d.ts": "b510e0bc3d1d3d02b007581dddf796c8716fcd8fb6de683eeb4601d4f072d036",
+    "lib/index.js": "5613a3e713b6dd81d9aba626c00a5bebde3a4d1aa2c3acbbb5979c4cf73e6d6e",
+    "lib/server/api/deps.d.ts": "34dbf8b79d9751a0ed5bff0d4b4504d1a33cd078b51969ebd91b1bc464d248ad",
+    "lib/server/api/impl/health/type.d.ts": "cc971a86c0e0edd664a3f4a774447b87297d340fcc013cff52c06cb4acfd30cc",
+    "lib/server/api/impl/service/index.d.ts": "714cff71c9a0692f77aae60f8ec8573b0c6a3287835f92ee77a1447043b5a912",
+    "lib/server/api/interface.d.ts": "93b896dbc295c32156d24a70e6b74595f5d7837a4bd25559fae1f7a1773595d0",
+    "lib/server/api/routes-controllers.d.ts": "9810dc99362ff01cd0157c21640eb3f43698a3e0d6317b9e85e0e41074e5e4fc",
+    "lib/server/api/routes-helpers.d.ts": "d83564fc6af8fb9de64d127ebf4b69bad590e11e7d91d36efd49ce77ce30f504",
+    "lib/server/api/routes.d.ts": "adbe8ff429fc8f900310fb94a74fd63565b9d56543424399957f06c12beecd40",
+    "lib/server/catalog/deps.d.ts": "5f38acacf9af63f0d0d341fa9229ca718aacb798bcf8f3b525fb4075cb9eadd8",
+    "lib/server/catalog/impl/cache-view/index.d.ts": "dddc8f825745cf3ba048c76ac77641fcc21194043a64957eb667dbae45bb6d66",
+    "lib/server/catalog/impl/digest/index.d.ts": "b772afbc79128815ecc0bce9c1d4caf5ebe2e9ab7ddbd687c2fc65a97bb299cb",
+    "lib/server/catalog/impl/directory/index.d.ts": "cf8416111a2672511cd72a9202558b7abbce353c6b9de784b2b481fcf45e05ca",
+    "lib/server/catalog/impl/entries/index.d.ts": "d10bcccbeec5577e0c8833380c1cf9b44a54f664b6ce13a94eec6be021c2b096",
+    "lib/server/catalog/impl/entries/type.d.ts": "ec584512c1805f8b2b1ef1cff49af89446fcb8eb97d73b989ba96cc044864bde",
+    "lib/server/catalog/impl/history/index.d.ts": "0f9612729591a3143dc670357437161cfd5a6bf23421d55bad088e9a689b48a6",
+    "lib/server/catalog/impl/injection/index.d.ts": "176c8e2ab44846c081d70936b9f085cec1f9b6e7b6c3e39787b69796327b61f3",
+    "lib/server/catalog/impl/search/type.d.ts": "2c47f53b332482d93c5b2950c648b78f39d7fac54da7cea4ed132cb625abc055",
+    "lib/server/catalog/impl/service/index.d.ts": "68d1f4094fb87b09d2b3f283ad0c2810c2289d0bb4aa673be49f143691b83b10",
+    "lib/server/catalog/interface.d.ts": "04fc16e2e941d771d38475d4f4f56dd12a78fb09806f35c52e888699f6224e27",
+    "lib/server/catalog/search.d.ts": "7f6786c2ff20cd2db384891680813b86b96f9f0bc1faed9ae3cc0fb8dce15a98",
+    "lib/server/config/config-schema.d.ts": "ec3862545487f7ae2e86db7c16663dafe94f5d8d6d3c58b693784144f2c0f7c6",
+    "lib/server/config/impl/env/index.d.ts": "9fea7b296f21bdef23f8e8b56fa1f9baa8c7c51cae30b3fffad1568687983614",
+    "lib/server/config/impl/env/policy.d.ts": "07dc310ffefe6abf68ad9b87eb98c2d9296121c88edbd50c3cf91f609b87983d",
+    "lib/server/config/impl/model/type.d.ts": "83472b076d11c57faf9754b96f510f82aa6373f442fc9b5d7a95d2724c18bc46",
+    "lib/server/config/impl/ui/type.d.ts": "262f68c9319bf188380e9c4f6567b0cfeecca8d30295c297644ea21022a7b09f",
+    "lib/server/config/import.d.ts": "7f7eb97f80a719a2e31ade0eebb13346fee5567cb34824f7ca5ec458aaee30ea",
+    "lib/server/config/interface.d.ts": "1abf64b48dba21834680ca0a70ef60d1663c66f1490692e3bdb5e12d3ff99c28",
+    "lib/server/config/normalize.d.ts": "3b52c6b974ef295b05c8f5eadc15ae56169eea6384b43ae50604124fdb6b7c08",
+    "lib/server/connection/interface.d.ts": "7d3d8319555d2cfdad8e1219796453e3ac9ce30f5595468cde97190227cec0c1",
+    "lib/server/connection/orchestrator/deps.d.ts": "ca61a5a2dd938f295dc60947286d9e0f7093f11c8bbac08f9b78de1eb90ff5d6",
+    "lib/server/connection/orchestrator/impl/service/index.d.ts": "d30a7492bed0bd367bcba57ae5d68a9bb295171b4d7d221a77800b8c6a8c4220",
+    "lib/server/connection/orchestrator/interface.d.ts": "b99e0fd4dd39c2b8f2a405dfe3a294f458d54faa267c28459adad322937c2777",
+    "lib/server/connection/orchestrator/manager.d.ts": "8e9471cc9b57415f4961632c1fd41269495bc786b6f77e91c4a48c9d80fd7a7a",
+    "lib/server/connection/orchestrator/tool-names.d.ts": "7178d807a377dec7b975fedd2b348d8d9686c753939fb1c8c9ef2229a1ea8772",
+    "lib/server/connection/runtime/deps.d.ts": "ab007faa6c3c5e8f87317569f417172b90e33a6529aef4f4b4dab5384cc33f22",
+    "lib/server/connection/runtime/impl/middleware/mount.d.ts": "4043cc9eaddf633fcf7fa2ca503be9bf52e8ce3825138a4f6cd8dcb63ff797fc",
+    "lib/server/connection/runtime/impl/middleware/status.d.ts": "f4f1c656d5b2bfeb2b3a7b5e5a043597041d20fa76700ce3269a3c8cbecb6041",
+    "lib/server/connection/runtime/impl/middleware/type.d.ts": "b8727ef83473f8c119f2fe82e72d239b4f6f356414b8b9958c74c3cb107508e0",
+    "lib/server/connection/runtime/impl/service/index.d.ts": "46ff39170c39ec28defcbce8b44717b49025ad5af19f56dd54d322ab1b0cbcbb",
+    "lib/server/connection/runtime/interface.d.ts": "afb0dd309d19048f97b3ea797889ce3042a848e0fb5c2f543423cc94c11081b1",
+    "lib/server/connection/runtime/limits.d.ts": "e7900c6f629937429220bf9b555327295194beb682b343e4d4984efd3011b18f",
+    "lib/server/connection/runtime/middleware.d.ts": "d3134011a70699479ba836baf34d50392eb9ed300ec8ca55727e2007cfbee8b5",
+    "lib/server/erasure/impl/guard/index.d.ts": "5d05eaa26bf3a7197660c67242e21ab812e64c8e9524f6ceb8fd7efb16638148",
+    "lib/server/erasure/interface.d.ts": "960871afa098b4cbc45e5de3570eaccc547e1c96e2c43bdb13bdb30376e75dc9",
+    "lib/server/inject/deps.d.ts": "ee41eefbb1b1d63be8fa2b56cf294fd422fb6266bca954e7ad02e8115d0cceb3",
+    "lib/server/inject/impl/call-timeout/index.d.ts": "7250b4580a1450b36e39590cf5ca3a9f020093eee9e0f6429f9d0cff5f2b85f6",
+    "lib/server/inject/impl/image-admission/index.d.ts": "08b3d59131302383e02de1dbb977976a9f37fe7e2579888e32c8eb84c0ff31a3",
+    "lib/server/inject/impl/service/index.d.ts": "54af0e93f1ca47e17449a7398d90c3f934e31f29254dd7441a3c233e865e6beb",
+    "lib/server/inject/interface.d.ts": "ee34eba017a5ff7632a52ba8789d893e7a7ca26a7f9f61d072aab8e8d4293bcd",
+    "lib/server/inject/middleware-register.d.ts": "bee677146bddfdec6fd3aeff906e0920d8bd8ac2669accee20b73039bedb12d3",
+    "lib/server/pipeline/deps.d.ts": "b8417f87c333918abf8b292984c0a76f88403f9035fa6bf40bf8abcf3f360154",
+    "lib/server/pipeline/impl/args/index.d.ts": "d2eb32fcdb2b2b759dedd0d05a21068842b3c7d75a8996e1136fb522bba53323",
+    "lib/server/pipeline/impl/authorize/index.d.ts": "8345d77bea5bf8b4e205f2a7b6a5e03540d17ed722b033422efe0b602ac7c9b2",
+    "lib/server/pipeline/impl/msg/index.d.ts": "cf2666dd8ad52bfc673a51cfbb43f549dbe21274e397f633d931468386ffff85",
+    "lib/server/pipeline/impl/project/index.d.ts": "baa9fb3346092331efccf42f30989e21ce3d6f2b8032bd019fd5862413788840",
+    "lib/server/pipeline/impl/redact/index.d.ts": "89cce06d3a2e38b38c6ed9c0605d65447ba897cdf532f25111fd18c0183e6863",
+    "lib/server/pipeline/impl/service/index.d.ts": "77aabc9c415449c112437fb21f10201bdbc2f5ff9994e46dc808093fb5cdc815",
+    "lib/server/pipeline/impl/timeout/index.d.ts": "df295a0dfaaf151bd816a00b6ecbaeb85711606ab026efc4103585c864f4393b",
+    "lib/server/pipeline/interface.d.ts": "3e14083f345b411ec3db466a900990c2390842bb0da3462d5f42d635176687a2",
+    "lib/server/servers/dispatch/deps.d.ts": "9edc1338bc8cc64b26cd53a2279fbb0bfe8050218a09996fc2b0c37c48600cf5",
+    "lib/server/servers/dispatch/impl/call/index.d.ts": "8b1159c58fad15acbc729986a427ead4d899eee1e4647c66735b4c4f11a6fac4",
+    "lib/server/servers/dispatch/impl/redact/index.d.ts": "5776b41148b961ae926fdd7c3d0139e50c14760939619d93d4cdf8d6d363d190",
+    "lib/server/servers/dispatch/interface.d.ts": "700676435ce634c687e2b2db64dfbe6373c8ef4bbe3445246abffb858136feaf",
+    "lib/server/servers/lifecycle/deps.d.ts": "bc87302f816e102df9c4a26e5f36a10e12c2e48042176f5ec9d0d0837320f792",
+    "lib/server/servers/lifecycle/impl/ledger/index.d.ts": "d7c546d487b05e2176848512eb363f0b1311a3150282691892315dbf7a0ddf1c",
+    "lib/server/servers/lifecycle/impl/mount/index.d.ts": "da94c60cac58a08dbd1e5231a031e4d72eae0941fb6fa6d2be2a3c4cc8386963",
+    "lib/server/servers/lifecycle/impl/service/index.d.ts": "bfb9854b473554919417247009ae4b5a66ab2f518e9523b170820dc2ad3e3f0e",
+    "lib/server/servers/lifecycle/impl/state/index.d.ts": "c8b081db01e490e230d2145aed66c1a5b142b64fa1aed83883d5fd673be35594",
+    "lib/server/servers/lifecycle/impl/timeout/index.d.ts": "57251a6909c38b9a2108eb38a9e59a3e0f95a5d0f2461e8effce704a98133124",
+    "lib/server/servers/lifecycle/interface.d.ts": "712b33eacff74d7e7b587dd41836ff6c244e9816c1a86a8562173f979101566d",
+    "lib/server/shared/compose.d.ts": "0ba7bb99d193d0899c2a1b644d2a5a8d1b5c67e9e52ffeac14a6468ac52d9751",
+    "lib/server/shared/constants.d.ts": "a5fdde2e06e9dd305b334f74167b53855cdfdc9f30300ccd308172925de0efe5",
+    "lib/server/shared/file-io.d.ts": "7807174ecce60a59c0cd16f088232968ba08fa58fe6c2ebcfc015f525aa518cb",
+    "lib/server/shared/host-faces.d.ts": "aa8d822bba57424f682d88b194922d25ec33a9ec8a7a06dc2aafce0c49f63ab5",
+    "lib/server/shared/interface.d.ts": "258ad3d140210a03ac18b389ad614a3811412de7a95ec0173cd2a6f1c9be93c8",
+    "lib/server/shared/paths.d.ts": "451f87cc23379546c3aa6f5253580a1c49114121dc65330913c46dcb1a4f67de",
+    "lib/server/shared/tool-names.d.ts": "a85f324ad9b6e7778366ae766be5dd173ec48a5748e4146aad8c0bf289bacc9d",
+    "lib/server/stats/impl/collector.d.ts": "fa25328696ea564efcc393eca8fe11e1808bac7be280c98c49f2cb1141f2e1a1",
+    "lib/server/stats/impl/type.d.ts": "c7773c38ed2133e0ae1e56128734c4ce4831cd7ca1a9eede3b88ce8e1d7e4482",
+    "lib/server/stats/interface.d.ts": "b1020def3fca63fd0d402309f04e366195310e84f82e42324b99fb886d83c2c9",
+    "lib/server/store/impl/middleware-state.d.ts": "e7525b69a19ac9db9fbc277bc1909fc8b671d87d3f9fd8248a5c6d239f1b13f5",
+    "lib/server/store/impl/store.d.ts": "672807fcb1c9b8da23128a822b80044dc7848aba87b73bc152b6a4bdad01a7a4",
+    "lib/server/store/interface.d.ts": "65d309ec7b0698a7897318d81b7936c83b8e979954023d3ee1632de3b1db298a",
+    "lib/server/upgrade/deps.d.ts": "6854b4cc3b98e8adefec68e2da80348038e2ff75f876c8d0ccf54494b908922a",
+    "lib/server/upgrade/impl/chain/index.d.ts": "9e9bf26a9306830be5f6046aec184aefe08e53e30d050b2107cdd7462703d812",
+    "lib/server/upgrade/impl/service/index.d.ts": "02c09b3905a0c6a6726f641a3790479c31aa3d13c53eded1462ccd7b288fe12b",
+    "lib/server/upgrade/impl/steps/index.d.ts": "7dada51cf7f48bea69309fdf26420a07358fd8fc4627da3b5c378aa49ffe42e0",
+    "lib/server/upgrade/impl/steps/project-layout.d.ts": "6f7caf97514df032c305c162df847efacfd756c9cd7b85af1f14ccf15d017153",
+    "lib/server/upgrade/impl/steps/storage-layout.d.ts": "1122982ec276e5ac9a35fb75a080e516a05d512cdd0534bcc5eeab291f621d23",
+    "lib/server/upgrade/impl/version/index.d.ts": "6a3edc0627748b7313ab0691f8072629f898b7e80ab70878ce275eafc1be2b2f",
+    "lib/server/upgrade/interface.d.ts": "bc0503debe38247cf12c3825d6b962b4ddd0bd92c689dd7757c31587659f584f",
+    "lib/server/visibility/impl/mask/index.d.ts": "0aee71f430d2783aa3e659b1daed5c767600b3fb283a6b6ccba71649cd168852",
+    "lib/server/visibility/interface.d.ts": "9471f38a1c4d8605e5f3ad76c74b6b48644ce057f996b6ab1b0aec427748a775",
+    "lib/server/workspace/impl/full-name/index.d.ts": "2c60e84b5b58d458e6bcad4c32b653ff4cee1313ff8bf25bed60ff1ec813d5d6",
+    "lib/server/workspace/impl/root-resolution/index.d.ts": "92979abba06a658758992fa3be42820cecb205de102d0fb3560dc6b0a81b938d",
+    "lib/server/workspace/impl/scope/index.d.ts": "57dfae49726aeb13fa04e2a75fd4628ec42ae1b8c4916b257b442a5c0152841a",
+    "lib/server/workspace/impl/server-id/index.d.ts": "bf80bdda2a755b115e954072a043e22c0dc939b93194fdaef6923f9c6b6159e2",
+    "lib/server/workspace/interface.d.ts": "66522504971694eacd66a58e87922a203f3590f9897e4b00eab4aef7d1b5731b",
+    "lib/shared/constants.d.ts": "40847cb809671109967854db098a6e15b4d84ffa53dcdbeba96be5a121ccc5d4",
+    "lib/shared/dto.d.ts": "7f71616dd0700c3346623d03bb16d33a89a90e07c7a0fec8756292b90e7856b9",
+    "lib/shared/frames.d.ts": "60b1da7fde94fc016da8eca6b9ae73aac2ac071fb6069b31cc96fe6356949f88",
+    "lib/shared/interface.d.ts": "12a935ebb8119057ffaa2b19099fcb5d26bb319b9690b90f9d4e60d452cd4a07",
+    "lib/shared/placement-math.d.ts": "06916f5d88cc8fb08b5d17cdff84a18792bdb81762a4a34a68268d0ee3f7f450",
+    "lib/shared/routes.d.ts": "78ab82df49cb8793a86bfa5f186f1cc30914ddb49fc3ce9f03d3125954a15d2d",
+    "lib/shared/service.d.ts": "dfe6e2f4dcae1918f398f09d85c83b471f603372a3e7c361786fd6f6d7ecc583",
+    "lib/shared/status.d.ts": "0144df6a57cadd193889a8830b4e33c97bd3d41e234d8d31be82668728da7572",
+    "locale/en.json": "a493f820f80d71bda36cf1bb8b4f42914d356f3f41c7c678a9a790589c0630f0",
+    "locale/zh.json": "dea8f8178ba0f4b5ab4044187a0e5415ef417b61cebecb0ffe5849fe7b44752d",
+    "package.json": "6840f1c2e9d78e88f7531bb55a1ff7067b83627e000720b65b944b79116fc407"
+  },
+  "overlays": {
+    "README.en.md": {
+      "sha256": "11103b7ecf2ebd8873630f6598e3078d475750382db060607e0d22b668fb6e9f",
+      "sourceSha256": null
+    },
+    "README.md": {
+      "sha256": "20b5061f15a06a1062651521f95af003f6405f45aa4d706d5f806fbf8ddfbc69",
+      "sourceSha256": null
+    },
+    "cordis.patch.yml": {
+      "sha256": "e89378f08e6178defa2205b6a0ee65a518bf8563c567d31da7ecd2d44deddb77",
+      "sourceSha256": null
+    },
+    "lib/client.js": {
+      "sha256": "70c804c686fac621f7650588918ca97e6dd3ad7b8b16985cc936fbec66197024",
+      "sourceSha256": null
+    },
+    "lib/client/core/api.d.ts": {
+      "sha256": "f9821f816e2847271168656d7dbb53c0c9b4c081cbfb515db00a0927f7e6cee7",
+      "sourceSha256": null
+    },
+    "lib/client/core/constants.d.ts": {
+      "sha256": "d14ff64852b729e9f09192c26ea0780deff775e0276bb3497513b195b4a17301",
+      "sourceSha256": null
+    },
+    "lib/client/core/current-session.d.ts": {
+      "sha256": "05afdd79424b751755808c9ba0377052a48a7ad714eb439606b760ae52ddd9a6",
+      "sourceSha256": null
+    },
+    "lib/client/core/dom.d.ts": {
+      "sha256": "f4229fa4c057f0608af5124ca3b49bd2bdc86b09c5012e43d1d53eba40367c78",
+      "sourceSha256": null
+    },
+    "lib/client/core/i18n.d.ts": {
+      "sha256": "548b54f856d58598ff49b1788b92004125107c3aacc303f2bd25311af64f494a",
+      "sourceSha256": null
+    },
+    "lib/client/core/session.d.ts": {
+      "sha256": "6314c851f21a504271b10aa12924090ff510651b26bc55a586f11a419a5cf5d5",
+      "sourceSha256": null
+    },
+    "lib/client/core/state.d.ts": {
+      "sha256": "3cbc48df64313cea44223e49e2e01767f8289398de35a5bae929aa8aabf12316",
+      "sourceSha256": null
+    },
+    "lib/client/float/float.d.ts": {
+      "sha256": "7666eb62d72d444d7820a88c4293d2be313aebd0fbf4c7f97219b790b2cc35fd",
+      "sourceSha256": null
+    },
+    "lib/client/float/panel.d.ts": {
+      "sha256": "909c91378aa0f00fa588284fb94be0ff2d835597b67fbe94793db5354d3fedf1",
+      "sourceSha256": null
+    },
+    "lib/client/float/quick-add.d.ts": {
+      "sha256": "b4d93326b492401cf8180ba92a2a6448ee06975d63409c7ebb56e560ba7e03db",
+      "sourceSha256": null
+    },
+    "lib/client/float/servers.d.ts": {
+      "sha256": "c7462b0944e7df303d8f371d07377e6f13495575569b342a6bea409087167273",
+      "sourceSha256": null
+    },
+    "lib/client/index.d.ts": {
+      "sha256": "f88c745d5d2c8747b433996d1367c674cf1a1f570a05e910ab2c156bbcfb8510",
+      "sourceSha256": null
+    },
+    "lib/client/locales.d.ts": {
+      "sha256": "d7f9e73b4e850e4fc1e7561fb427ddc01fa03c2aa131cc4ff5cab9ed2e1ca480",
+      "sourceSha256": null
+    },
+    "lib/client/settings/settings-card.d.ts": {
+      "sha256": "23b77f5b27cc060ef87092234eeee29a6bae2d8ad2bd5a29cc1d6c54154611f5",
+      "sourceSha256": null
+    },
+    "lib/index.d.ts": {
+      "sha256": "b510e0bc3d1d3d02b007581dddf796c8716fcd8fb6de683eeb4601d4f072d036",
+      "sourceSha256": null
+    },
+    "lib/index.js": {
+      "sha256": "5613a3e713b6dd81d9aba626c00a5bebde3a4d1aa2c3acbbb5979c4cf73e6d6e",
+      "sourceSha256": null
+    },
+    "lib/server/api/deps.d.ts": {
+      "sha256": "34dbf8b79d9751a0ed5bff0d4b4504d1a33cd078b51969ebd91b1bc464d248ad",
+      "sourceSha256": null
+    },
+    "lib/server/api/impl/health/type.d.ts": {
+      "sha256": "cc971a86c0e0edd664a3f4a774447b87297d340fcc013cff52c06cb4acfd30cc",
+      "sourceSha256": null
+    },
+    "lib/server/api/impl/service/index.d.ts": {
+      "sha256": "714cff71c9a0692f77aae60f8ec8573b0c6a3287835f92ee77a1447043b5a912",
+      "sourceSha256": null
+    },
+    "lib/server/api/interface.d.ts": {
+      "sha256": "93b896dbc295c32156d24a70e6b74595f5d7837a4bd25559fae1f7a1773595d0",
+      "sourceSha256": null
+    },
+    "lib/server/api/routes-controllers.d.ts": {
+      "sha256": "9810dc99362ff01cd0157c21640eb3f43698a3e0d6317b9e85e0e41074e5e4fc",
+      "sourceSha256": null
+    },
+    "lib/server/api/routes-helpers.d.ts": {
+      "sha256": "d83564fc6af8fb9de64d127ebf4b69bad590e11e7d91d36efd49ce77ce30f504",
+      "sourceSha256": null
+    },
+    "lib/server/api/routes.d.ts": {
+      "sha256": "adbe8ff429fc8f900310fb94a74fd63565b9d56543424399957f06c12beecd40",
+      "sourceSha256": null
+    },
+    "lib/server/catalog/deps.d.ts": {
+      "sha256": "5f38acacf9af63f0d0d341fa9229ca718aacb798bcf8f3b525fb4075cb9eadd8",
+      "sourceSha256": null
+    },
+    "lib/server/catalog/impl/cache-view/index.d.ts": {
+      "sha256": "dddc8f825745cf3ba048c76ac77641fcc21194043a64957eb667dbae45bb6d66",
+      "sourceSha256": null
+    },
+    "lib/server/catalog/impl/digest/index.d.ts": {
+      "sha256": "b772afbc79128815ecc0bce9c1d4caf5ebe2e9ab7ddbd687c2fc65a97bb299cb",
+      "sourceSha256": null
+    },
+    "lib/server/catalog/impl/directory/index.d.ts": {
+      "sha256": "cf8416111a2672511cd72a9202558b7abbce353c6b9de784b2b481fcf45e05ca",
+      "sourceSha256": null
+    },
+    "lib/server/catalog/impl/entries/index.d.ts": {
+      "sha256": "d10bcccbeec5577e0c8833380c1cf9b44a54f664b6ce13a94eec6be021c2b096",
+      "sourceSha256": null
+    },
+    "lib/server/catalog/impl/entries/type.d.ts": {
+      "sha256": "ec584512c1805f8b2b1ef1cff49af89446fcb8eb97d73b989ba96cc044864bde",
+      "sourceSha256": null
+    },
+    "lib/server/catalog/impl/history/index.d.ts": {
+      "sha256": "0f9612729591a3143dc670357437161cfd5a6bf23421d55bad088e9a689b48a6",
+      "sourceSha256": null
+    },
+    "lib/server/catalog/impl/injection/index.d.ts": {
+      "sha256": "176c8e2ab44846c081d70936b9f085cec1f9b6e7b6c3e39787b69796327b61f3",
+      "sourceSha256": null
+    },
+    "lib/server/catalog/impl/search/type.d.ts": {
+      "sha256": "2c47f53b332482d93c5b2950c648b78f39d7fac54da7cea4ed132cb625abc055",
+      "sourceSha256": null
+    },
+    "lib/server/catalog/impl/service/index.d.ts": {
+      "sha256": "68d1f4094fb87b09d2b3f283ad0c2810c2289d0bb4aa673be49f143691b83b10",
+      "sourceSha256": null
+    },
+    "lib/server/catalog/interface.d.ts": {
+      "sha256": "04fc16e2e941d771d38475d4f4f56dd12a78fb09806f35c52e888699f6224e27",
+      "sourceSha256": null
+    },
+    "lib/server/catalog/search.d.ts": {
+      "sha256": "7f6786c2ff20cd2db384891680813b86b96f9f0bc1faed9ae3cc0fb8dce15a98",
+      "sourceSha256": null
+    },
+    "lib/server/config/config-schema.d.ts": {
+      "sha256": "ec3862545487f7ae2e86db7c16663dafe94f5d8d6d3c58b693784144f2c0f7c6",
+      "sourceSha256": null
+    },
+    "lib/server/config/impl/env/index.d.ts": {
+      "sha256": "9fea7b296f21bdef23f8e8b56fa1f9baa8c7c51cae30b3fffad1568687983614",
+      "sourceSha256": null
+    },
+    "lib/server/config/impl/env/policy.d.ts": {
+      "sha256": "07dc310ffefe6abf68ad9b87eb98c2d9296121c88edbd50c3cf91f609b87983d",
+      "sourceSha256": null
+    },
+    "lib/server/config/impl/model/type.d.ts": {
+      "sha256": "83472b076d11c57faf9754b96f510f82aa6373f442fc9b5d7a95d2724c18bc46",
+      "sourceSha256": null
+    },
+    "lib/server/config/impl/ui/type.d.ts": {
+      "sha256": "262f68c9319bf188380e9c4f6567b0cfeecca8d30295c297644ea21022a7b09f",
+      "sourceSha256": null
+    },
+    "lib/server/config/import.d.ts": {
+      "sha256": "7f7eb97f80a719a2e31ade0eebb13346fee5567cb34824f7ca5ec458aaee30ea",
+      "sourceSha256": null
+    },
+    "lib/server/config/interface.d.ts": {
+      "sha256": "1abf64b48dba21834680ca0a70ef60d1663c66f1490692e3bdb5e12d3ff99c28",
+      "sourceSha256": null
+    },
+    "lib/server/config/normalize.d.ts": {
+      "sha256": "3b52c6b974ef295b05c8f5eadc15ae56169eea6384b43ae50604124fdb6b7c08",
+      "sourceSha256": null
+    },
+    "lib/server/connection/interface.d.ts": {
+      "sha256": "7d3d8319555d2cfdad8e1219796453e3ac9ce30f5595468cde97190227cec0c1",
+      "sourceSha256": null
+    },
+    "lib/server/connection/orchestrator/deps.d.ts": {
+      "sha256": "ca61a5a2dd938f295dc60947286d9e0f7093f11c8bbac08f9b78de1eb90ff5d6",
+      "sourceSha256": null
+    },
+    "lib/server/connection/orchestrator/impl/service/index.d.ts": {
+      "sha256": "d30a7492bed0bd367bcba57ae5d68a9bb295171b4d7d221a77800b8c6a8c4220",
+      "sourceSha256": null
+    },
+    "lib/server/connection/orchestrator/interface.d.ts": {
+      "sha256": "b99e0fd4dd39c2b8f2a405dfe3a294f458d54faa267c28459adad322937c2777",
+      "sourceSha256": null
+    },
+    "lib/server/connection/orchestrator/manager.d.ts": {
+      "sha256": "8e9471cc9b57415f4961632c1fd41269495bc786b6f77e91c4a48c9d80fd7a7a",
+      "sourceSha256": null
+    },
+    "lib/server/connection/orchestrator/tool-names.d.ts": {
+      "sha256": "7178d807a377dec7b975fedd2b348d8d9686c753939fb1c8c9ef2229a1ea8772",
+      "sourceSha256": null
+    },
+    "lib/server/connection/runtime/deps.d.ts": {
+      "sha256": "ab007faa6c3c5e8f87317569f417172b90e33a6529aef4f4b4dab5384cc33f22",
+      "sourceSha256": null
+    },
+    "lib/server/connection/runtime/impl/middleware/mount.d.ts": {
+      "sha256": "4043cc9eaddf633fcf7fa2ca503be9bf52e8ce3825138a4f6cd8dcb63ff797fc",
+      "sourceSha256": null
+    },
+    "lib/server/connection/runtime/impl/middleware/status.d.ts": {
+      "sha256": "f4f1c656d5b2bfeb2b3a7b5e5a043597041d20fa76700ce3269a3c8cbecb6041",
+      "sourceSha256": null
+    },
+    "lib/server/connection/runtime/impl/middleware/type.d.ts": {
+      "sha256": "b8727ef83473f8c119f2fe82e72d239b4f6f356414b8b9958c74c3cb107508e0",
+      "sourceSha256": null
+    },
+    "lib/server/connection/runtime/impl/service/index.d.ts": {
+      "sha256": "46ff39170c39ec28defcbce8b44717b49025ad5af19f56dd54d322ab1b0cbcbb",
+      "sourceSha256": null
+    },
+    "lib/server/connection/runtime/interface.d.ts": {
+      "sha256": "afb0dd309d19048f97b3ea797889ce3042a848e0fb5c2f543423cc94c11081b1",
+      "sourceSha256": null
+    },
+    "lib/server/connection/runtime/limits.d.ts": {
+      "sha256": "e7900c6f629937429220bf9b555327295194beb682b343e4d4984efd3011b18f",
+      "sourceSha256": null
+    },
+    "lib/server/connection/runtime/middleware.d.ts": {
+      "sha256": "d3134011a70699479ba836baf34d50392eb9ed300ec8ca55727e2007cfbee8b5",
+      "sourceSha256": null
+    },
+    "lib/server/erasure/impl/guard/index.d.ts": {
+      "sha256": "5d05eaa26bf3a7197660c67242e21ab812e64c8e9524f6ceb8fd7efb16638148",
+      "sourceSha256": null
+    },
+    "lib/server/erasure/interface.d.ts": {
+      "sha256": "960871afa098b4cbc45e5de3570eaccc547e1c96e2c43bdb13bdb30376e75dc9",
+      "sourceSha256": null
+    },
+    "lib/server/inject/deps.d.ts": {
+      "sha256": "ee41eefbb1b1d63be8fa2b56cf294fd422fb6266bca954e7ad02e8115d0cceb3",
+      "sourceSha256": null
+    },
+    "lib/server/inject/impl/call-timeout/index.d.ts": {
+      "sha256": "7250b4580a1450b36e39590cf5ca3a9f020093eee9e0f6429f9d0cff5f2b85f6",
+      "sourceSha256": null
+    },
+    "lib/server/inject/impl/image-admission/index.d.ts": {
+      "sha256": "08b3d59131302383e02de1dbb977976a9f37fe7e2579888e32c8eb84c0ff31a3",
+      "sourceSha256": null
+    },
+    "lib/server/inject/impl/service/index.d.ts": {
+      "sha256": "54af0e93f1ca47e17449a7398d90c3f934e31f29254dd7441a3c233e865e6beb",
+      "sourceSha256": null
+    },
+    "lib/server/inject/interface.d.ts": {
+      "sha256": "ee34eba017a5ff7632a52ba8789d893e7a7ca26a7f9f61d072aab8e8d4293bcd",
+      "sourceSha256": null
+    },
+    "lib/server/inject/middleware-register.d.ts": {
+      "sha256": "bee677146bddfdec6fd3aeff906e0920d8bd8ac2669accee20b73039bedb12d3",
+      "sourceSha256": null
+    },
+    "lib/server/pipeline/deps.d.ts": {
+      "sha256": "b8417f87c333918abf8b292984c0a76f88403f9035fa6bf40bf8abcf3f360154",
+      "sourceSha256": null
+    },
+    "lib/server/pipeline/impl/args/index.d.ts": {
+      "sha256": "d2eb32fcdb2b2b759dedd0d05a21068842b3c7d75a8996e1136fb522bba53323",
+      "sourceSha256": null
+    },
+    "lib/server/pipeline/impl/authorize/index.d.ts": {
+      "sha256": "8345d77bea5bf8b4e205f2a7b6a5e03540d17ed722b033422efe0b602ac7c9b2",
+      "sourceSha256": null
+    },
+    "lib/server/pipeline/impl/msg/index.d.ts": {
+      "sha256": "cf2666dd8ad52bfc673a51cfbb43f549dbe21274e397f633d931468386ffff85",
+      "sourceSha256": null
+    },
+    "lib/server/pipeline/impl/project/index.d.ts": {
+      "sha256": "baa9fb3346092331efccf42f30989e21ce3d6f2b8032bd019fd5862413788840",
+      "sourceSha256": null
+    },
+    "lib/server/pipeline/impl/redact/index.d.ts": {
+      "sha256": "89cce06d3a2e38b38c6ed9c0605d65447ba897cdf532f25111fd18c0183e6863",
+      "sourceSha256": null
+    },
+    "lib/server/pipeline/impl/service/index.d.ts": {
+      "sha256": "77aabc9c415449c112437fb21f10201bdbc2f5ff9994e46dc808093fb5cdc815",
+      "sourceSha256": null
+    },
+    "lib/server/pipeline/impl/timeout/index.d.ts": {
+      "sha256": "df295a0dfaaf151bd816a00b6ecbaeb85711606ab026efc4103585c864f4393b",
+      "sourceSha256": null
+    },
+    "lib/server/pipeline/interface.d.ts": {
+      "sha256": "3e14083f345b411ec3db466a900990c2390842bb0da3462d5f42d635176687a2",
+      "sourceSha256": null
+    },
+    "lib/server/servers/dispatch/deps.d.ts": {
+      "sha256": "9edc1338bc8cc64b26cd53a2279fbb0bfe8050218a09996fc2b0c37c48600cf5",
+      "sourceSha256": null
+    },
+    "lib/server/servers/dispatch/impl/call/index.d.ts": {
+      "sha256": "8b1159c58fad15acbc729986a427ead4d899eee1e4647c66735b4c4f11a6fac4",
+      "sourceSha256": null
+    },
+    "lib/server/servers/dispatch/impl/redact/index.d.ts": {
+      "sha256": "5776b41148b961ae926fdd7c3d0139e50c14760939619d93d4cdf8d6d363d190",
+      "sourceSha256": null
+    },
+    "lib/server/servers/dispatch/interface.d.ts": {
+      "sha256": "700676435ce634c687e2b2db64dfbe6373c8ef4bbe3445246abffb858136feaf",
+      "sourceSha256": null
+    },
+    "lib/server/servers/lifecycle/deps.d.ts": {
+      "sha256": "bc87302f816e102df9c4a26e5f36a10e12c2e48042176f5ec9d0d0837320f792",
+      "sourceSha256": null
+    },
+    "lib/server/servers/lifecycle/impl/ledger/index.d.ts": {
+      "sha256": "d7c546d487b05e2176848512eb363f0b1311a3150282691892315dbf7a0ddf1c",
+      "sourceSha256": null
+    },
+    "lib/server/servers/lifecycle/impl/mount/index.d.ts": {
+      "sha256": "da94c60cac58a08dbd1e5231a031e4d72eae0941fb6fa6d2be2a3c4cc8386963",
+      "sourceSha256": null
+    },
+    "lib/server/servers/lifecycle/impl/service/index.d.ts": {
+      "sha256": "bfb9854b473554919417247009ae4b5a66ab2f518e9523b170820dc2ad3e3f0e",
+      "sourceSha256": null
+    },
+    "lib/server/servers/lifecycle/impl/state/index.d.ts": {
+      "sha256": "c8b081db01e490e230d2145aed66c1a5b142b64fa1aed83883d5fd673be35594",
+      "sourceSha256": null
+    },
+    "lib/server/servers/lifecycle/impl/timeout/index.d.ts": {
+      "sha256": "57251a6909c38b9a2108eb38a9e59a3e0f95a5d0f2461e8effce704a98133124",
+      "sourceSha256": null
+    },
+    "lib/server/servers/lifecycle/interface.d.ts": {
+      "sha256": "712b33eacff74d7e7b587dd41836ff6c244e9816c1a86a8562173f979101566d",
+      "sourceSha256": null
+    },
+    "lib/server/shared/compose.d.ts": {
+      "sha256": "0ba7bb99d193d0899c2a1b644d2a5a8d1b5c67e9e52ffeac14a6468ac52d9751",
+      "sourceSha256": null
+    },
+    "lib/server/shared/constants.d.ts": {
+      "sha256": "a5fdde2e06e9dd305b334f74167b53855cdfdc9f30300ccd308172925de0efe5",
+      "sourceSha256": null
+    },
+    "lib/server/shared/file-io.d.ts": {
+      "sha256": "7807174ecce60a59c0cd16f088232968ba08fa58fe6c2ebcfc015f525aa518cb",
+      "sourceSha256": null
+    },
+    "lib/server/shared/host-faces.d.ts": {
+      "sha256": "aa8d822bba57424f682d88b194922d25ec33a9ec8a7a06dc2aafce0c49f63ab5",
+      "sourceSha256": null
+    },
+    "lib/server/shared/interface.d.ts": {
+      "sha256": "258ad3d140210a03ac18b389ad614a3811412de7a95ec0173cd2a6f1c9be93c8",
+      "sourceSha256": null
+    },
+    "lib/server/shared/paths.d.ts": {
+      "sha256": "451f87cc23379546c3aa6f5253580a1c49114121dc65330913c46dcb1a4f67de",
+      "sourceSha256": null
+    },
+    "lib/server/shared/tool-names.d.ts": {
+      "sha256": "a85f324ad9b6e7778366ae766be5dd173ec48a5748e4146aad8c0bf289bacc9d",
+      "sourceSha256": null
+    },
+    "lib/server/stats/impl/collector.d.ts": {
+      "sha256": "fa25328696ea564efcc393eca8fe11e1808bac7be280c98c49f2cb1141f2e1a1",
+      "sourceSha256": null
+    },
+    "lib/server/stats/impl/type.d.ts": {
+      "sha256": "c7773c38ed2133e0ae1e56128734c4ce4831cd7ca1a9eede3b88ce8e1d7e4482",
+      "sourceSha256": null
+    },
+    "lib/server/stats/interface.d.ts": {
+      "sha256": "b1020def3fca63fd0d402309f04e366195310e84f82e42324b99fb886d83c2c9",
+      "sourceSha256": null
+    },
+    "lib/server/store/impl/middleware-state.d.ts": {
+      "sha256": "e7525b69a19ac9db9fbc277bc1909fc8b671d87d3f9fd8248a5c6d239f1b13f5",
+      "sourceSha256": null
+    },
+    "lib/server/store/impl/store.d.ts": {
+      "sha256": "672807fcb1c9b8da23128a822b80044dc7848aba87b73bc152b6a4bdad01a7a4",
+      "sourceSha256": null
+    },
+    "lib/server/store/interface.d.ts": {
+      "sha256": "65d309ec7b0698a7897318d81b7936c83b8e979954023d3ee1632de3b1db298a",
+      "sourceSha256": null
+    },
+    "lib/server/upgrade/deps.d.ts": {
+      "sha256": "6854b4cc3b98e8adefec68e2da80348038e2ff75f876c8d0ccf54494b908922a",
+      "sourceSha256": null
+    },
+    "lib/server/upgrade/impl/chain/index.d.ts": {
+      "sha256": "9e9bf26a9306830be5f6046aec184aefe08e53e30d050b2107cdd7462703d812",
+      "sourceSha256": null
+    },
+    "lib/server/upgrade/impl/service/index.d.ts": {
+      "sha256": "02c09b3905a0c6a6726f641a3790479c31aa3d13c53eded1462ccd7b288fe12b",
+      "sourceSha256": null
+    },
+    "lib/server/upgrade/impl/steps/index.d.ts": {
+      "sha256": "7dada51cf7f48bea69309fdf26420a07358fd8fc4627da3b5c378aa49ffe42e0",
+      "sourceSha256": null
+    },
+    "lib/server/upgrade/impl/steps/project-layout.d.ts": {
+      "sha256": "6f7caf97514df032c305c162df847efacfd756c9cd7b85af1f14ccf15d017153",
+      "sourceSha256": null
+    },
+    "lib/server/upgrade/impl/steps/storage-layout.d.ts": {
+      "sha256": "1122982ec276e5ac9a35fb75a080e516a05d512cdd0534bcc5eeab291f621d23",
+      "sourceSha256": null
+    },
+    "lib/server/upgrade/impl/version/index.d.ts": {
+      "sha256": "6a3edc0627748b7313ab0691f8072629f898b7e80ab70878ce275eafc1be2b2f",
+      "sourceSha256": null
+    },
+    "lib/server/upgrade/interface.d.ts": {
+      "sha256": "bc0503debe38247cf12c3825d6b962b4ddd0bd92c689dd7757c31587659f584f",
+      "sourceSha256": null
+    },
+    "lib/server/visibility/impl/mask/index.d.ts": {
+      "sha256": "0aee71f430d2783aa3e659b1daed5c767600b3fb283a6b6ccba71649cd168852",
+      "sourceSha256": null
+    },
+    "lib/server/visibility/interface.d.ts": {
+      "sha256": "9471f38a1c4d8605e5f3ad76c74b6b48644ce057f996b6ab1b0aec427748a775",
+      "sourceSha256": null
+    },
+    "lib/server/workspace/impl/full-name/index.d.ts": {
+      "sha256": "2c60e84b5b58d458e6bcad4c32b653ff4cee1313ff8bf25bed60ff1ec813d5d6",
+      "sourceSha256": null
+    },
+    "lib/server/workspace/impl/root-resolution/index.d.ts": {
+      "sha256": "92979abba06a658758992fa3be42820cecb205de102d0fb3560dc6b0a81b938d",
+      "sourceSha256": null
+    },
+    "lib/server/workspace/impl/scope/index.d.ts": {
+      "sha256": "57dfae49726aeb13fa04e2a75fd4628ec42ae1b8c4916b257b442a5c0152841a",
+      "sourceSha256": null
+    },
+    "lib/server/workspace/impl/server-id/index.d.ts": {
+      "sha256": "bf80bdda2a755b115e954072a043e22c0dc939b93194fdaef6923f9c6b6159e2",
+      "sourceSha256": null
+    },
+    "lib/server/workspace/interface.d.ts": {
+      "sha256": "66522504971694eacd66a58e87922a203f3590f9897e4b00eab4aef7d1b5731b",
+      "sourceSha256": null
+    },
+    "lib/shared/constants.d.ts": {
+      "sha256": "40847cb809671109967854db098a6e15b4d84ffa53dcdbeba96be5a121ccc5d4",
+      "sourceSha256": null
+    },
+    "lib/shared/dto.d.ts": {
+      "sha256": "7f71616dd0700c3346623d03bb16d33a89a90e07c7a0fec8756292b90e7856b9",
+      "sourceSha256": null
+    },
+    "lib/shared/frames.d.ts": {
+      "sha256": "60b1da7fde94fc016da8eca6b9ae73aac2ac071fb6069b31cc96fe6356949f88",
+      "sourceSha256": null
+    },
+    "lib/shared/interface.d.ts": {
+      "sha256": "12a935ebb8119057ffaa2b19099fcb5d26bb319b9690b90f9d4e60d452cd4a07",
+      "sourceSha256": null
+    },
+    "lib/shared/placement-math.d.ts": {
+      "sha256": "06916f5d88cc8fb08b5d17cdff84a18792bdb81762a4a34a68268d0ee3f7f450",
+      "sourceSha256": null
+    },
+    "lib/shared/routes.d.ts": {
+      "sha256": "78ab82df49cb8793a86bfa5f186f1cc30914ddb49fc3ce9f03d3125954a15d2d",
+      "sourceSha256": null
+    },
+    "lib/shared/service.d.ts": {
+      "sha256": "dfe6e2f4dcae1918f398f09d85c83b471f603372a3e7c361786fd6f6d7ecc583",
+      "sourceSha256": null
+    },
+    "lib/shared/status.d.ts": {
+      "sha256": "0144df6a57cadd193889a8830b4e33c97bd3d41e234d8d31be82668728da7572",
+      "sourceSha256": null
+    },
+    "locale/en.json": {
+      "sha256": "a493f820f80d71bda36cf1bb8b4f42914d356f3f41c7c678a9a790589c0630f0",
+      "sourceSha256": null
+    },
+    "locale/zh.json": {
+      "sha256": "dea8f8178ba0f4b5ab4044187a0e5415ef417b61cebecb0ffe5849fe7b44752d",
+      "sourceSha256": null
+    },
+    "package.json": {
+      "sha256": "6840f1c2e9d78e88f7531bb55a1ff7067b83627e000720b65b944b79116fc407",
+      "sourceSha256": null
+    }
+  },
+  "package": "@wingsky-1/dsh-mcp-manager",
+  "version": "0.2.12"
+}

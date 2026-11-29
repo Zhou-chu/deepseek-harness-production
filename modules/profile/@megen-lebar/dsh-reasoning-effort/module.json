@@ -1,0 +1,16 @@
+{
+  "area": "profile",
+  "files": {
+    "README.i18n.yaml": "370f17f0726070a4166b14ab1c525249b03ba3bd0cab274a42b4a2be9a2b79c9",
+    "README.md": "bd6dc4dad4e91ebb80e87497019d632453de77d0b868f303059aa7a1c1d3a228",
+    "README.zh.md": "df67f1ee3b563c250b23b13b94b223d2699e1e2b2d3a39b906373b1aff579e7b",
+    "cordis.patch.yml": "e455f47f1d647e76548cec24b0d85600d4524e001c324e855d06ef4f6a02f363",
+    "lib/client.js": "f98e1e0845a08da937f6d6f3f3436349b208e0a5429a76efef635440011c97d8",
+    "lib/index.js": "9220d0a6ee421989f882a8b110b6d50796bdbe2f63db659726d8be6fde51627a",
+    "lib/official-levels.json": "2f05a8807033753efa69984a14945a0fc791a7167ca5f125230aaf5bd2faf5a8",
+    "package.json": "7f9f99f892e9460218fb9e3414fe6f188d992d6b8337eeb34321e23acefb13c5"
+  },
+  "overlays": {},
+  "package": "@megen-lebar/dsh-reasoning-effort",
+  "version": "0.2.7"
+}

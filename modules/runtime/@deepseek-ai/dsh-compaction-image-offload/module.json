@@ -1,0 +1,33 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "3221b3ccdd0ef5dc7a582723ca2335fa3765f9c0451b539714bdff74563d5313",
+    "README.md": "0ac137e2bbd1fc2fdab264d42bfae570431f77fe740304820d97c89869500ef9",
+    "README.zh.md": "9e960223b4a59a272674df5d8ddc358a532bea9b5a32181a94c00162ba257c68",
+    "lib/index.js": "6352066e8028a74374f0d6de42ebfeec5125100bb1a32ea98ff7a9fc9f58b940",
+    "lib/types/image-offload.d.ts": "85ccc6dbbf087f1b487a16f59f1a34de75a94bab1ff7d4c041d6db2cd095b317",
+    "lib/types/image-offload.js": "37e8f9b586adb70cb0790fa0a7a6e753bcd2bf7442f17a323f3c79f5ad5eadc1",
+    "lib/types/index.d.ts": "cc64aacce28db4b2c0f8ba2486a83f363dfafdc8376810472deaefcd79b0e6fe",
+    "lib/types/index.js": "bb8df00691f038f2d6a0d0892ac0e537401c965dd8d07f550db5d7d98df748c3",
+    "lib/types/project-message.d.ts": "96b64371f866e4e6571932be087f4d0069d5ff5d3cb4d40e61fc87833829c896",
+    "lib/types/project-message.js": "8f8341afd28e967df5aa57f5f4d3d7c9a386fee39c91f4899f779c470ae3198b",
+    "lib/types/projection.d.ts": "8b7afa10d45f254deb2f7f83b4c14e2f088d51940123e479467a048bc783f150",
+    "lib/types/projection.js": "205b873f17bd73e96f474e9f2bae3dd92375b6e29d706f34bee24e869507e113",
+    "locale/de.json": "22dfb24a23fef51f91abe18406f148f06c9e2b1f6145b7389220039eb14c6daa",
+    "locale/en.json": "cffbc7a1235f547516dcdee757eb7fea6167573ca959f65b2c024e4db939b51b",
+    "locale/es.json": "2a59a8fc7b7e1ef07d460dfd2b15fc0a4701a72ed68426ed714d710524859964",
+    "locale/fr.json": "dff5389cfb5e14fe0095aaaf69c1b6e65f92336f04dffb2f00445a8a1dc8bc74",
+    "locale/ja.json": "749eb79c57fa31528ee95217db4ce99468d7ed14642eaa06272e4bc0c07f558e",
+    "locale/pt.json": "f39dc31f721009bbcdb78ee619ecfb7a9d31f1ca719d03aed0b218248349553f",
+    "locale/ru.json": "af7d16e9f6044eaffe05f799af43d554c4367c9dbe4f23bbaaeab2f30673c17a",
+    "locale/zh.json": "5450dc8367fcb557ed8ad680b63485131ddd65053383037f15acc6923255f30e",
+    "package.json": "3548192639237278e2abde0984e9efda92a032d3a9b8c9b59d4bfc815968c313",
+    "src/image-offload.ts": "e41285733e5c748b67055c74441170b5a959b9032820e1c5e9cf27a583e31b6a",
+    "src/index.ts": "86afdc7d1843fed07423c9d535ea8a55cdb18fddfc6798d3a132f1a1e5d0dbcf",
+    "src/project-message.ts": "b7f65a1b6e6bcd854d60c76a40018c578439d7dfd33ce8ae9815ea5160a6cf5e",
+    "src/projection.ts": "b3f1d52de96af237af9e95fcfdc51a9efb3121f269c696bacf0a9618b72fe4ca"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-compaction-image-offload",
+  "version": "0.2.2-rc.5"
+}

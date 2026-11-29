@@ -1,0 +1,10 @@
+{
+  "name": "@local/dsh-audit-hotfixes",
+  "version": "0.1.0",
+  "description": "Runtime hotfixes derived from the 2026-09 session-log audit: idempotent duplicate-call veto, reasoning-effort fallover, describe-image guidance rewrite",
+  "main": "lib/index.js",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
+}

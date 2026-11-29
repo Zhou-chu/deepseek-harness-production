@@ -1,0 +1,24 @@
+{
+  "area": "profile",
+  "files": {
+    "README.md": "c527514ad10ae3341dc62039eb6bbd34cabc0b61e447411dd2e45521d33fe23f",
+    "README.zh.md": "df77d9f690df7b0ff1e480304c596231762bf48d36b0f040a6336894e0b943aa",
+    "cordis.patch.yml": "b440b236589590f0818749285c964a2ea47e4dabb1aa755554e9ab009aa97ad1",
+    "dsh.plugin.json": "1512ae0c07181e9779d950ca7a62b2ae35d580e871fa48ae7ae3f945082b1ce5",
+    "lib/index.js": "01ce3caf9c64b31ecc0ddf088e536bc59de439f588021300f032aaeaa33d25df",
+    "lib/types/asciizip.d.ts": "74e703cc632b071874c12f5beb1f4c378e4fc121298f4a8a36b36f054baac52d",
+    "lib/types/fschannel.d.ts": "0db0af21223d0121fb979831bfde43a3547576a3091450b267127993f07abdc3",
+    "lib/types/imgsize.d.ts": "c4a2077de0daa0284369881a553133e27d15f008b3a94f6befde6d1d2f429fff",
+    "lib/types/index.d.ts": "bf928f32aa3a0cab3f274f9e018c029d58d8954f29bcf173defdb991edaddde3",
+    "lib/types/paths.d.ts": "26e0a50ef9003f54c9132f791470c313d7a4873539f3aba420fc17088fb6f37d",
+    "lib/types/tools/excel.d.ts": "3cd9ed81b3cfdda7e967beda4a59fb3703fa9a932fde68a67bc7f532097282f7",
+    "lib/types/tools/ppt.d.ts": "cc1d4f2d6fa7dc9953138852901f909195ac4f5eff847577bb50a5f4354a3d46",
+    "lib/types/tools/shared.d.ts": "ca480e261e135aeb4d39aa914f98bf236a672c6604c647793c506fd30bd3fc6c",
+    "lib/types/tools/word-update.d.ts": "9e00a4c9e62c8cbb223b8746c80d982705bf4b0c6b90c876e1ec29cca408389c",
+    "lib/types/tools/word.d.ts": "7f169a3859bc09696d508359d8fd54acedd3ff33ce77bdd3f54d84eecec18595",
+    "package.json": "7849a4e6872fe80e9a66e544c9c5db8b11036897dde89eb010037166094e2a83"
+  },
+  "overlays": {},
+  "package": "dsh-office-tools",
+  "version": "1.0.8"
+}

@@ -1,0 +1,24 @@
+{
+  "area": "profile",
+  "files": {
+    "README.md": "0d06d696a3924c076f68a0682bf4f6049904b5bce5ab6591f7a28e2f6cad2150",
+    "lib/index.js": "ade296748de7f8b5f56047b90b4583c5270ecf396f747478cb4e425ea03b1eb8",
+    "package.json": "b82feb76333d8cde95ed8671feca9186ce60908b2f10a03001dd0ead8638e18d"
+  },
+  "overlays": {
+    "README.md": {
+      "sha256": "0d06d696a3924c076f68a0682bf4f6049904b5bce5ab6591f7a28e2f6cad2150",
+      "sourceSha256": null
+    },
+    "lib/index.js": {
+      "sha256": "ade296748de7f8b5f56047b90b4583c5270ecf396f747478cb4e425ea03b1eb8",
+      "sourceSha256": null
+    },
+    "package.json": {
+      "sha256": "b82feb76333d8cde95ed8671feca9186ce60908b2f10a03001dd0ead8638e18d",
+      "sourceSha256": null
+    }
+  },
+  "package": "@local/dsh-audit-hotfixes",
+  "version": "0.1.0"
+}

@@ -1,0 +1,33 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "a4bb5b7ed996491afe724543c6ea770d8e3c3a242c06e7d05b29cbef49f82c13",
+    "README.md": "679767c99fc3329d8dc5131b1621c6156cab39b0864ee4533b0ad9ceeda9a83e",
+    "README.zh.md": "82dd64a1547d2474978bc7c4829690bfa6da579fe072a91cada67e30fb5f67f6",
+    "lib/client.js": "c2faec31762a5625f026c474bb0e32315f1354f4b79cf1fe71ace6cfb88d5f1e",
+    "lib/index.js": "499f3c0494adba0ceeeadf2d2dcf7734a8b8ea8e4e4d8605b39c8f32b0117136",
+    "lib/types/client/Card.d.ts": "8730c38bcbe9db6701f670a0eabb721a313c28b397974772f7acfbc6021cf04f",
+    "lib/types/client/index.d.ts": "81dd7f076b4656af78d6b28a7dcf61ffa3d585a5dd1dae51839f35b11bcb491c",
+    "lib/types/client/locales.d.ts": "847e917949bd00e7e61c02d64da0fbdc62ef07f775d50c5525744e575d7aad0c",
+    "lib/types/client/mount.d.ts": "4c2a6c4fe21fa7d294a8989f8eff619d2e2a065c474b0a7702043520a8e04783",
+    "lib/types/index.d.ts": "b1ab6d7f7f99fb6ca7a8d52c66b4cd1324d0bca6343c93909770c4b33b05f216",
+    "locale/de.json": "4b73472bf7de93b75f8db3795fe14efbd9f1ea74a8996312f7a3defc6e9b380c",
+    "locale/en.json": "4ee2520e4e2f6be6cccc87c013326cb4acf6f7f70ff4695f1b6dbf1951f45c0e",
+    "locale/es.json": "a18713aaa5052d404187373679ec06ed2deb24eaa5290006c6a101f69dc588ab",
+    "locale/fr.json": "f7a5f2312e07bb209e9ef135117aee739d28ea560cfb6a721a6f94b7e8e1d18b",
+    "locale/ja.json": "6aaa0c34e7c5aff93f298d39e63a41dab2cea7f4b01528a2f0111fe07b7be37c",
+    "locale/pt.json": "d74e4d32dfbe892c9f051a7b3eb71295a03ac872efc0e916b1fe70b031b436c0",
+    "locale/ru.json": "ba066f098c1ac5a6e8ff27db79fe7a2717799a0f9dd01a351819b4aa87c675fb",
+    "locale/zh.json": "86f9c7e58b909498357508cc5ea53eeaf0aabc73974f82200f5488a8c5692e8a",
+    "package.json": "6147e8fa655b3a7e8eb93b8de3a7c48c9f46034aa0d0138a6c3fd9ff487795de",
+    "src/client/Card.module.css": "b88e853740dc6eb8df2e10f0882eeee78d7cc6a8104fd3677a90d4f98f28bae1",
+    "src/client/index.ts": "3e332f7b711fae07e653f2d36eb92ef08869c3f7547de3d0507e675872decd79",
+    "src/client/locales.ts": "92b957cc3a78cf0eee97784df0e7bd00955e7289080d5189c1925580f09179cf",
+    "src/client/mount.ts": "e972ea442ab466c61c98eae04f2b3c264a7aa03705a7f98fecfb010ec6a89e75",
+    "src/css-modules.d.ts": "1b119eae282e4981c7ee24bbcf0ceafe34d57f6d5e6b148b2b7cc7c09cd89513",
+    "src/index.ts": "b6f502fa3110bb88bd34c74331b674c18b11515871e05bd9c5234d2d107a6e05"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-client-ui-plugin-recommendations",
+  "version": "0.2.2-rc.5"
+}

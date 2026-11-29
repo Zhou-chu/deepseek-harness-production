@@ -1,0 +1,15 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "2df4a13538383e1ae911fbd0e9d898d25e93456884efac6f05d503467ef59c71",
+    "README.md": "4070632abc4c68bf9baa043c259cf21a7625b6abf0dd32090ff8d3df15b3d518",
+    "README.zh.md": "4208b33782ab19f55aed5ccb3e17a66be2e680fb6fc2cf3bb1b8e6268f1ad29f",
+    "lib/index.js": "89d44f80c41d7e4da586ab76b0faa9747270f3947963d17a534df8404ab9d631",
+    "lib/types/index.d.ts": "0131ae33b7b641f290b87c8477032d63ae1b3f51e74b58967548e9050a8fb406",
+    "package.json": "5415d77b4384c55c2c7d58f4f4cd7e9444999daff4aa4d8c01eecb44cf499486",
+    "src/index.ts": "a97df411fb7bcd362451234ce69cbece73be797a570e15f88d4147bb383ebedc"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-error",
+  "version": "0.2.2-rc.5"
+}

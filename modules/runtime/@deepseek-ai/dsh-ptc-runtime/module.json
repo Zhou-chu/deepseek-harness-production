@@ -1,0 +1,17 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "bf7ee382ecde95c535eafe9bc8ee99ff4f82d5fd81a773d33c526337c7858f48",
+    "README.md": "5055d4d27633fb8300e4b3c27489adaf3eae87c800fe63a1d7e7b681854e1f46",
+    "README.zh.md": "c9809e42764bd4ebdc5887d72351c3eb62bc7590ce918b737b1bade9de8ebfdd",
+    "lib/index.js": "e9a6a04b2632ee737a733e6f7ba0c45586120c881a43e0ac4470bc46dab5a411",
+    "lib/types/index.d.ts": "a27914f43d39f9fc4f1596d7994996d35a4c3e8441037b5189f0751981e0e21d",
+    "lib/types/types.d.ts": "d53f87d10e58122ab9977efce2f10da2e88b3afde2c279cab22b63eaa2a7923a",
+    "package.json": "91a685e1a1463fd26f6e8c55b9b0d5be7d1334f4c7fc3db0f2b4710bdcbd1502",
+    "src/index.ts": "35ed9885719212b7c88f85c50d94ddcafa95d8488739273f75c61d5673e8f3b7",
+    "src/types.ts": "dde9e5bb1e109fa75239201ce84bb7330a7bff14c08439d6b19a90f0654f4e0d"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-ptc-runtime",
+  "version": "0.2.2-rc.5"
+}

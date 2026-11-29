@@ -1,0 +1,16 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "e9e93c08b116b24a844c95ced4a2aa9a0fd759d014f8d67bc91e61ab267fa9c7",
+    "README.md": "56f520719f2107e3fce4e54389f43ac04ae4680f36b280c7720cdc66384aad98",
+    "README.zh.md": "fbf3f13206eaba7803f19366ef1443ecf745c0422e7deb1041e032eb4cf2e9b6",
+    "cordis.patch.yml": "e4d4af718a8876ab280df474b5902aaf2fb47a899301962a6ff919f7f2beabd5",
+    "lib/index.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+    "lib/types/index.d.ts": "3dbef7b749e85b80f4055797b505add14127c2213b823f9a29b591c09de75891",
+    "package.json": "b3683e8a0daf0fae9e991754719ed9a7f8dc805aa37b5dda16db9c15b22dca05",
+    "src/index.ts": "99a7d6f6e3827dad025ba578e720c91f0008bab3a8506aafd1d1bb8199baa387"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-sdk-minimal",
+  "version": "0.2.2-rc.5"
+}

@@ -1,0 +1,219 @@
+{
+  "area": "profile",
+  "files": {
+    "README.i18n.yaml": "56afccdedd0052861d577364d37807c4978d4c7f7130ed6d500ee830de65ec92",
+    "README.md": "62a30491622a4e8231b62a928c1e031c136938152c9789dc949d3e4f44f093d5",
+    "README.zh.md": "9e2bcaf025654f650eeae5aabe1ade899e8297423b2c6efb39aa30af96912325",
+    "cordis.patch.yml": "2ca519372317b66f632b08a78c426209e17fa4d07c7e9216d23154bf8b8b78b3",
+    "lib/client.js": "d702437bf2d7c0d3edd396ef0e73896f6d4b05f82a04a5ae94126377400fcd99",
+    "lib/index.js": "b1bee2457aeef79b4a950212cb78b23868d2a2b77ad41a2a6d180508bd28ccee",
+    "lib/types/client/BuiltinPlugins.d.ts": "79cde3b0c8614aeb0e432f07744a5bf3af36fd0fc666103f692b288e5d79b23f",
+    "lib/types/client/PluginListToolbar.d.ts": "6d546da1194a078c3cf2690a1b8a8024fb8d3d680173f230ce125fe8ab0739b0",
+    "lib/types/client/PluginUpdatePatch.d.ts": "c63854b0de3ecf188f44f9f9eafc161116b525442d6cf96e1ebfc0585684e181",
+    "lib/types/client/body-mutations.d.ts": "f2fb02fbe0b094a2d74a0573a8c4da009fcdf21ccf56a563e35fbfa9fa882b92",
+    "lib/types/client/builtin-plugins-mount.d.ts": "2d46617edab6099f718d09ffaad5dcff1e9cd6b821ffacc0be4bb6aaabb956ab",
+    "lib/types/client/index.d.ts": "2ad967f44aaf7a56ddfadc1d51bc75829ad18f592aa5a06d25646fbab2d1fb68",
+    "lib/types/client/locales.d.ts": "d0bfd1cccdc101e62663aa55d66d0e4e816acb99441c5e848abcb5ad6c6544de",
+    "lib/types/client/native-faces.d.ts": "009b690c723b4a188df081bca8989ad9d1a38a9ba5af0ece9cb84a4c5cf8a04c",
+    "lib/types/client/plugin-toolbar-mount.d.ts": "2442aeeff3d5d0c3e76d6ccda511f2df87136482d64f2045468c6feaf71b1afa",
+    "lib/types/client/telemetry.d.ts": "a07ef9c19f7ddb59d1ad9b61768bea4561ee6a7610a5a47fbc1689988a2cd1ff",
+    "lib/types/core/builtin.d.ts": "9d10f1c4d5985627aa04b7b5b472723696a76ba5020e47b69559ae89e10e0295",
+    "lib/types/core/conflict.d.ts": "a3f621d54f8af1850a70f23294ecfc3cdb2ab7de765af534504d8f61a24a6252",
+    "lib/types/core/patch-diff.d.ts": "290f1241296a61d9b40a819fd77ba21615a7d936b5a34709782458829a030260",
+    "lib/types/core/protocol.d.ts": "e457d1f2b0f6a8b21a2fa4d81a32ad77d34e1c89d644b062561d63fc86855fe3",
+    "lib/types/core/service.d.ts": "e151cb8e0dbfc060fd0e2146bbb21fc7b045075c0631783053c581f6975e46e9",
+    "lib/types/core/updates.d.ts": "eb59da4f02c5fd51403ad49f10f640330e95d0f34cd3c74ac244b7eb131e98f6",
+    "lib/types/core/version.d.ts": "ad79c7cf9d1cff50dce5c5d141a5fd5ebdb58906bf06b244f83a6c3bc38e84d7",
+    "lib/types/host/bundle-guard.d.ts": "677256b61826960cbe9a90b2eb85d3bb8722041b8dfbbc30cf8390fba8279033",
+    "lib/types/host/console-output.d.ts": "135497db7827c093e0dd7ba6b5ea056a6d462e0ce48ebbeb320db18e4dd6c794",
+    "lib/types/host/detached-work.d.ts": "e52cbf0a11b94993523ad45b8f639f5a01f9eff42b5989caaa2fd286870d5a7f",
+    "lib/types/host/dsh-compat.d.ts": "b5e922d68ae714208271749f5d97900e280bcace9eab08944b350ce93fd26df2",
+    "lib/types/host/dsh-home.d.ts": "b92912087f79a9fcb2a989da7834bf6cdf6362c5dcae38595269e2d9d55dbb17",
+    "lib/types/host/gateway.d.ts": "3835add4962743dd9dbce8942e2176a3e39d4042005ffee74a45b0aafc76f797",
+    "lib/types/host/http.d.ts": "e6f901e14939c28835a845e74feb88cec50e429e9e98d8f7f924f421dad7b71c",
+    "lib/types/host/legacy-migration.d.ts": "816b051bbcbe647f0a365af1c0a6d9836a90c00719ab59308cd6c32e6d360bce",
+    "lib/types/host/loopback.d.ts": "a337215683771d81b5976e664249e41fa3bbe910ce6f326ee398e7afdacf58a0",
+    "lib/types/host/profile.d.ts": "22000df358d208e2a8d2cd25a235076252899bbe5c616cfc0ae55420866fd4a8",
+    "lib/types/host/restart.d.ts": "1cd1b09085b8829bd76f141e2423aec7e0a2629273271a09f286ac63b7bfc19c",
+    "lib/types/host/routes.d.ts": "3ddc6105463abac81cbaa731514f89b801a11ec1f796b3757c13d3331474858f",
+    "lib/types/host/rows.d.ts": "719c403a2a5e827fe8dfce2fe7aea125c8aeb257cd927432424a06aa648675af",
+    "lib/types/host/state.d.ts": "19cf2f3ebbd94ec6505018870bb1a7859aa669bd8a2c35e333a61548a4f3baff",
+    "lib/types/index.d.ts": "b54668fd2e507de54e31c9253d8861824d5e82294e17e99e9a74b7c4b5781ced",
+    "lib/types/mount-once.d.ts": "87a56267f2f849c7fbc2d2ca0e710416c490331f6f915ed46460575f80740715",
+    "locale/en.json": "e3849dc1970dcfcf08825fc757f03f9f984b31edadca1de27af71a1f54effb31",
+    "locale/zh.json": "8a983089c489bc826527d97d76d650f13ae9f3e11c17107324f8ab26eede9ee3",
+    "package.json": "04b8e89eec9ac22e94e75e246d2f727fe535772150b71735cdfeccee973cc5c7"
+  },
+  "overlays": {
+    "README.i18n.yaml": {
+      "sha256": "56afccdedd0052861d577364d37807c4978d4c7f7130ed6d500ee830de65ec92",
+      "sourceSha256": null
+    },
+    "README.md": {
+      "sha256": "62a30491622a4e8231b62a928c1e031c136938152c9789dc949d3e4f44f093d5",
+      "sourceSha256": null
+    },
+    "README.zh.md": {
+      "sha256": "9e2bcaf025654f650eeae5aabe1ade899e8297423b2c6efb39aa30af96912325",
+      "sourceSha256": null
+    },
+    "cordis.patch.yml": {
+      "sha256": "2ca519372317b66f632b08a78c426209e17fa4d07c7e9216d23154bf8b8b78b3",
+      "sourceSha256": null
+    },
+    "lib/client.js": {
+      "sha256": "d702437bf2d7c0d3edd396ef0e73896f6d4b05f82a04a5ae94126377400fcd99",
+      "sourceSha256": null
+    },
+    "lib/index.js": {
+      "sha256": "b1bee2457aeef79b4a950212cb78b23868d2a2b77ad41a2a6d180508bd28ccee",
+      "sourceSha256": null
+    },
+    "lib/types/client/BuiltinPlugins.d.ts": {
+      "sha256": "79cde3b0c8614aeb0e432f07744a5bf3af36fd0fc666103f692b288e5d79b23f",
+      "sourceSha256": null
+    },
+    "lib/types/client/PluginListToolbar.d.ts": {
+      "sha256": "6d546da1194a078c3cf2690a1b8a8024fb8d3d680173f230ce125fe8ab0739b0",
+      "sourceSha256": null
+    },
+    "lib/types/client/PluginUpdatePatch.d.ts": {
+      "sha256": "c63854b0de3ecf188f44f9f9eafc161116b525442d6cf96e1ebfc0585684e181",
+      "sourceSha256": null
+    },
+    "lib/types/client/body-mutations.d.ts": {
+      "sha256": "f2fb02fbe0b094a2d74a0573a8c4da009fcdf21ccf56a563e35fbfa9fa882b92",
+      "sourceSha256": null
+    },
+    "lib/types/client/builtin-plugins-mount.d.ts": {
+      "sha256": "2d46617edab6099f718d09ffaad5dcff1e9cd6b821ffacc0be4bb6aaabb956ab",
+      "sourceSha256": null
+    },
+    "lib/types/client/index.d.ts": {
+      "sha256": "2ad967f44aaf7a56ddfadc1d51bc75829ad18f592aa5a06d25646fbab2d1fb68",
+      "sourceSha256": null
+    },
+    "lib/types/client/locales.d.ts": {
+      "sha256": "d0bfd1cccdc101e62663aa55d66d0e4e816acb99441c5e848abcb5ad6c6544de",
+      "sourceSha256": null
+    },
+    "lib/types/client/native-faces.d.ts": {
+      "sha256": "009b690c723b4a188df081bca8989ad9d1a38a9ba5af0ece9cb84a4c5cf8a04c",
+      "sourceSha256": null
+    },
+    "lib/types/client/plugin-toolbar-mount.d.ts": {
+      "sha256": "2442aeeff3d5d0c3e76d6ccda511f2df87136482d64f2045468c6feaf71b1afa",
+      "sourceSha256": null
+    },
+    "lib/types/client/telemetry.d.ts": {
+      "sha256": "a07ef9c19f7ddb59d1ad9b61768bea4561ee6a7610a5a47fbc1689988a2cd1ff",
+      "sourceSha256": null
+    },
+    "lib/types/core/builtin.d.ts": {
+      "sha256": "9d10f1c4d5985627aa04b7b5b472723696a76ba5020e47b69559ae89e10e0295",
+      "sourceSha256": null
+    },
+    "lib/types/core/conflict.d.ts": {
+      "sha256": "a3f621d54f8af1850a70f23294ecfc3cdb2ab7de765af534504d8f61a24a6252",
+      "sourceSha256": null
+    },
+    "lib/types/core/patch-diff.d.ts": {
+      "sha256": "290f1241296a61d9b40a819fd77ba21615a7d936b5a34709782458829a030260",
+      "sourceSha256": null
+    },
+    "lib/types/core/protocol.d.ts": {
+      "sha256": "e457d1f2b0f6a8b21a2fa4d81a32ad77d34e1c89d644b062561d63fc86855fe3",
+      "sourceSha256": null
+    },
+    "lib/types/core/service.d.ts": {
+      "sha256": "e151cb8e0dbfc060fd0e2146bbb21fc7b045075c0631783053c581f6975e46e9",
+      "sourceSha256": null
+    },
+    "lib/types/core/updates.d.ts": {
+      "sha256": "eb59da4f02c5fd51403ad49f10f640330e95d0f34cd3c74ac244b7eb131e98f6",
+      "sourceSha256": null
+    },
+    "lib/types/core/version.d.ts": {
+      "sha256": "ad79c7cf9d1cff50dce5c5d141a5fd5ebdb58906bf06b244f83a6c3bc38e84d7",
+      "sourceSha256": null
+    },
+    "lib/types/host/bundle-guard.d.ts": {
+      "sha256": "677256b61826960cbe9a90b2eb85d3bb8722041b8dfbbc30cf8390fba8279033",
+      "sourceSha256": null
+    },
+    "lib/types/host/console-output.d.ts": {
+      "sha256": "135497db7827c093e0dd7ba6b5ea056a6d462e0ce48ebbeb320db18e4dd6c794",
+      "sourceSha256": null
+    },
+    "lib/types/host/detached-work.d.ts": {
+      "sha256": "e52cbf0a11b94993523ad45b8f639f5a01f9eff42b5989caaa2fd286870d5a7f",
+      "sourceSha256": null
+    },
+    "lib/types/host/dsh-compat.d.ts": {
+      "sha256": "b5e922d68ae714208271749f5d97900e280bcace9eab08944b350ce93fd26df2",
+      "sourceSha256": null
+    },
+    "lib/types/host/dsh-home.d.ts": {
+      "sha256": "b92912087f79a9fcb2a989da7834bf6cdf6362c5dcae38595269e2d9d55dbb17",
+      "sourceSha256": null
+    },
+    "lib/types/host/gateway.d.ts": {
+      "sha256": "3835add4962743dd9dbce8942e2176a3e39d4042005ffee74a45b0aafc76f797",
+      "sourceSha256": null
+    },
+    "lib/types/host/http.d.ts": {
+      "sha256": "e6f901e14939c28835a845e74feb88cec50e429e9e98d8f7f924f421dad7b71c",
+      "sourceSha256": null
+    },
+    "lib/types/host/legacy-migration.d.ts": {
+      "sha256": "816b051bbcbe647f0a365af1c0a6d9836a90c00719ab59308cd6c32e6d360bce",
+      "sourceSha256": null
+    },
+    "lib/types/host/loopback.d.ts": {
+      "sha256": "a337215683771d81b5976e664249e41fa3bbe910ce6f326ee398e7afdacf58a0",
+      "sourceSha256": null
+    },
+    "lib/types/host/profile.d.ts": {
+      "sha256": "22000df358d208e2a8d2cd25a235076252899bbe5c616cfc0ae55420866fd4a8",
+      "sourceSha256": null
+    },
+    "lib/types/host/restart.d.ts": {
+      "sha256": "1cd1b09085b8829bd76f141e2423aec7e0a2629273271a09f286ac63b7bfc19c",
+      "sourceSha256": null
+    },
+    "lib/types/host/routes.d.ts": {
+      "sha256": "3ddc6105463abac81cbaa731514f89b801a11ec1f796b3757c13d3331474858f",
+      "sourceSha256": null
+    },
+    "lib/types/host/rows.d.ts": {
+      "sha256": "719c403a2a5e827fe8dfce2fe7aea125c8aeb257cd927432424a06aa648675af",
+      "sourceSha256": null
+    },
+    "lib/types/host/state.d.ts": {
+      "sha256": "19cf2f3ebbd94ec6505018870bb1a7859aa669bd8a2c35e333a61548a4f3baff",
+      "sourceSha256": null
+    },
+    "lib/types/index.d.ts": {
+      "sha256": "b54668fd2e507de54e31c9253d8861824d5e82294e17e99e9a74b7c4b5781ced",
+      "sourceSha256": null
+    },
+    "lib/types/mount-once.d.ts": {
+      "sha256": "87a56267f2f849c7fbc2d2ca0e710416c490331f6f915ed46460575f80740715",
+      "sourceSha256": null
+    },
+    "locale/en.json": {
+      "sha256": "e3849dc1970dcfcf08825fc757f03f9f984b31edadca1de27af71a1f54effb31",
+      "sourceSha256": null
+    },
+    "locale/zh.json": {
+      "sha256": "8a983089c489bc826527d97d76d650f13ae9f3e11c17107324f8ab26eede9ee3",
+      "sourceSha256": null
+    },
+    "package.json": {
+      "sha256": "04b8e89eec9ac22e94e75e246d2f727fe535772150b71735cdfeccee973cc5c7",
+      "sourceSha256": null
+    }
+  },
+  "package": "@linxin666/dsh-client-ui-plugin-manager",
+  "version": "0.4.19"
+}

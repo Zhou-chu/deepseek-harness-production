@@ -1,0 +1,31 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "99d3d90a4f394a31b50c4415741a80a35c944ca1d3583b5c719b1f407d3c65c8",
+    "README.md": "1e37ecdbc2e9b2ed43e0265853dc0fc15306d2924e128700b89054757eddf99e",
+    "README.zh.md": "85f72af8039271dde41a484b20e16da30d625c25b4b2cf70a99f6ba979d453fb",
+    "lib/index.js": "0728ddddf76c16193fc92a76d67863d4c0879e1d369e4b6ec4ded78efde53c70",
+    "lib/types/event-log.d.ts": "a62f9d933d4bf4c9a149b301f2dd51d17f50d0fb9394b1effddfe7fb3718fe8f",
+    "lib/types/event-transport.d.ts": "404daf3ce1918458e05711bd63cf5bd4e92bbb4a22c67a4f4680e9a51ad4ea4f",
+    "lib/types/index.d.ts": "12290058b52e42957b10fd0296533bb513ba0fdc4b19270d5b55688236384165",
+    "lib/types/session-log.d.ts": "f36f9b6fdbc8d4cbf36c39f71c3aa11373e4faeffd9d7b172a6d3159221e78d5",
+    "lib/types/transport.d.ts": "1fc6b25388c6738343b688117b8192841202b7c57c976c4c2f0b2cf7e8c44922",
+    "locale/de.json": "01528366f8ddcc454c499d4994decc2d89d31ad934222725751e694f5ccb45be",
+    "locale/en.json": "f963b480f6d071d5aabdbb38dfedb00be6cebc58dda5a0d573c85c63f517d472",
+    "locale/es.json": "cdd6944f82825e4d48c6067081e692078b224a2f4eda9e8f6f4f7dd63cfc2931",
+    "locale/fr.json": "96ab6ca2f30eaf618a29021c481378d873d6808209cda00a6c5cf558ae22507c",
+    "locale/ja.json": "3ee1d93506a402ac8903280bd16e0c5d548995849bcb0b8867ecf73719268142",
+    "locale/pt.json": "91ac35b98397dba7050644a4df2c5b1ebb39ad627cab92732a2386f418fa397e",
+    "locale/ru.json": "24cfac627acd66c1f280c86c425935735ab57aca3c4fdd541cd922b1629512d1",
+    "locale/zh.json": "2ba6d65c642e07960cc43f50d162de45c8c00d6a4539db5c637f325761ab0222",
+    "package.json": "67a76007c1438c7b5768e22ed6ee0b4de19f9290baa473a257955aa9158d0d3a",
+    "src/event-log.ts": "835d64330bdf2885044de7ae965b79da5bc36c82d9b0d7f5bd3a0fbcd5d8f711",
+    "src/event-transport.ts": "63d8dfeba497c9b2b50cc40543e5f7905a4ffbe873020f5bb871cd9e0118575f",
+    "src/index.ts": "a1525e6acc020c3ca5054f677e2b418d3e4775382164c6879a432430b381d419",
+    "src/session-log.ts": "9704737dccf64ec6afe1a611f9c1317722862213d9e698f1227414a48e955a4f",
+    "src/transport.ts": "864c4dfd2b7be6958806a5e80518bfe917d53ace0cad46199ed4166197cf909c"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-otel",
+  "version": "0.2.2-rc.5"
+}

@@ -1,0 +1,29 @@
+{
+  "area": "profile",
+  "files": {
+    "README.md": "0bb47607b9bbdc17ccc7201a557cda103dcae9f58a90bededa27879d4e95abd3",
+    "README.zh.md": "a51ba7f8440b1946308bbdc4b9ba244199247f80de285ea63ae29fab7641704a",
+    "lib/index.js": "4c29508f9d17ad5a9331029a9c9c1308707a07d9b1b1a9bcc82feaf48123a4b9",
+    "package.json": "05bceb16c147fa3c837097588fb742dfad86c610eae0bbf3dcec0c270abc1c3d"
+  },
+  "overlays": {
+    "README.md": {
+      "sha256": "0bb47607b9bbdc17ccc7201a557cda103dcae9f58a90bededa27879d4e95abd3",
+      "sourceSha256": null
+    },
+    "README.zh.md": {
+      "sha256": "a51ba7f8440b1946308bbdc4b9ba244199247f80de285ea63ae29fab7641704a",
+      "sourceSha256": null
+    },
+    "lib/index.js": {
+      "sha256": "4c29508f9d17ad5a9331029a9c9c1308707a07d9b1b1a9bcc82feaf48123a4b9",
+      "sourceSha256": null
+    },
+    "package.json": {
+      "sha256": "05bceb16c147fa3c837097588fb742dfad86c610eae0bbf3dcec0c270abc1c3d",
+      "sourceSha256": null
+    }
+  },
+  "package": "dsh-opencode-zen",
+  "version": "0.1.0"
+}

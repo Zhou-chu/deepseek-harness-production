@@ -1,0 +1,42 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "59c08e5d996bcb25d61513770f1a434847b53626a679700c9e525189d28d2db0",
+    "README.md": "a3d73202eb4295e58b307937287be01213beb72f7c3971c51133eb4dacd713a5",
+    "README.zh.md": "554046745683e2cd3a6073292a7e5fe34aad28aed96d38bef6cbd7aea095a38d",
+    "lib/index.js": "f72bf450c67fa9e11e6dc473a23250dabce9dd67aae62032bdb397329b0f50ed",
+    "lib/types/cold-read.d.ts": "0e22589becb61d938243438fd316799a32b674cb33b00099938bb0cc7e93c82e",
+    "lib/types/config.d.ts": "3226dddad9020b00f443ee1091f28032a7ff5970e982a267db3e7364f84a0172",
+    "lib/types/corpus.d.ts": "1d93e504cddc3ff0a7a26998d1ab0631222690e48cf2c3283ba1b2b933cdbda4",
+    "lib/types/cursor.d.ts": "f9afd7f8cd09ac33b9d88b07f23bcd09ee0701e7214076e74ef3c060e94463ba",
+    "lib/types/documents.d.ts": "f68f0d44aaa85fd9ca187a117b7288164d235f52fdf82fa4c65e3d27e563a2ac",
+    "lib/types/extraction.d.ts": "2949833ff565a2454492855600eaf0eb656b54d2c244745163ad420e507226bb",
+    "lib/types/filters.d.ts": "57aa2d297b75e9be6aeeda6a2f4aa36f9c42d0676d1e2d152aca375fe9ede744",
+    "lib/types/index.d.ts": "29438278be8951437edbd820dd16f6be0821802a74f41259253cdf5361cfe0bd",
+    "lib/types/observation.d.ts": "ecde51032e596aa07c96cebdbf24170ed73dc1bdf4871502af46dc0e8643e6c7",
+    "lib/types/sources.d.ts": "c5b1c2cbef2abe79e6415c586f905421f3c46b809a231594b896cc6b108c9f76",
+    "lib/types/tracing.d.ts": "a0f360232c08ed242475aa5ec139c358f245e9ac5d7ba4f9be3d5b2abf52181b",
+    "lib/types/types.d.ts": "46346821ec0729e73d122ee6d191e56938524c6b6b79b22bf1c7a3c4b1c4ce39",
+    "package.json": "10d165e23bb1dbebe68ad9438e81defe1f22da6991848aadef2db31a55340e76",
+    "src/cold-read.ts": "e2bbc3e2e59c7a4843e9d957e99c37f323d59d224502366a1fcc17f29e196317",
+    "src/config.ts": "5850ab0dd78a26843d6ff899f5bb85af4cc8745f163ff71a17586bcda5da570f",
+    "src/corpus.ts": "632b1178f54b88a607c61f4929551e8f766f15a8fac57fb22697df8e6cdbab60",
+    "src/cursor.ts": "78eb05f7db53414fd742572f91fa7f575622a4759d32ce5ba2999aa1ed4825f6",
+    "src/documents.ts": "07f4a5af51d1a4bee5aede654e6cf9198d97c176d8b4ea39666bf6c3fdd95acd",
+    "src/extraction.ts": "7ee4fbae1b5101613fd1174289678c97faf77ecbee57649b9970998822277479",
+    "src/filters.ts": "574759cf15980ad2e0b69791d26c596c6a573bae52d613294e12770ac583ecdc",
+    "src/index.ts": "e4ce9450139348da76235b9e6fcfcdb2cb154bd85c64b09a6ed3791093b87daf",
+    "src/observation.ts": "5e39eb899f7c843208dd0b67cb25cdb107da7bfebfb5a526a82cf70edfe56bb1",
+    "src/sources.ts": "57bf2721a598b86f796aac4946ace26d59529cb15f2eec587c068b1cdd88feb7",
+    "src/tracing.ts": "f63d528f4e31bbf7bb79c9add03095885e87f1ecf71c6aeaee01d509639ea60a",
+    "src/types.ts": "0d61d7fbeb325f93cc6a99ec362b825f264a1764e8bbf48d4136dc1634a026b6"
+  },
+  "overlays": {
+    "lib/index.js": {
+      "sha256": "f72bf450c67fa9e11e6dc473a23250dabce9dd67aae62032bdb397329b0f50ed",
+      "sourceSha256": "cd479b998f66e04639ec3e626fca706ce4f8aad40b75e983e549043ae9d0185b"
+    }
+  },
+  "package": "@deepseek-ai/dsh-session-query",
+  "version": "0.2.2-rc.5"
+}

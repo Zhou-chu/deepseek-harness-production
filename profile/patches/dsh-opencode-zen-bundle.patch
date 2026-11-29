@@ -1,0 +1,6 @@
+diff --git a/cordis.patch.yml b/cordis.patch.yml
+new file mode 100644
+--- /dev/null
++++ b/cordis.patch.yml
+@@ -0,0 +1 @@
++[]

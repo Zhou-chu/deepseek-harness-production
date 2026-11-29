@@ -1,0 +1,15 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "a44e4e9f558071cbb0243342fc0359434243691e8b79d26c0935988b88bb24a7",
+    "README.md": "5d0e8c8d2ed289f12ef58202ae95d206db83ce5485079155dc6f785216b241a3",
+    "README.zh.md": "056dbbc382dd3afe82c87ca4ed87f76f18fe41ee784ca23c65a856e7f88d8bc6",
+    "lib/index.js": "8645c437702f29583b1b17dc69b7ee20a027317163fc43e44ebb4df4998490f0",
+    "lib/types/index.d.ts": "8c49242ea8b22cc4798dec623b214aa685b2990a2fbaeabe7520c9fa4c25bf62",
+    "package.json": "ad19e37e64262aec61b5581412af3fcd8be774f177d12b0a6cee4e93bd70a3b4",
+    "src/index.ts": "b39f7a3b61f39b46ffcbdc5a58b1536f0c4196c1ce9a102f40d761118e7ac512"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-anonymous-user-id",
+  "version": "0.2.2-rc.5"
+}

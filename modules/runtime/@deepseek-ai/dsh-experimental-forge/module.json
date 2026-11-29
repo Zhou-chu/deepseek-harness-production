@@ -1,0 +1,29 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "fc55b9297d546eb52750ba393cccef9fe8a062d30802c480aaeb282bc261392c",
+    "README.md": "eb9b35f3c32c622d77fc11f3cef4466351f82709c94e73ec3527914daaf2fee1",
+    "README.zh.md": "c2cfe1efaa272cb3c78afe0cbc12b6fc55ec666f005bd32049119f3bef79494c",
+    "lib/index.js": "47b7d6fe2472a31cba58015d4c27e9928cf5061e216d2dcf098da56e11283fad",
+    "lib/types/index.d.ts": "00a74e158aee17ebf8686f5feaf1f98b9fb62e1a94ef88a2bc3477b2bbd6eab5",
+    "lib/types/keys.d.ts": "8c331299c447a8c7eff91ab1342e0baa466c21fbf54bf0500839f264d2778458",
+    "lib/types/schedule.d.ts": "c7effb758b60db5a8dcbb9c080bba28c7d6cca44a530c2f85b90444435a07248",
+    "lib/types/types.d.ts": "921658977abd07c333d8d8b9dddd311c453e7fb7624eca6e896e5189eb364380",
+    "locale/de.json": "311232016a47d574940da4f2545fb4aac79235aad1410b1a7493ccf43b1a896b",
+    "locale/en.json": "d940fad2f5aa734b6a0192ee985afd5c2a1691db49ea19c95f3eb25487ae9c63",
+    "locale/es.json": "18100f64227189e8234c632d2e4b3c15ec1507a932b9c86d3cd94f3447e4ebbb",
+    "locale/fr.json": "e6193f92204a9e396966912dfd5bcfdee62533082ca46626d8b22e4cf37ac7b0",
+    "locale/ja.json": "293c50796f5ef520130f7af2b98c000f9b239696b05137a19db189aa7844203b",
+    "locale/pt.json": "915e6413f03c3e1a907caad938b75a9480e32ba7c3d6c19c9320b122543108aa",
+    "locale/ru.json": "965d960f97de06281144b2a11e14c01e17b05e921223caea8af360d1ef33892e",
+    "locale/zh.json": "1b52e20a01a45e07b0784e328ed38906a9a1a763ef72124a3b27712941b6315d",
+    "package.json": "43b99cca9944e38698b320eefd757e63ed4ba67fa8ce95c6b69b72696539e793",
+    "src/index.ts": "ca132eb0bb855f77f996f3741bcf6ad366935fc55dfc9e60684d05f3a9b148a8",
+    "src/keys.ts": "c7a3484011a697a7d532dda0c186f5e57ed8a7f69ded65bb5746238fc7eefb18",
+    "src/schedule.ts": "dcd295d3712cb38690d1ad49eff59ace5f432314e4b5114ea1ed0db69eff0d32",
+    "src/types.ts": "eb3b2a38b48ece4425b3e627d17cc2c86bbedb0e3dc09fac95ab664f8e9b4421"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-experimental-forge",
+  "version": "0.2.2-rc.5"
+}

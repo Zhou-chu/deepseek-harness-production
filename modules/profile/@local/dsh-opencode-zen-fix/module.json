@@ -1,0 +1,24 @@
+{
+  "area": "profile",
+  "files": {
+    "README.md": "967adc1e719ffb3c12c55bcf3c6d39273e1ff8416c10e9da6b294c34a2667303",
+    "lib/index.js": "ede293b0be4431a9ab6a1553833303fb79dcdd84a3320b1e2c477be09cdba2f8",
+    "package.json": "145e4fadc9374d392663f131e9c02fb3e912f9c29bf1b72411bd4171e164a857"
+  },
+  "overlays": {
+    "README.md": {
+      "sha256": "967adc1e719ffb3c12c55bcf3c6d39273e1ff8416c10e9da6b294c34a2667303",
+      "sourceSha256": null
+    },
+    "lib/index.js": {
+      "sha256": "ede293b0be4431a9ab6a1553833303fb79dcdd84a3320b1e2c477be09cdba2f8",
+      "sourceSha256": null
+    },
+    "package.json": {
+      "sha256": "145e4fadc9374d392663f131e9c02fb3e912f9c29bf1b72411bd4171e164a857",
+      "sourceSha256": null
+    }
+  },
+  "package": "@local/dsh-opencode-zen-fix",
+  "version": "0.1.0"
+}

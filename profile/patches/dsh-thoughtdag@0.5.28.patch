@@ -1,0 +1,518 @@
+diff --git a/lib/index.js b/lib/index.js
+index 72611e8740f2db9d40c310388a675e28d0daec23..c2d247285bffa00598ca3d2b6b29efecbb9465f8 100644
+--- a/lib/index.js
++++ b/lib/index.js
+@@ -74,9 +74,12 @@ import { createRequire } from 'node:module'
+ import os from 'node:os'
+ import { fileURLToPath } from 'node:url'
+ import { zstdDecompressSync } from 'node:zlib'
++import { Readable } from 'node:stream'
++import { pipeline } from 'node:stream/promises'
++import { archivedLogLines, streamArchivedLog } from './runtime/archive-log-stream.mjs'
+ 
+ export const name = 'thoughtdag'
+-export const inject = ['webServer', 'sessions', 'sessionController', 'agents', 'llm', 'attachments', 'web', 'tools', 'commands', 'systemPrompt', 'approval']
++export const inject = ['webServer', 'connection', 'sessions', 'sessionController', 'agents', 'llm', 'attachments', 'web', 'tools', 'commands', 'systemPrompt', 'approval']
+ 
+ const __dirname = fileURLToPath(new URL('.', import.meta.url))
+ const require = createRequire(import.meta.url)
+@@ -200,36 +203,31 @@ function sessionSummary(session) {
+   }
+ }
+ 
+-/** Serve one session's durable event log as JSONL text (the input dialect of
+- *  ThoughtDAG's dsh-session adapter). Sequenced events are serialized in log
+- *  order; the exact wire shape mirrors the on-disk session.jsonl.zstd rows
+- *  (a type/session header line first), so the canvas imports a live DSH
+- *  session exactly like a file on disk. */
+-function sessionToJsonl(session) {
+-  const lines = []
++/** The header of a live JSONL export, in the same format as the archive. */
++function sessionLogHeader(session) {
+   const header = session.header ?? {}
+-  const hdr = { type: 'session', version: 0, id: session.id }
+-  if (header.createdAt !== undefined) hdr.createdAt = header.createdAt
+-  const meta = header.meta
+-  if (meta?.cwd !== undefined) hdr.cwd = meta.cwd
+-  // fork lineage, exactly as the on-disk header carries it: who the parent
+-  // is and how many leading events are inherited (a reader of the log tells
+-  // the child's own turns from the prefix by seq >= seedLength)
+-  if (header.parentSession !== undefined) hdr.parentSession = header.parentSession
+-  if (typeof session.inheritedEventCount === 'number' && session.inheritedEventCount > 0) hdr.seedLength = session.inheritedEventCount
+-  lines.push(JSON.stringify(hdr))
+-  for (const event of allEvents(session)) {
+-    lines.push(JSON.stringify(event))
+-  }
+-  return lines.join('\n')
++  const row = { type: 'session', version: 0, id: session.id }
++  if (header.createdAt !== undefined) row.createdAt = header.createdAt
++  if (header.meta?.cwd !== undefined) row.cwd = header.meta.cwd
++  if (header.parentSession !== undefined) row.parentSession = header.parentSession
++  if (typeof session.inheritedEventCount === 'number' && session.inheritedEventCount > 0) row.seedLength = session.inheritedEventCount
++  return row
+ }
+ 
+-/** The events after `since`, as lines — the tail a reader appends to the
+- *  log it already holds, instead of fetching the whole log again. */
+-function eventsJsonlSince(session, since) {
+-  const lines = []
+-  for (const event of allEvents(session)) if (typeof event.seq === 'number' && event.seq > since) lines.push(JSON.stringify(event))
+-  return lines.join('\n')
++/** Snapshot the event references once. Serialize at socket speed, one event
++ * at a time, preserving the full and incremental JSONL wire formats. */
++function* sessionLogChunks(session, since) {
++  const events = allEvents(session)
++  let separator = ''
++  if (since === undefined) {
++    yield JSON.stringify(sessionLogHeader(session))
++    separator = '\n'
++  }
++  for (const event of events) {
++    if (since !== undefined && !(typeof event.seq === 'number' && event.seq > since)) continue
++    yield separator + JSON.stringify(event)
++    separator = '\n'
++  }
+ }
+ 
+ // ── durable-session bridge (disk) ──────────────────────────────────────
+@@ -243,8 +241,7 @@ function eventsJsonlSince(session, since) {
+ 
+ // The container walk and the prefix decoder live in runtime/zstd-frames.cjs:
+ // the desktop shell needs the same two and a second copy would drift.
+-const { scanZstdFrames, decompressZstdToText: decodeFrames, readZstdHead: readZstdHeadOf } = zstdFrames
+-const decompressZstdToText = (raw) => decodeFrames(raw, zstdDecompressSync)
++const { readZstdHead: readZstdHeadOf } = zstdFrames
+ /** The first `bytes` bytes of a .zstd log's text (#80): a head read costs a
+  *  window, never the whole decoded log. */
+ const readZstdHead = (logPath, bytes, stopWhen, maxBytes) => readZstdHeadOf(logPath, bytes, { open, inflate: zstdDecompressSync, ...(stopWhen ? { stopWhen, maxBytes } : {}) })
+@@ -358,9 +355,9 @@ const liveSession = (ctx, id) => (typeof ctx.sessions.get === 'function' ? ctx.s
+ /** Turn boundaries of an event list: where each turn starts and ends (seq),
+  *  and the id of the message a person actually sent in it. A fork can only
+  *  cut at an endSeq (DSH rejects a boundary inside an open turn). */
+-function turnsOf(events) {
++async function turnsOf(events) {
+   const turns = new Map()
+-  for (const e of events) {
++  for await (const e of events) {
+     if (!e || typeof e.type !== 'string') continue
+     const n = e.data?.turn
+     if (e.type === 'turn/start' && typeof n === 'number') turns.set(n, { turn: n, startSeq: e.seq, endSeq: null, userMessageId: null })
+@@ -373,22 +370,33 @@ function turnsOf(events) {
+   return [...turns.values()]
+ }
+ 
+-/** Events of a session by id: the live store first, else the durable log. */
+-async function eventsOfSession(ctx, id) {
+-  const live = liveSession(ctx, id)
+-  if (live !== undefined) return allEvents(live)
++/** Resolve an archive without decoding it just to test session existence. */
++async function archivedSession(id) {
+   const dshHome = process.env.DSH_HOME || join(os.homedir(), '.dsh')
+   const files = await findSessionFiles(dshHome)
+-  const hit = files.find(f => f.sessionDir === id)
++  return files.find(file => file.sessionDir === id)
++}
++
++async function* archivedEvents(path) {
++  for await (const line of archivedLogLines(path)) {
++    let event
++    try { event = JSON.parse(line) } catch { continue }
++    yield event
++  }
++}
++
++/** Build the turn summary without retaining the event payloads of a disk log. */
++async function sessionTurns(ctx, id) {
++  const live = liveSession(ctx, id)
++  if (live !== undefined) return turnsOf(allEvents(live))
++  const hit = await archivedSession(id)
+   if (!hit) return null
+-  const raw = await readFile(hit.log).catch(() => null)
+-  if (!raw) return null
+-  const events = []
+-  for (const line of decompressZstdToText(raw).split('\n')) {
+-    if (!line) continue
+-    try { events.push(JSON.parse(line)) } catch { /* torn tail */ }
++  try {
++    return await turnsOf(archivedEvents(hit.log))
++  } catch (error) {
++    if (error?.code === 'ENOENT') return null
++    throw error
+   }
+-  return events
+ }
+ 
+ /** Model-facing content from a request body: `blocks` (text blocks only for
+@@ -1109,12 +1117,12 @@ async function runAgentTurn(ctx, body, emit, isClosed, { answerApprovals = true
+   const forkAnchor = typeof body?.harness?.forkAnchor === 'string' && body.harness.forkAnchor ? body.harness.forkAnchor : null
+   let sessionId = null
+   let forkedFrom = null
+-  if (continueId && (liveSession(ctx, continueId) || (await eventsOfSession(ctx, continueId)) !== null)) {
++  if (continueId && (liveSession(ctx, continueId) || await archivedSession(continueId))) {
+     sessionId = continueId
+   } else if (forkId && forkAnchor) {
+-    const events = await eventsOfSession(ctx, forkId)
+-    if (events !== null) {
+-      const turn = turnsOf(events).find(t => t.userMessageId === forkAnchor)
++    const turns = await sessionTurns(ctx, forkId)
++    if (turns !== null) {
++      const turn = turns.find(t => t.userMessageId === forkAnchor)
+       if (!turn) throw new HttpError(400, 'no such fork anchor: ' + forkAnchor)
+       if (turn.endSeq === null) throw new HttpError(409, 'turn ' + turn.turn + ' is still open; a fork needs a completed turn')
+       sessionId = (await ctx.sessionController.fork({ sessionId: forkId, atSeq: turn.endSeq })).sessionId
+@@ -1362,14 +1370,26 @@ export async function apply(ctx, config) {
+   const prefix = typeof config?.mountPrefix === 'string' && config.mountPrefix.startsWith('/') && config.mountPrefix.length > 1
+     ? config.mountPrefix.replace(/\/+$/, '')
+     : '/thoughtdag'
+-  const trustedHosts = new Set(['localhost', '127.0.0.1', ...[...(config?.trustedHosts ?? [])].map(h => String(h).trim().toLowerCase()).filter(Boolean)])
++  const localHosts = new Set(['localhost', '127.0.0.1'])
+ 
+   // the interfaces the canvas registered (memory only: a restart forgets them, the canvas registers again at boot)
+   let registeredProviders = []
+   const api = async (req, res) => {
+     try {
+       const hostname = (typeof req.headers.host === 'string' ? req.headers.host : '').replace(/:\d+$/, '').toLowerCase()
+-      if (!trustedHosts.has(hostname)) return sendJson(res, 403, { error: 'untrusted Host header' })
++      if (!localHosts.has(hostname)) {
++        // Validate the remote authority and Origin before accepting either credential.
++        const rejection = ctx.connection.requestRejection(req)
++        if (rejection !== undefined && rejection !== 401) {
++          return sendJson(res, rejection, { error: 'request forbidden' })
++        }
++        // /pair-app guests have a live device cookie and no Harness sign-in cookie.
++        const pairing = ctx.get('remoteWebUiPairing')
++        if (pairing ? !pairing.isPairedDevice(req) : rejection === 401) {
++          const status = rejection === 401 ? 401 : 403
++          return sendJson(res, status, { error: pairing ? 'Harness device pairing required' : 'Harness sign-in required' })
++        }
++      }
+       const url = new URL(req.url ?? '/', 'http://dsh.local')
+       // full pathname is /<prefix>/api/<rest>; the register prefix strips /api
+       const path = url.pathname.slice((prefix + '/api').length)
+@@ -1412,9 +1432,23 @@ export async function apply(ctx, config) {
+         const files = await findSessionFiles(dshHome)
+         const hit = files.find(f => f.sessionDir === name || f.sessionDir.startsWith(name))
+         if (!hit) return sendJson(res, 404, { error: 'no such session on disk' })
+-        const raw = await readFile(hit.log).catch(() => null)
+-        if (!raw) return sendJson(res, 500, { error: 'session unreadable' })
+-        if (diskOne[2] === '/log') return sendFile(res, 'application/x-ndjson; charset=utf-8', decompressZstdToText(raw))
++        const file = await open(hit.log, 'r').catch(() => null)
++        if (!file) return sendJson(res, 500, { error: 'session unreadable' })
++        try {
++          if (diskOne[2] === '/log') {
++            const { size } = await file.stat()
++            res.writeHead(200, { 'content-type': 'application/x-ndjson; charset=utf-8', 'cache-control': 'no-store' })
++            try {
++              await streamArchivedLog(file, size, res)
++            } catch (error) {
++              if (!res.destroyed) res.destroy(error)
++              if (error?.code !== 'ERR_STREAM_PREMATURE_CLOSE') ctx.logger.warn('[dsh-thoughtdag] archive stream failed: ' + (error?.code ?? error?.name))
++            }
++            return
++          }
++        } finally {
++          await file.close()
++        }
+         const head = await sessionTitleFromHead(hit.log)
+         return sendJson(res, 200, { session: { id: head.id ?? hit.sessionDir, title: head.title, cwd: head.cwd, size: hit.size, mtime: hit.mtime } })
+       }
+@@ -1430,8 +1464,15 @@ export async function apply(ctx, config) {
+         if (session === undefined) return sendJson(res, 404, { error: 'no such session' })
+         if (one[2] === '/log') {
+           const since = url.searchParams.get('since')
+-          if (since !== null && since !== '') return sendFile(res, 'application/x-ndjson; charset=utf-8', eventsJsonlSince(session, Number(since)))
+-          return sendFile(res, 'application/x-ndjson; charset=utf-8', sessionToJsonl(session))
++          res.writeHead(200, { 'content-type': 'application/x-ndjson; charset=utf-8', 'cache-control': 'no-store' })
++          try {
++            const cutoff = since !== null && since !== '' ? Number(since) : undefined
++            await pipeline(Readable.from(sessionLogChunks(session, cutoff), { objectMode: false }), res)
++          } catch (error) {
++            if (!res.destroyed) res.destroy(error)
++            if (error?.code !== 'ERR_STREAM_PREMATURE_CLOSE') ctx.logger.warn('[dsh-thoughtdag] live stream failed: ' + (error?.code ?? error?.name))
++          }
++          return
+         }
+         return sendJson(res, 200, { session: sessionSummary(session) })
+       }
+@@ -1661,9 +1702,9 @@ export async function apply(ctx, config) {
+       const turnsRoute = /^\/sessions\/([^/]+)\/turns$/.exec(path)
+       if (turnsRoute !== null && req.method === 'GET') {
+         const id = decodeURIComponent(turnsRoute[1])
+-        const events = await eventsOfSession(ctx, id)
+-        if (events === null) return sendJson(res, 404, { error: 'no such session' })
+-        return sendJson(res, 200, { session: id, turns: turnsOf(events) })
++        const turns = await sessionTurns(ctx, id)
++        if (turns === null) return sendJson(res, 404, { error: 'no such session' })
++        return sendJson(res, 200, { session: id, turns })
+       }
+       const write = /^\/sessions\/([^/]+)\/(fork|inject|followup)$/.exec(path)
+       if (write !== null && req.method === 'POST') {
+@@ -1673,9 +1714,9 @@ export async function apply(ctx, config) {
+           // the boundary: an explicit seq, or the end of a named turn
+           let atSeq = typeof body?.atSeq === 'number' ? body.atSeq : undefined
+           if (typeof body?.afterTurn === 'number') {
+-            const events = await eventsOfSession(ctx, id)
+-            if (events === null) return sendJson(res, 404, { error: 'no such session' })
+-            const t = turnsOf(events).find(x => x.turn === body.afterTurn)
++            const turns = await sessionTurns(ctx, id)
++            if (turns === null) return sendJson(res, 404, { error: 'no such session' })
++            const t = turns.find(x => x.turn === body.afterTurn)
+             if (!t) return sendJson(res, 400, { error: 'no such turn: ' + body.afterTurn })
+             if (t.endSeq === null) return sendJson(res, 409, { error: 'turn ' + body.afterTurn + ' is still open; a fork needs a completed turn' })
+             atSeq = t.endSeq
+diff --git a/lib/runtime/archive-log-stream.mjs b/lib/runtime/archive-log-stream.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..67a3d35b4cc2cbbefa2b6a53276052dcee3ecbaa
+--- /dev/null
++++ b/lib/runtime/archive-log-stream.mjs
+@@ -0,0 +1,104 @@
++import { createZstdDecompress } from 'node:zlib'
++import { PassThrough, Readable } from 'node:stream'
++import { open } from 'node:fs/promises'
++import { createInterface } from 'node:readline'
++import { pipeline } from 'node:stream/promises'
++
++const ZSTD_MAGIC = 0xfd2fb528
++const WINDOW_BYTES = 64 * 1024
++
++/**
++ * Read complete Zstd frames from a snapshot of a growing log. Node 24 may
++ * ignore the second frame when one input chunk straddles a frame boundary.
++ * Every yielded chunk therefore belongs to only one frame.
++ */
++async function* completeFrameChunks(file, size) {
++  let window = Buffer.alloc(0)
++  let windowAt = 0
++  async function header(at, bytes) {
++    if (at + bytes > size) return null
++    if (at < windowAt || at + bytes > windowAt + window.length) {
++      const buffer = Buffer.allocUnsafe(Math.min(WINDOW_BYTES, size - at))
++      const { bytesRead } = await file.read(buffer, 0, buffer.length, at)
++      window = buffer.subarray(0, bytesRead)
++      windowAt = at
++    }
++    const offset = at - windowAt
++    return offset + bytes <= window.length ? window.subarray(offset, offset + bytes) : null
++  }
++
++  let start = 0
++  while (start < size) {
++    const prefix = await header(start, 5)
++    if (!prefix || prefix.readUInt32LE(0) !== ZSTD_MAGIC) return
++    const descriptor = prefix[4]
++    const contentSizeFlag = descriptor >>> 6
++    const dictionaryFlag = descriptor & 3
++    const dictionaryBytes = dictionaryFlag === 3 ? 4 : dictionaryFlag
++    const sizeBytes = contentSizeFlag === 0 ? Number(Boolean(descriptor & 32)) : 1 << contentSizeFlag
++    let end = start + 5 + ((descriptor & 32) ? 0 : 1) + dictionaryBytes + sizeBytes
++    for (;;) {
++      const block = await header(end, 3)
++      if (!block) return
++      const tag = block.readUIntLE(0, 3)
++      const type = (tag >>> 1) & 3
++      if (type === 3) return
++      end += 3 + (type === 1 ? 1 : tag >>> 3)
++      if (tag & 1) break
++    }
++    if (descriptor & 4) end += 4
++    if (end > size) return
++
++    for (let at = start; at < end;) {
++      const available = at >= windowAt ? windowAt + window.length - at : 0
++      if (available > 0) {
++        const bytes = Math.min(available, end - at)
++        yield window.subarray(at - windowAt, at - windowAt + bytes)
++        at += bytes
++        continue
++      }
++      const bytes = Math.min(WINDOW_BYTES, end - at)
++      const chunk = await header(at, bytes)
++      if (!chunk) return
++      yield chunk
++      at += bytes
++    }
++    start = end
++  }
++}
++
++export async function streamArchivedLog(file, size, response) {
++  // Respect socket backpressure and let pipeline cancel both streams when the
++  // browser closes the request. The route owns the FileHandle.
++  await pipeline(
++    Readable.from(completeFrameChunks(file, size), { objectMode: false }),
++    createZstdDecompress(),
++    response
++  )
++}
++
++
++/** Decode the same complete-frame snapshot as the download route, one JSONL
++ * line at a time. The caller can stop early without leaving a reader open. */
++export async function* archivedLogLines(path, { maxCompressedBytes = Infinity } = {}) {
++  const file = await open(path, 'r')
++  try {
++    const { size } = await file.stat()
++    if (size > maxCompressedBytes) throw new RangeError('Compressed session log exceeds the index size limit')
++    const input = new PassThrough()
++    const lines = createInterface({ input, crlfDelay: Infinity })
++    const transfer = streamArchivedLog(file, size, input)
++    // The transfer may fail before the line iterator finishes.
++    transfer.catch(() => {})
++    try {
++      yield* lines
++      await transfer
++    } finally {
++      lines.close()
++      input.destroy()
++      await transfer.catch(() => {})
++    }
++  } finally {
++    await file.close()
++  }
++}
+diff --git a/lib/why.mjs b/lib/why.mjs
+index aa01ab0ab2ca32a4a8409a53ab98b42d42aa5f0f..5d8d95d6d45f1bac7f4a4b6c2e6df8e52991a1c2 100644
+--- a/lib/why.mjs
++++ b/lib/why.mjs
+@@ -6,7 +6,7 @@ import { promises as fsp, createReadStream, createWriteStream } from "node:fs";
+ import { createInterface } from "node:readline";
+ import path from "node:path";
+ import os from "node:os";
+-import * as zlib from "node:zlib";
++import { archivedLogLines } from "./runtime/archive-log-stream.mjs";
+ import { createHash } from "node:crypto";
+ 
+ // ../src/utils.ts
+@@ -1389,58 +1389,6 @@ function buildGraphFromTurns4(turns, sessionId, cwd) {
+ 
+ // ../src/lib/adapters/dsh-zstd.ts
+ var ZSTD_MAGIC = 4247762216;
+-function scanZstdFrames(buf) {
+-  const frames = [];
+-  const u32 = (o) => (buf[o] | buf[o + 1] << 8 | buf[o + 2] << 16 | buf[o + 3] << 24) >>> 0;
+-  let offset = 0;
+-  while (offset < buf.length) {
+-    const start = offset;
+-    if (buf.length - offset < 4) break;
+-    if (u32(offset) !== ZSTD_MAGIC) return frames;
+-    offset += 4;
+-    if (offset >= buf.length) break;
+-    const descriptor = buf[offset];
+-    offset += 1;
+-    const contentSizeFlag = descriptor >>> 6;
+-    const singleSegment = (descriptor & 32) !== 0;
+-    const checksum = (descriptor & 4) !== 0;
+-    const dictFlag = descriptor & 3;
+-    const dictBytes = dictFlag === 3 ? 4 : dictFlag;
+-    const contentSizeBytes = contentSizeFlag === 0 ? singleSegment ? 1 : 0 : 1 << contentSizeFlag;
+-    const restOfHeader = (singleSegment ? 0 : 1) + dictBytes + contentSizeBytes;
+-    if (buf.length - offset < restOfHeader) break;
+-    offset += restOfHeader;
+-    for (; ; ) {
+-      if (buf.length - offset < 3) return frames;
+-      const header = buf[offset] | buf[offset + 1] << 8 | buf[offset + 2] << 16;
+-      offset += 3;
+-      const last = (header & 1) !== 0;
+-      const type = header >>> 1 & 3;
+-      const size = header >>> 3;
+-      const payload = type === 1 ? 1 : size;
+-      if (buf.length - offset < payload) return frames;
+-      offset += payload;
+-      if (last) break;
+-    }
+-    if (checksum) {
+-      if (buf.length - offset < 4) return frames;
+-      offset += 4;
+-    }
+-    frames.push({ start, end: offset });
+-  }
+-  return frames;
+-}
+-function decompressZstdFrames(buf, inflate) {
+-  const parts = scanZstdFrames(buf).map((f) => inflate(buf.subarray(f.start, f.end)));
+-  const out = new Uint8Array(parts.reduce((n, p) => n + p.length, 0));
+-  let o = 0;
+-  for (const p of parts) {
+-    out.set(p, o);
+-    o += p.length;
+-  }
+-  return out;
+-}
+-
+ // ../src/lib/events/project.ts
+ var EXCERPT_CHARS = 200;
+ var OBS_FULL = { basis: "observed", completeness: "full" };
+@@ -2239,7 +2187,6 @@ function questionExcerpt(text) {
+   const line = (cmd ? cmd[1] : text).split("\n").map((l) => l.trim()).find((l) => l && !l.startsWith("<")) ?? "";
+   return clipLine(line, EXCERPT);
+ }
+-var zstdInflate = zlib.zstdDecompressSync;
+ var ZSTD_MAX = 512 * 1024 * 1024;
+ var zstdSkipped = 0;
+ async function eventsOf(file, sourceId) {
+@@ -2254,42 +2201,31 @@ async function eventsOf(file, sourceId) {
+     const c = canvasToEvents(parsed, { file, sourceId });
+     return { runner: "thoughtdag", nativeId: c.nativeId, title: c.title, events: c.events, texts: c.texts, manifest: MANIFESTS.thoughtdag };
+   }
+-  let meta = {};
+-  let lines;
+-  if (file.endsWith(".zstd")) {
+-    if (!zstdInflate) {
+-      zstdSkipped++;
+-      return null;
+-    }
+-    let raw;
+-    try {
+-      raw = await fsp.readFile(file);
+-    } catch {
+-      return null;
+-    }
+-    if (raw.length > ZSTD_MAX) return null;
+-    let text;
+-    try {
+-      text = Buffer.from(decompressZstdFrames(raw, zstdInflate)).toString("utf8");
+-    } catch {
+-      return null;
+-    }
+-    const arr = text.split("\n");
+-    try {
+-      meta = JSON.parse(arr[0] ?? "");
+-    } catch {
+-    }
+-    lines = arr;
+-  } else {
+-    try {
+-      meta = JSON.parse(await firstLine(file));
+-    } catch {
++  const compressed = file.endsWith(".zstd");
++  const lines = compressed
++    ? archivedLogLines(file, { maxCompressedBytes: ZSTD_MAX })
++    : createInterface({ input: createReadStream(file, { encoding: "utf8", highWaterMark: 1 << 20 }), crlfDelay: Infinity });
++  let runner;
++  let collector;
++  try {
++    for await (const line of lines) {
++      if (!collector) {
++        let meta = {};
++        try {
++          meta = JSON.parse(line) ?? {};
++        } catch {
++        }
++        runner = meta.type === "session_meta" ? "codex" : meta.type === "session" && typeof meta.id === "string" ? typeof meta.timestamp === "string" ? "pi" : "dsh" : "claude-code";
++        collector = runner === "codex" ? new CodexSessionCollector() : runner === "dsh" ? new DshSessionCollector() : runner === "pi" ? new PiSessionCollector() : new ClaudeSessionCollector();
++      }
++      collector.feedLine(line);
+     }
+-    lines = createInterface({ input: createReadStream(file, { encoding: "utf8", highWaterMark: 1 << 20 }) });
++  } catch (error) {
++    if (!compressed) throw error;
++    zstdSkipped++;
++    return null;
+   }
+-  const runner = meta.type === "session_meta" ? "codex" : meta.type === "session" && typeof meta.id === "string" ? typeof meta.timestamp === "string" ? "pi" : "dsh" : "claude-code";
+-  const collector = runner === "codex" ? new CodexSessionCollector() : runner === "dsh" ? new DshSessionCollector() : runner === "pi" ? new PiSessionCollector() : new ClaudeSessionCollector();
+-  for await (const line of lines) collector.feedLine(line);
++  if (!collector) return null;
+   const s = collector.finish();
+   if (!s) return null;
+   const subagent = "subagent" in s ? !!s.subagent : runner === "claude-code" && /\/subagents\//.test(file);

@@ -1,0 +1,30 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "6ab7aa14f76ada27391fe6503899f8d60d3b82e94b570ae6eece2b75670080b2",
+    "README.md": "22307348c3641288bc70c0032b4b0409f802bf004f8686e59f9f886ee957f90d",
+    "README.zh.md": "7c7d9b617a96a8395bf6466b766614a7ffbb1dbda17243a8f140e4223959f8e5",
+    "lib/index.js": "7391f77f8933e5bfee65b92b121b0979d7a16fe7d55a00033698392cd3703d11",
+    "lib/types/client.d.ts": "a116d293b88d57d3444a3029e12718df4d3172ce2e2cb2d7e1e81532c932c03d",
+    "lib/types/client.js": "8d9a3b94e61a6f134fa54b1629346b7bc5fc64a346dfab7b978f26b8b47a55bc",
+    "lib/types/index.d.ts": "f98cb04ac78d8a11ebd17492035da872a7f17be9ebfdeb2622a742aed397ac82",
+    "lib/types/index.js": "93a470a835122e097c8103c87944a02a8387eb367719600d9180b418b465a679",
+    "lib/types/types.d.ts": "7a8e8eddae28369bd60ddd8bd33d924b582917379f0c2429e70e87e75d7fb58a",
+    "lib/types/types.js": "f8a025165b0ca097fe8d2bb2f85b004a7934a2b56589e287caefae1425bb6f4d",
+    "locale/de.json": "ff4fe7f7ba5dcd33e6d79c76237085f7c5e256a695039fe5e04d57678ba5f38d",
+    "locale/en.json": "ac0815831baaedf642c86f1e525f811bbebcea90bb1ca12e178e81b337c4e15d",
+    "locale/es.json": "d50b88a9b7591e1ce221b9cc848fcc726263f0c8639f0fabb12953458b056a50",
+    "locale/fr.json": "e592e7f81c25ce63ee7656c11af951b388a87461dcc0a8e530cc18f88efbf9da",
+    "locale/ja.json": "c6b6c724f56790cd427dafb03e8fd48f224779f39ebf5177a5112b83fc69babd",
+    "locale/pt.json": "281111b4ea45d4488b9bb4a99f40224de238604db00a4108f34405b6f125b3fb",
+    "locale/ru.json": "6ff2f0c153f53110fd5bb9b180a884cfd7aa68e95a0ed55561fcdc8795fd9649",
+    "locale/zh.json": "9365f61b1c81a1b3bcf6487d156a481f86a1894372fcccf50691e225905c5e5a",
+    "package.json": "716296aef1faa2f6dff797eea9d679c5ea40ef85d7b873efcaa18d83ea595a67",
+    "src/client.ts": "803e092ec67d96b6fceb351f1d1fec5713c40adaffd6528813e70cc4cd498822",
+    "src/index.ts": "80559ed95b7fc9c1dc083312f187885254bf2c1498d0f7a079dad21427d24def",
+    "src/types.ts": "33868cc6852c37d188c79329e0a48c9206adc3c82521f2e52e492c25e0381bbe"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-tool-todo",
+  "version": "0.2.2-rc.5"
+}

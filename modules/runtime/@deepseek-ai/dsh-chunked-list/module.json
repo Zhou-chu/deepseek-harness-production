@@ -1,0 +1,15 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "8e9708fd7ab763e21dec6aa8dfe0490c1109b3bab4d9ac301ee8b14c99b506df",
+    "README.md": "78314926aac0fdf37c7f86d7f2bb4e52876f288a0c9f1f65624be442c646f956",
+    "README.zh.md": "958e72c0755dac71d33c0c733e71a7c85835c32063f91627d6f5e1659e0ce83d",
+    "lib/index.js": "30285ec550e8fd1d7507913333ef9f2138b0ca8f2fd033a73dace80cf95b1957",
+    "lib/types/index.d.ts": "8bbbf75ae1cfebb474b1c97a93b1e3ac7ee950e3094286a474e674f5d94c7fc1",
+    "package.json": "32e69438295264d3c2f6e5cf57cda46d991c0817886ea3f2afc4a49a8198e6fc",
+    "src/index.ts": "85488aa09c370e983f08b1fb97ba82640d063b32ffa96a61563a9b6e2be4fc36"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-chunked-list",
+  "version": "0.2.2-rc.5"
+}

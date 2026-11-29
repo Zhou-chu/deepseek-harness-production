@@ -1,0 +1,31 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "bfcf3d2fe21e8dbc208638a95d55b9a29d490fe9be126fb9aacb100bee09be94",
+    "README.md": "f3469d98142071d32d82e52329b4149930fc191ace80fb59ba572b3698e9ba38",
+    "README.zh.md": "736d4738466f0075a88b8155f84815e993192e06879dc604d71f5346aaff2bcd",
+    "lib/client.js": "e90178a60fe35c9982bf75e8aa7ac57061eabcf21928a65e6bf4043930a567a5",
+    "lib/index.js": "a9e0d72e305698b97f9b00660522894534c32664ed7187764f58b81f9f86f714",
+    "lib/types/client/DirectoryBrowser.d.ts": "a8577d24414d2a099a03c2c0e2ed7347ba1a11d4bc2ef284aab9474d0e16c217",
+    "lib/types/client/flow.d.ts": "464c986849c4030248d22dd831d23c2e3603ff88af194949463f61027e21c8cf",
+    "lib/types/client/index.d.ts": "763f7f63094ce3fafc5643b99b6be5eb50d25d4669860a874c9575ba72c16368",
+    "lib/types/index.d.ts": "3ebead8a660898c0696aecd2b604551b8fd2e88ecfd0f3b3e1d4424338444100",
+    "locale/de.json": "a16fe20af65244c28b5f0e0f5ae9308477fe5b4711605f5b342eb0d8d31fc663",
+    "locale/en.json": "ef1acc7207899d50943e668ba16726e90462b952f04f0c6b8f9166e5072b8fc5",
+    "locale/es.json": "527303c61c33a959515c05650ea122e634998f7a6afedff822d9575ef70d5e4c",
+    "locale/fr.json": "50b66a11baa2fd472a72e790d260f7a3c8f3b168530b9cbbf39c30de40bb1d2f",
+    "locale/ja.json": "8e66594a60c34a344f0b1168209d45d7483bce5abe4983446d0f792a9a43d4e0",
+    "locale/pt.json": "a9ddb958b1bfbc9df8ab8a61df5482aa4a5557f0c03bd6bc61feb8a31ef9a1cd",
+    "locale/ru.json": "c05b36eeb161a88a24068649793c62cee6a67d4c50edcc4302fd3e2e78a4f359",
+    "locale/zh.json": "755c44a8b420c22e8060c5adc9072107a359706adb696a1ddba6a2783ede61ea",
+    "package.json": "be3b5440d08015349787da21b6e2061508f39c963d9c1714cc6413c44429ecec",
+    "src/client/DirectoryBrowser.module.css": "95217b0d4d7fe53e72aaa09a6756bdff1fb9da860910c28e0843d0fb1f982ae9",
+    "src/client/flow.ts": "2524732855c5aec36b34387f549218324ebff43cceca5c4083556028cbefc9c5",
+    "src/client/index.ts": "3f9379959c8dd1bd500ef85cc1a953ef47739d0d2ff9a40ed00e22e18e11a2b8",
+    "src/css-modules.d.ts": "e28410d74a0d763364c04fa690c2ca2202ad3019c74f8f5205e8dc6cba69c02f",
+    "src/index.ts": "5e9fc46e0d154d67091067bfd821af375b8e0d3c740f73eba8a664f2cb438f00"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-client-ui-directory-picker-browse",
+  "version": "0.2.2-rc.5"
+}

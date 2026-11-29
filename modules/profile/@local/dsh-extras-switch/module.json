@@ -1,0 +1,24 @@
+{
+  "area": "profile",
+  "files": {
+    "README.md": "4d154ee5924df6077649cc348a54202cb9ce6e54968a4a3eb240a5aadc7027fd",
+    "lib/index.js": "244610d6587422b0d8d519b36ad137bd2a85790d42f6ceb9bd339fec76257e22",
+    "package.json": "d299deff005c9c08c8b0087e8f4293d1e97c777e8fa860448038f008e48c48c1"
+  },
+  "overlays": {
+    "README.md": {
+      "sha256": "4d154ee5924df6077649cc348a54202cb9ce6e54968a4a3eb240a5aadc7027fd",
+      "sourceSha256": null
+    },
+    "lib/index.js": {
+      "sha256": "244610d6587422b0d8d519b36ad137bd2a85790d42f6ceb9bd339fec76257e22",
+      "sourceSha256": null
+    },
+    "package.json": {
+      "sha256": "d299deff005c9c08c8b0087e8f4293d1e97c777e8fa860448038f008e48c48c1",
+      "sourceSha256": null
+    }
+  },
+  "package": "@local/dsh-extras-switch",
+  "version": "0.1.0"
+}

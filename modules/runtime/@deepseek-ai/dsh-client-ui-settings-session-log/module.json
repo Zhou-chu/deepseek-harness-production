@@ -1,0 +1,33 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "1d7d63c3e3cb64a7909b421b4151239dbc717e92d2f18eba174f76b4c1059b85",
+    "README.md": "48abd01f2078b6a53386dcd2464c9a97d35ba0e800cf7320c5847219cb8da549",
+    "README.zh.md": "48521a734988d86c587f1de04d24dfa967d01647b9c4842c85d7773b2afd6277",
+    "lib/client.js": "f9114ff5c3365d3143adf3838275a0b743f2c03bb4d1883c30c4844b9b9bf18c",
+    "lib/index.js": "2a341b842be91966caf3aa0dace4f6d0848a87aec98ef20099b0d64ec958757c",
+    "lib/types/client/UploadRow.d.ts": "3e8455e359693f39fa5e033fced51eeae9367120aadaee544563e578ca3fa548",
+    "lib/types/client/index.d.ts": "3195ada2bc82ec5b7a634d0a6771444ec49bea9b7696fc255ad3691afb39cd91",
+    "lib/types/client/locales.d.ts": "41d0f9066e34111e8567d026d890bac9e6561ee5c863c4b25499c8408962fcde",
+    "lib/types/client/upload-preference.d.ts": "412e3fbec101078fa81179ee93bd692709fdd5af5d9250069c9a39caaa67605b",
+    "lib/types/index.d.ts": "d72137aa93a036b94228cbe17830f9a6f6b0d03a5399bd53f3b2e6dd838ec086",
+    "locale/de.json": "43355f61b05a9deced51dbe81cd5d5635cf1cd42c34a644665cd41be59e5d926",
+    "locale/en.json": "275d2dde277457bc4d20cae938a9e769e81b5ad5b488f0b12cde1c0ac5430d49",
+    "locale/es.json": "3566effe850a304ad3d58c67d5144805c226820556282114e32c11bb127f6522",
+    "locale/fr.json": "b2394eb9d56576914fcfc3b1e9eb74ebbe8dd084bcd6b0655eea8b46a9ad6565",
+    "locale/ja.json": "ca0d0088dab842362bf34f2345cbc8b2a0c95d34c084d5240cd952306b9d2d07",
+    "locale/pt.json": "3833011098e5eb1e9c255daa1c42e784c679cd0a3e059921cb073a2792037005",
+    "locale/ru.json": "e7b5176f732ffd03a1874c1d202df5a8ddcd11a81e876001e4c5f078a940ecfb",
+    "locale/zh.json": "cf5d8565f00a5a45b1e9872392fbb29123d14e4e526640652b72081384ae66b2",
+    "package.json": "cc195624b0fa1d39a609695063b234aa4519192791f4f038ee899ea21b4bc9a5",
+    "src/client/UploadRow.module.css": "0912de3a4e55db10b01e11d00a22d94e88131843b02ad734343ef7680b7444f0",
+    "src/client/index.ts": "d114af39e764dae7d8fd5b314f704c108fcd803ace5f11c65b05605f60c5126f",
+    "src/client/locales.ts": "d9596d5dbce012af756beb604085c3b64cbf77dcde696d7704407978aaaf794d",
+    "src/client/upload-preference.ts": "70cbd3b027812100171a5c8dc51e06add22cf90390df542705cb746548cdbb4a",
+    "src/css-modules.d.ts": "d4395f8ef04ea16601b9b84979df7de5af4ccfeb7b094c510f1442f3d8d5785a",
+    "src/index.ts": "b0a0ad4f9858e90b644ce29b668990b35a036c4ce81184502d6118b2dfc7498e"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-client-ui-settings-session-log",
+  "version": "0.2.2-rc.5"
+}

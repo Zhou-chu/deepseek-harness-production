@@ -1,0 +1,31 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "3d8d14e04e363fdfdbe935e5493f458d9150065c37a568513294ad25df3d59a8",
+    "README.md": "a0c26b691272de990a9cd33190b4026c615e551ebaee3aaddca39b63e96057c9",
+    "README.zh.md": "f9719f5d3e57505115c2b7e211490ccbd9089dda06b9ea36c2fb2d717663d6ac",
+    "lib/index.js": "1de6cc47488042638d708ba6c492e2afad3bdaf65ba7e91720d37bac06a9b9dd",
+    "lib/types/admission.d.ts": "bccb41cc6ad594bb5265cdbc612d9029884d575b3dd9b74a15e47e803dc27f54",
+    "lib/types/admission.js": "e4afabe831d34e00d96416bf902a77bb3cbe3754769b09b0d14142466a340684",
+    "lib/types/brand.d.ts": "d0ce1c711eaea20291079d982d4b41e42372698749dfeddcdbc73beb52545d15",
+    "lib/types/brand.js": "5481fe7d3a244f161d54dc7646612fd7654401782d3f0d5fd657247480f6747d",
+    "lib/types/error.d.ts": "20b1c3977918c49922bfa4a5880cfd062e3daadd0640e3c5c5b7382fc35dde98",
+    "lib/types/error.js": "a0370894bd08d21f134b25a32e8cd5bded296005eb5ff771e6ac7672d9ef750c",
+    "lib/types/index.d.ts": "0730735f07bd8b34a52f706ba04e7ffd8ec0643de43e7c54e1b1a45e92fd931b",
+    "lib/types/index.js": "1ed92ad7e4e17310ab6ece2eb9fb35cdb209578df90984da6d50a2e50d130971",
+    "lib/types/request-projection.d.ts": "d6b50b2877d1de98be3e0f35445fbd537450e1957dcaa22af2e866f6fd54697f",
+    "lib/types/request-projection.js": "8d184a401ec5ea5b7fc3708870205042cc1afc666655e4e8e4d1d11eefdadf9d",
+    "lib/types/types.d.ts": "e4c93b97637b1c43c8aae9c1db4593b1271fd2a0110772f1d63f1cd88b4af9bd",
+    "lib/types/types.js": "9a08e59bd2b21a42126b01c3598b057bb5d3be987c200562800e29806e10e50d",
+    "package.json": "6bd399a76d9e41b7b24cd295b4197b7308bae700d57f0c6b43542e76676697c7",
+    "src/admission.ts": "34d6453071f95e639fed9c9c23f6b59418f9b523ec2fe554b304e5bf6c03341b",
+    "src/brand.ts": "558fa7aca6f787a568ca27d6bb7c5eb4747d56c811c625d4cb78d4885630064f",
+    "src/error.ts": "81956a70080708d856ee1a8167dd45faafcf5712ffe61ac226d6ced82582c4a3",
+    "src/index.ts": "24a1d29fe275adbb7d4efb0417eb0f56bcf06576f0003259f1c492f840f1ca6f",
+    "src/request-projection.ts": "9601939cf6b7d887444d4ef2f2af64299880d2e7c2b699d0d04fdaa9ec555d72",
+    "src/types.ts": "1e6ec676a3f167a1ecf0c2020aa498d87a56ae83b90102c62801d61f82a22784"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-attachment",
+  "version": "0.2.2-rc.5"
+}

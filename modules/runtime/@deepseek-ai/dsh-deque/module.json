@@ -1,0 +1,15 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "c1300210842f51890601b382373b22f022fb17341410a3416c30b2d6952d4a02",
+    "README.md": "c88de63d26005d3e86a91dba9675224c5cccfe0d34c7e30f527743801fc2c6a0",
+    "README.zh.md": "21896f1fa648a9e372d9868a4d8b62ec4f7028c472184d81c8bca0a68ae02848",
+    "lib/index.js": "2408939cfecf325c42b1f03fef1f2ab8b964feff8418fb49a28c6f25b4a5f765",
+    "lib/types/index.d.ts": "94eeee24b6a93b4c4bb9355529a61ca77a6831c93731bbb6247373ae6d12fb75",
+    "package.json": "7b85f0bd9465d5ab240743298cc3110c8d32f84e387064d1497ab052d37b28eb",
+    "src/index.ts": "6dd9b24cc99aeeffb1e70c880306d76ced4a3b769dbd2131d7f129fa8a6649e7"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-deque",
+  "version": "0.2.2-rc.5"
+}

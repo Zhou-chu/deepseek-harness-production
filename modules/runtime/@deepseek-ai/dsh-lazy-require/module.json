@@ -1,0 +1,15 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "11345190fd51679a4bf9ae1e474b6e43152583732bcf249d5c8df537fd07a8e4",
+    "README.md": "aacff96e3fa4502ad46fdceb12ca042833eb0356f918e099bf8be92b784f6ffd",
+    "README.zh.md": "4a29f487e1a4531c98a6afd9711f92cebd9b870480cbba10588f230074dd0871",
+    "lib/index.js": "eab2f914e4b5f54b2a1af5998eecd52f1b737146db44881ef51fb5e501e1faeb",
+    "lib/types/index.d.ts": "ab37594439dc1ce484f3426f4738baced594d5c5af02a1ddaeec8404df11a71b",
+    "package.json": "25b409ee40d3d16bf80fefacad6f62cabcdda34bb0df2ca36f6894adcd72870d",
+    "src/index.ts": "3453ea694b03c110b366c4d6c18ff6f2d32004ded38cd43ceb89c3ed7aa11fdf"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-lazy-require",
+  "version": "0.2.2-rc.5"
+}

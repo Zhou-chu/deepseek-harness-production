@@ -1,0 +1,55 @@
+name: Validate and publish desktop release
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24.19.0
+      - name: Recreate and check the installed runtime
+        run: |
+          npm ci --ignore-scripts --no-audit
+          npm ci --prefix runtime --ignore-scripts --no-audit
+          python ops/materialize.py runtime
+          python ops/bundle.py $env:GITHUB_SHA release/desktop.zip
+          npm test
+      - name: Playwright browser checks
+        run: |
+          npx playwright install chromium
+          npm run e2e
+      - name: Publish tested desktop artifact
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: desktop-release
+          path: release/desktop.zip
+          if-no-files-found: error
+          retention-days: 30
+  vercel:
+    needs: validate
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.VERCEL_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: npx --yes vercel@68.0.0 deploy --prod --yes --cwd dashboard --token "$VERCEL_TOKEN"

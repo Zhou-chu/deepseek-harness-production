@@ -1,0 +1,15 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "d9c0e1d335a753f0af652ca87858c264a5585fdf47bf86038ce56dfd4a3fa5fb",
+    "README.md": "76704110a6444e1592d6e54d89e3bbaaed6b6e1528e735df7a8f7b2b6e92e31c",
+    "README.zh.md": "cf86a5d142dd00fafecb2eac9df9c738c5cfb089dd6667f46e51e4675db27ac3",
+    "lib/index.js": "14feb59256b891982b2017d73ed03ee65e2a7365f48e4902a856acb0e52d5eb0",
+    "lib/types/index.d.ts": "55dbaa2e2b48b966d62bf10872e15d0deed4a6d72216a9bae05fd17d9791eb94",
+    "package.json": "1cb7ec22e0f1d4adfca87b2fac0107bc0f28b21ce8894c56cff5d10e7f117eb5",
+    "src/index.ts": "f9d6da858d7308117227dcc2306ce7246b7309b2ae22d413d289cbae51e83e98"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-brand",
+  "version": "0.2.2-rc.5"
+}

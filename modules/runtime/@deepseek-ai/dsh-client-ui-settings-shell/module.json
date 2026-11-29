@@ -1,0 +1,32 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "5bb4f5059fb870a62d7cccd97984be3b26035925ddaf800ce89a1231956f7bf5",
+    "README.md": "1cd60127fd40b46a13c2c4353e3cbe1482b90d367b132e397c5f6f77bebb5d11",
+    "README.zh.md": "11ccfab67cb471a4ac13e964c46eb1a0b8616d1f30dad0efe4e0946326861402",
+    "lib/client.js": "1c3af2d234db3d42f6c6b1db42404351a2e7bf9944d0dc8d4aacf6f3b1a83abc",
+    "lib/index.js": "cf01b8b0d5340224dfe466e32bd97ff84e99a858f5b136d04e03dd7d8fa8153e",
+    "lib/types/client/ShellCard.d.ts": "99842d5e51b3f9c6410a251e31c3e00384fdd89649a9e93a6f1b6dc2e84df88e",
+    "lib/types/client/index.d.ts": "1be6297e9e2bbde86f4f1c5875ac80ac217d908b19ca3351377d491bf63b6f07",
+    "lib/types/client/locales.d.ts": "b37f7bfd4cc62f3089bd101ef53f98940cf8ec5f09be923727e01442eb4aaeea",
+    "lib/types/client/shell-card-controller.d.ts": "bf3fff44bc6eef6e77dc63b90517e6540520e4a7611a0917080f6be09fe2a4f7",
+    "lib/types/index.d.ts": "b5f2205b5f52c1a9e73d6a472b8d12d160e6b6afc0ecd80f8ff27789e7ae7f28",
+    "locale/de.json": "c1bc3ae1d7db90487ae6a6ffaaf39edbe25fdc940206af0b807817fecbac3885",
+    "locale/en.json": "554a6a1e7bc34815d07553267159d5e0b72372cff69c07b2b924a96c01ab864a",
+    "locale/es.json": "e0853cadcc9f8f140ff24718ee360af7d3ffc82164b33a6ba28152056edb1708",
+    "locale/fr.json": "210323bd44716ffd7fff8d3b7b2be6bc96b37953aa69313ae83013927119ff23",
+    "locale/ja.json": "361259d6e22d47522c27fd04f06845eea67bfe54ce8e80f3fe714c1872d6e875",
+    "locale/pt.json": "7712f6815c75c68c5127eadf557e38e24d88e031155f2dd9cede00bbda0598ac",
+    "locale/ru.json": "a9653f43be337cf36940c14161d86eb7a4302e868b9c6d85b0a353c66838b250",
+    "locale/zh.json": "fd69b5dd66f0b29624c8340e5c063b028e8ccc5fd8be5bd2fe39b618c23fc7db",
+    "package.json": "586cbbfb040856f6f93976b6a6ceb725ca76ce3fbbf2c456b9a2cf7d0337b987",
+    "src/client/index.ts": "f128579468fb229f1f0ff1352acc43655784ad12b0bf3c3f8b88ec58f2daad5a",
+    "src/client/locales.ts": "d4b487cce6e2b8c6d4c2de8e0623d3411ca86908a8fbca23fd3f608b690e3de5",
+    "src/client/shell-card-controller.ts": "171f3a9aaeb7ec26d1bf6563d47b5507ebcdb72ff120379975e1a341c4b95e89",
+    "src/css-modules.d.ts": "d4395f8ef04ea16601b9b84979df7de5af4ccfeb7b094c510f1442f3d8d5785a",
+    "src/index.ts": "2d6dc5086b4432199699341c8282f7f8c4ed1c5f311e0ec710cf2a2d74a7a5c5"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-client-ui-settings-shell",
+  "version": "0.2.2-rc.5"
+}

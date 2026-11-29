@@ -1,0 +1,31 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "73677d51d50af0ddcb5b0ed4c032f274c9abd4c110303f126e1c63282edd6e07",
+    "README.md": "2080066e910cad61f8736ec8ab19b9040dc2a6736d66289d784461abae3a7c41",
+    "README.zh.md": "5c03a9afa0ac010f9454c7a8702eb79579e16f31d37ade23a0a7acc28a363777",
+    "lib/index.js": "d4990a34a9874f94fa1e045563e016526e4fefe5a72a4945532043188a65dfde",
+    "lib/types/error.d.ts": "1372981e889402df9aff0de43ee2d3ee9bb920fb9c0c90cfc2cd6fb737d18614",
+    "lib/types/index.d.ts": "381d3f126105d3b1a9db26835f42b0b2f92d1b037c893ca75c0d92ebd79a47c2",
+    "lib/types/module-files.d.ts": "98a0d46b80baae91680e1b80f463729161bd8ac7cbcb55af55f54e45f41c9a9e",
+    "lib/types/package-manifest.d.ts": "be29e29f1f31bc794bdcbd055926290bec6ac39edf66d283aeeb5812d44cb3cd",
+    "lib/types/watch-config.d.ts": "3abd12e9d58c86dad93d278630e24f292405b29449b9965db35889bd4e2befc5",
+    "locale/de.json": "4d00792e4446d2bef6c8facd3d52251949f0bda813e02f82b18f99eebcd2b894",
+    "locale/en.json": "1a7544f050b4a7909bed04d75a1b96a37c56ab3fe7f98835e6f43400247433cf",
+    "locale/es.json": "6f05bd34ab7e77ea7d1acf8c8d1c46b818bac4797a8b216da0cf236427c3b4d3",
+    "locale/fr.json": "9a2d8a7298aa34034839db9057a4d198eb9585a135b9ca5f594cc0aa489e54f3",
+    "locale/ja.json": "5f1ad4325eafde53144c6138386c916519b55d8fd61ef66b5642a2fab1a4f493",
+    "locale/pt.json": "f14d1bd75f9297f081d7047565962d81f50a05c2ae28cc2f042ecd717f7f4590",
+    "locale/ru.json": "93e34e71e703369be19c130ff3e8c16641ac47484064c49880ae9aa67900a648",
+    "locale/zh.json": "e0ac3e391e28a43331e272fb05761090004e439f8eada1bb663ae576b3de3535",
+    "package.json": "3dbbdeb55d3ba74ee558a4f085bb7a112b81dd042bfa47f781ccbb4a0c7f1a08",
+    "src/error.ts": "e46d9c5eba95540d768f79f4fd2bc4a57a5ad88856f55fa7805437aa6e4fe822",
+    "src/index.ts": "c33b89cb193eb904c6213c3d8bc6ee81c9f2990cbb093f578ef5f474b467644c",
+    "src/module-files.ts": "76fb315ca9b374d476246a0d805c64bf24ecc4c4892d6cfc040c7a647e42c9ab",
+    "src/package-manifest.ts": "df39781b80bb5c53ff3acfee8e054f3dd7c765d83d8340077268913a427e89fb",
+    "src/watch-config.ts": "8c845e23a3752926dcc4bcd6e5f87469ae647daee400f7889786c58cc82f0a13"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-hmr",
+  "version": "0.2.2-rc.5"
+}

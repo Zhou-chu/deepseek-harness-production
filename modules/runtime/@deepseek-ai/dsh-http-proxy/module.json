@@ -1,0 +1,19 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "f00518a4c61d4dac164e2f1b3bc17b979a217ed662b7e397ab3f9e142500fe87",
+    "README.md": "5facbcc050067a75aee9baa60d3f9b5b7b81a3e459fe1f686e51dcf922dc24c2",
+    "README.zh.md": "04b135975d977eb7303df56d4baf3e6a8b73212da8928a245f43e6b2d1e11426",
+    "lib/index.js": "240d85213233dc3a7b058656ee3daacc5b1636deca6a6ff94e2203a51c7482e2",
+    "lib/types/index.d.ts": "31dd4d0e1e0e895f2465c029f75b5e83763297b8631fb97f4751cbcd615538b6",
+    "lib/types/install.d.ts": "da32acb5ddd4e137053d4a1e32746200453eee31a149c29830dac5f007fca70b",
+    "lib/types/policy.d.ts": "9bb25b4dcacfca7b44687f7c789a8f9e183bad1a901cd42876cb5abee8026d30",
+    "package.json": "feddbcf4034d63c8606272aa73822b56009d6af1a64e8a4f8d3b9c35005d2802",
+    "src/index.ts": "ec187c4423adde1262f82e6a327b17dc34f0288db51a2ffb96f3e5462ef70594",
+    "src/install.ts": "5049f442fe3b8b0d786295001e295546a9719e386a25410ab535b7ce70f96680",
+    "src/policy.ts": "4827eabf9fac440298fa38e1bdc4189bafa9a7d98852a25848d62b03ecc6aacf"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-http-proxy",
+  "version": "0.2.2-rc.5"
+}

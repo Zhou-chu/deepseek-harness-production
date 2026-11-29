@@ -1,0 +1,19 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "95b27b1372ed80c513b816f5b08df53aece0fcc8664f3ff2c74c17c2170bd9c0",
+    "README.md": "d05b3dd87f9bf19dfaf4c1fd823724bced36e054f76ee04560033f4f42e219f7",
+    "README.zh.md": "53e849816c74ee9e82cddb5fde9c3444a9644cc7ee94df800fc2c643f1d3096c",
+    "lib/index.js": "b9df825867523a8684906c5168ab09ec6122901df195e262989537add05d8d8c",
+    "lib/types/index.d.ts": "42a03887f3e814245f52528854be094fa6570834fa9a3e5709f0a6cfeeaa9b90",
+    "lib/types/transport.d.ts": "219b8c9f53e97c2379adb376eacc28f507d0a4287bfe8f1a24d716bb3903807f",
+    "lib/types/types.d.ts": "1d177aad74a03b5cdfa17118994b72c6d71cc9897f17dc804dd4cc2a58380fe4",
+    "package.json": "8e58beb19f39c5ca4949193d4df4bb5cf4a1ed54a21e04ce46c91404f9e4bb91",
+    "src/index.ts": "768eee771a5fc85724a00707ed95275eb961f74100d500a22770263d211878a5",
+    "src/transport.ts": "ed13ba6e37ef84aadd684e97eb42a5369e56d08172e7d5928764c472ef152fab",
+    "src/types.ts": "3101f0792bb3eb849e521d7e4ec0d715b2913e97f7dda722ecad31bdba1bf398"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-sdk-protocol",
+  "version": "0.2.2-rc.5"
+}

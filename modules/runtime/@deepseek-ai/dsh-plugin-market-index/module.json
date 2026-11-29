@@ -1,0 +1,17 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "29b256f9ca107a8bf245f26e2970dc0a19d6e517d2b870470790b86f90aa51a7",
+    "README.md": "412c1b8724e192e2c69fec5a8d9cbfcbf02a7599b67cf9e7309161d21802a93b",
+    "README.zh.md": "bbfdf27f84c11737a2a8c5b1ca2670f23ae4bd87485e8e33d75a7d69887ca814",
+    "lib/index.js": "60795005f5038e1464e4d2b45be4d8589f183ac30ee0aa8ed643f8d680b422fa",
+    "lib/types/index.d.ts": "bfb4edc0ca1e915fef44a26c0d1148f9a070154b5cd68e00250a8a63d7844291",
+    "lib/types/types.d.ts": "a739341cf3257b4d4f21050046979b8f8fff76007d68496985b03e793216a7c6",
+    "package.json": "127dc80f6dc290aa30b1aede5d01721d802f288cb301cde93f3be9bf5059e718",
+    "src/index.ts": "68da2fbd1945c1ba09c8b479004199b5488cf259630002cdc42800859d33e011",
+    "src/types.ts": "2a3ebe81280f958cae33456ff9361a2bd90c70c1118d647f395c4a022fa3870d"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-plugin-market-index",
+  "version": "0.2.2-rc.5"
+}

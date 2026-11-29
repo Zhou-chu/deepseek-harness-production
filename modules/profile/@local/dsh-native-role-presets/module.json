@@ -1,0 +1,19 @@
+{
+  "area": "profile",
+  "files": {
+    "cordis.patch.yml": "82ecc6d864b6043e2430a4e881293ad32db24b66b7a22a65e2e1a94718576653",
+    "package.json": "8ffd28fb0c7bb045480b6e1ed5f89e421fa6b22601aa392c2aa84fac6d037638"
+  },
+  "overlays": {
+    "cordis.patch.yml": {
+      "sha256": "82ecc6d864b6043e2430a4e881293ad32db24b66b7a22a65e2e1a94718576653",
+      "sourceSha256": null
+    },
+    "package.json": {
+      "sha256": "8ffd28fb0c7bb045480b6e1ed5f89e421fa6b22601aa392c2aa84fac6d037638",
+      "sourceSha256": null
+    }
+  },
+  "package": "@local/dsh-native-role-presets",
+  "version": "1.0.0"
+}

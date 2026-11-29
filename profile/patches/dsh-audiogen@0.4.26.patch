@@ -1,0 +1,12 @@
+diff --git a/lib/client.js b/lib/client.js
+--- a/lib/client.js
++++ b/lib/client.js
+@@ -2005,7 +2005,7 @@
+ 				setCompareModelsByMode((current) => {
+ 					const previous = current[target] ?? [];
+ 					const updated = typeof next === "function" ? next(previous) : next;
+-					return updated === previous ? current : {
++					return (updated === previous || (updated.length === previous.length && updated.every((item, index) => item === previous[index]))) ? current : {
+ 						...current,
+ 						[target]: updated
+ 					};

@@ -1,0 +1,15 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "784d7f0b2a0d31ccc8c016779e570871f6f40f3afaec1492b07118050f74d845",
+    "README.md": "4d89d3cd6a71a3be67d9ec4f97d20ed11d0cedd3893065a75434c1048e6ce2f1",
+    "README.zh.md": "a49ff44896808ddf196d5597291db57cddfbd63157bfc3125565fc7d8b86e373",
+    "lib/index.js": "58f06ddafed1680885a933bcdb0afa638bf08d5bd9b9689e39cfd82daf7f5822",
+    "lib/types/index.d.ts": "ac00458bc9e9ef0a92ae395c1f3f5fc6ae4c2257fcd3aeab2beccdd8a3215b65",
+    "package.json": "0ddb9c321eb848056c5bc0cbfc70952cf7d9ef57e0522b775cf568931ea0e3fc",
+    "src/index.ts": "d913ed68b9dd77a4c7308510bfc9b87a810d34c1793225337a9fcfaded00e2bb"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-util-ripgrep",
+  "version": "0.2.2-rc.5"
+}

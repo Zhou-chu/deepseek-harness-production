@@ -1,0 +1,29 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "db5d19b05135ef124bff21f0e3fd3b9648668fdd05225d6b6e62f5609aa33906",
+    "README.md": "a9d5b6640ed79e9a901366756a2b4ca11664d2db79600bf3d5ad34fd36657e3b",
+    "README.zh.md": "9590d760501ec5429763f7199311251524d238166bd69ee1cd89b6402a3e9c42",
+    "lib/index.js": "1289574c24ecfa5b134e2750d578c00ae59654de7d00133e117c4cc34095f3a3",
+    "lib/types/backend.d.ts": "d07f97b2a2e6ff5127e5f8d2b2e524befdd9e3e93e5664faa84262c616081872",
+    "lib/types/error.d.ts": "7dc2baddf4f5f03af2cc4ab66a7c8f12bf2690e2c3968832061594ea5f15aeff",
+    "lib/types/index.d.ts": "c15111d5f10e8008413344143663f4a50b2d9f9c8cc928f4a9c0c03f4b9879d7",
+    "lib/types/registry.d.ts": "0bdc63f1aea1b3b6896c128cad15a6497c69a73f7d36bdb3233fdbe9b7458665",
+    "locale/de.json": "ab88e3f7c8eae82d24ce9a746bbc910b26fd8f2897dea0b73fc504cda348935e",
+    "locale/en.json": "2b20cd8778501ad6ac1885e985ac1d105be06512327c6857b8e221f6269ba65f",
+    "locale/es.json": "5504f5efb12f0a43448277f9c3066467bdf05e9de07b38361c232aee2cbcc642",
+    "locale/fr.json": "0c05bf65fcbae4353046f97286c680779264ae33aeb05a80dd02f7cb3bd0e04e",
+    "locale/ja.json": "a19bbb41ee03722d7404db6b3b14cd2ebc23e189576e411adfe3ac9a5c17a6d9",
+    "locale/pt.json": "ea624aa10d3673116487161640f15139ce6edcac2cc2013abca07ed5a4ccfa40",
+    "locale/ru.json": "05246b547572f946c8e3edeb26ebba0302cc904119b5a228c50478b3fe75933a",
+    "locale/zh.json": "d941262393c994750446797dc82325e1a785245517b742eff4788e30863119f2",
+    "package.json": "53cdfc1e0a427fb63218d70b94a563ccfa9c93d65b54607e3f21504f57c757da",
+    "src/backend.ts": "481bb98faf36815bd5cf19923909c4754ea9fffc28085c69a5c22c5ddd7acd92",
+    "src/error.ts": "f1c2df2f3b214cb015bfe123785786782f185f39f27450e332ef7f6886e4fb2e",
+    "src/index.ts": "007fd253361aba1f65b0e846a58ebf5f4ae29e5c834ccc3732b1977cc2c78c6b",
+    "src/registry.ts": "c8f5005c8a8b3376743b0bac3f5ec8861df9a68da916b6064ce73246852e7fae"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-storage",
+  "version": "0.2.2-rc.5"
+}

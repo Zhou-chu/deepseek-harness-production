@@ -1,0 +1,30 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "22f26ce1af87faa2803ad102c322f311f7f789e6c278c435a67c5cf25755ed45",
+    "README.md": "5f83153bbd4b329bcf91d97efd560f30df80f6f9967c87e347787dc3dd2644d5",
+    "README.zh.md": "36e8c6dc3153798c58d0f3bd21ab4a4e267e42b030a8c6ae31663c45ee51341b",
+    "lib/index.js": "9d7ccb5238318aae82cbf6ae497f00c2b45e4afa29ed430c7b5c7e7e2cd409e4",
+    "lib/types/index.d.ts": "580add4796ea967c51f79558608ef6472780a393c046e20673751437d41df549",
+    "lib/types/index.js": "b14b9d1972ee55b54d333c95c566d79443dafc71b55f57dde84fdbdf8a99dd51",
+    "lib/types/record.d.ts": "d6284b1e83cfc9e056e6a87cd812b5ec0748603662fd6a104492257eeb6c7ff5",
+    "lib/types/record.js": "5caf8bbecdfb300c6676e83b91e4b0c3602af80c0035d6fa838d4cca93fc41f2",
+    "lib/types/types.d.ts": "d324b6da6edc7f3b4689cf1deea295bed81f78a7def15a034e570bcbe6122c95",
+    "lib/types/types.js": "3ea3815085d68ee2e29e1640929aed3f6c70ccc0dbdb51b4aea99f58937c3c84",
+    "locale/de.json": "46e72ae803c482eb2278e12ae37fc05d34d289371eb17a48238c0f5fd596b353",
+    "locale/en.json": "f31939bc66aa72f27a9ec49c5041ea7c7cb235e2125ad0abba70c41d58bf227d",
+    "locale/es.json": "21210fb9b4ea5c3ad5132200ee7de780d3439df126c480107ee74dc1091c557c",
+    "locale/fr.json": "2bd846da0304337620e4bfa90d9e0fb972fea33198ba4d7c96c2e425c3808720",
+    "locale/ja.json": "9ad0171f3e69a15b8789119598b3ba3312c792b1f4c11d7e9321b72f3eddc574",
+    "locale/pt.json": "8c336cc52d7a199f3f4d1bd199284329dcfcfd2af0932b716d06ba247cd36a52",
+    "locale/ru.json": "90dc5336b684ae3a16d66daba0f56240127fa3a639409bfdd61a16fcea3423f1",
+    "locale/zh.json": "927867622071c1859c43a21c1385bd10b677df74379efb47beb3506c2ea9a9de",
+    "package.json": "6c0ea8bc2a19c89055a86781fe8482b490715c64eac4912fc4105092d90147d0",
+    "src/index.ts": "2657ec35455d78b524f7e040a426baff5bc34ea4946b58bf7552c767b196cbb2",
+    "src/record.ts": "e5db5711841f65e94c6a143bba8d0379960ca4a1ec20e2bb5e0c606fba332e9d",
+    "src/types.ts": "41a4cc284bf1d85a9327663f47d0a077477c09aba5245215485fae2f3c4992aa"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-tool-workflow",
+  "version": "0.2.2-rc.5"
+}

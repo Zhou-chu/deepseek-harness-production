@@ -1,0 +1,54 @@
+{
+  "name": "@linxin666/dsh-witness",
+  "description": "DSH Web GUI 的只读旁路观察员插件：侧边栏「Witness」入口打开一个独立聊天面板，由一个永不写入的只读智能体读取当前会话日志（差分增量同步 + System Context 分层压缩 + 大块内容落盘占位）与项目文件，回答用户关于项目开发现状的问题；/compact 与 /clear 等斜杠命令只作用于 witness 自身上下文，绝不触碰主 agent。",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./invariant": "./lib/invariant.js",
+    "./protocol": "./lib/protocol.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime",
+        "@deepseek-ai/dsh-client-connection"
+      ],
+      "platform": "web"
+    }
+  },
+  "dependencies": {
+    "schemastery": "^3.18.0"
+  },
+  "peerDependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "files": [
+    "lib",
+    "docs",
+    "scripts",
+    "cordis.patch.yml",
+    "README.md",
+    "README.zh.md",
+    "LICENSE"
+  ],
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "file:///D:/code/dsh_witness"
+  },
+  "scripts": {
+    "check": "node --check lib/index.js && node --check lib/client.js",
+    "test": "node --test test/budget.test.mjs test/guard.test.mjs test/protocol.test.mjs test/spill.test.mjs test/session-ingest.test.mjs test/summarizer.test.mjs test/timeline.test.mjs test/tools.test.mjs test/agent-loop.test.mjs test/service.test.mjs"
+  }
+}

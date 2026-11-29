@@ -1,0 +1,11 @@
+.env*
+!.env.example
+.vercel/
+node_modules/
+test-results/
+playwright-report/
+__pycache__/
+*.zip
+*.log
+.local/
+release/

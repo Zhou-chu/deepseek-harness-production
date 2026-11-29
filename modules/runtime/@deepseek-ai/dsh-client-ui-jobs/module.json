@@ -1,0 +1,31 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "826f8321e4d462394065287776f9ff8736e882ccc739a147a8598f269d7b24f9",
+    "README.md": "854e3ff7a2d43eba1a5e8278bd9b3a97eeb1498c9d7dd4850597d25ecf77dd40",
+    "README.zh.md": "b41e35bb989140fd59f61d6b00602a61092eeb50af49b0743649467b147b21b5",
+    "lib/client.js": "d22bd331658d4f0fd850e66570e4403231df07a6d3ebebbea4b456910e366b85",
+    "lib/index.js": "7b580a740d585dfec70771d4632e5d07d051c34c1362710850e0a460138ae829",
+    "lib/types/client/JobListAction.d.ts": "9f9d7ef0bcc4327c6d1b260415c50203573f8437a450007b9cb4187eb845d484",
+    "lib/types/client/index.d.ts": "aa677119cbfb9d9c3efa2e8bcf0042ea637d272491d4cae340dee1739fc830f3",
+    "lib/types/client/locales.d.ts": "96c383cff990887fdf6561c4e35312ee6965d32b4d272bee285008527508729a",
+    "lib/types/index.d.ts": "f7f2def27505f68da8dd479deb92093f40518127b70c923c1bd5c741d7da4dff",
+    "locale/de.json": "1e5f98eb0174ae1ee0985731e15b6e3cb8c677544242176ba8593ab266024d4f",
+    "locale/en.json": "30fef79f896ad63b3d0c3c9f8c68cdb33d281a378f23636da98bf43ecd1e1e01",
+    "locale/es.json": "cc57be2d034f723bc5f4171be84e29662503972964d0ec9f8067a8888ff9d7bc",
+    "locale/fr.json": "5e2f7e7cb214ed96dea3a1e083af87e2032d1f5e1f45d51ade49e09074b86b36",
+    "locale/ja.json": "8ad0f1b3cc5044230acd9d11dde1f4c0be1070a9eb0c7c9f83da67b052bdaceb",
+    "locale/pt.json": "f9eaea98aca055a40e1b8c5abde10dc2fc09199a0a25cb0186221563f2d606e1",
+    "locale/ru.json": "6f6526f97296e7ada515b32c1995287d360fcb7c64230f7f35001621417c1900",
+    "locale/zh.json": "e6888436282432d71e7922fb2ac60b57029c4166422f8e7aa420bce8866d77ef",
+    "package.json": "98f57eb1a4ee75420f2d4ec3792cb9836b5157b51248c6e957d9f5bc4b68315c",
+    "src/client/JobListAction.module.css": "dbe46c33a0867202992844ee2ec63e5b5bf5452d75469c9227d5417d5bdc50b2",
+    "src/client/index.ts": "7e0f1f59c96400a9306a02dc2df55e1885d7938efe503df8b528b7ad02f11c9c",
+    "src/client/locales.ts": "9e04ddcf708ce56c5ca716e380bee3ecd76f8ab7264a3d46b143495b01c04992",
+    "src/css-modules.d.ts": "d4395f8ef04ea16601b9b84979df7de5af4ccfeb7b094c510f1442f3d8d5785a",
+    "src/index.ts": "7d497e3a9f56152ad05ef537e332022039d7fd6d3f608b5f1585393dd1e7d4e4"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-client-ui-jobs",
+  "version": "0.2.2-rc.5"
+}

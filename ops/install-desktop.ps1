@@ -1,0 +1,29 @@
+param([string]$Archive = 'source/home/.native-history/gtep-hot-24cee685')
+
+$ErrorActionPreference = 'Stop'
+$base = 'E:/DeepSeekHarness-3199/operations/github-cd'
+$control = Join-Path $base 'controller'
+$root = Split-Path $PSScriptRoot -Parent
+$python = (Get-Command python.exe -ErrorAction Stop).Source
+$identity = [Security.Principal.WindowsIdentity]::GetCurrent().Name
+if ($Archive -notmatch '^source/home/\.native-history/[a-zA-Z0-9_-]+$') { throw 'Invalid archive path' }
+if (-not (Test-Path -LiteralPath (Join-Path 'E:/DeepSeekHarness-3199' "$Archive/manifest.json"))) { throw 'Missing local archive' }
+New-Item -ItemType Directory -Path "$control/ops", "$control/tests" -Force | Out-Null
+foreach ($name in 'desktop.py','bundle.py','production-probe.mjs','sentry.mjs') {
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot $name) -Destination "$control/ops/$name" -Force
+}
+Copy-Item -LiteralPath "$root/tests/browser.mjs" -Destination "$control/tests/browser.mjs" -Force
+Copy-Item -LiteralPath "$root/package.json", "$root/package-lock.json" -Destination $control -Force
+$tools = @{}
+foreach ($exe in 'gh','node','pwsh') { $tools[$exe] = (Get-Command $exe -ErrorAction Stop).Source }
+@{gtepArchive=$Archive;tools=$tools} | ConvertTo-Json -Depth 3 | Set-Content -LiteralPath "$base/desktop.json" -Encoding utf8
+& npm.cmd ci --prefix $control --ignore-scripts --no-audit --no-fund
+if ($LASTEXITCODE -ne 0) { throw 'Installing desktop controller dependencies failed' }
+$action = New-ScheduledTaskAction -Execute $python -Argument "`"$control/ops/desktop.py`"" -WorkingDirectory $control
+$trigger = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(1) -RepetitionInterval (New-TimeSpan -Minutes 5)
+$principal = New-ScheduledTaskPrincipal -UserId $identity -LogonType Interactive -RunLevel Limited
+$settings = New-ScheduledTaskSettingsSet -Hidden -MultipleInstances IgnoreNew -StartWhenAvailable -ExecutionTimeLimit (New-TimeSpan -Minutes 30)
+Register-ScheduledTask -TaskName 'DSH GitHub CD' -Action $action -Trigger $trigger -Principal $principal -Settings $settings `
+    -Description 'Deploy tested main artifacts from the private Harness repository' -Force | Out-Null
+Start-ScheduledTask -TaskName 'DSH GitHub CD'
+Get-ScheduledTask -TaskName 'DSH GitHub CD' | Select-Object TaskName,State

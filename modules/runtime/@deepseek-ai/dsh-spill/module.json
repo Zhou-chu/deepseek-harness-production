@@ -1,0 +1,17 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "9a2c08f1c0f5a8c76c72713d1f48b66f1996da0afac1b646deb66c29a43f93e3",
+    "README.md": "5d06899b841a02879983f0b7af15a87419b017947edff56bcb648fd43d67e130",
+    "README.zh.md": "e38a7cbadbcbef75713ac213949290dc54762a1a2227a1da028b8d5b16cc2fe6",
+    "lib/index.js": "1da23a67c3cebb3ad16e89897e4562868367828ed4723de2a2fc4b15fcb07e0f",
+    "lib/types/index.d.ts": "eba26537904c2d9994335c5f103aff04df0f853e5c6536727ab570c0baaa07a9",
+    "lib/types/types.d.ts": "30d6741f5a071e423347153f65c8c9f02600d801459723739a43e23377983532",
+    "package.json": "804c18adcf8d905394df7ca3a0939cecb5c24f5f1c6dd78d3147c4eb5bf8700c",
+    "src/index.ts": "4c3555aae98d69f14cd2d35e1c93c870ea15ba31c22d679a6d18cc881c555d70",
+    "src/types.ts": "4e83450c7dc9736a2e9ea9a0528d09b2e3f7d8c5f380b9d493a0b66ab785b3cb"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-spill",
+  "version": "0.2.2-rc.5"
+}

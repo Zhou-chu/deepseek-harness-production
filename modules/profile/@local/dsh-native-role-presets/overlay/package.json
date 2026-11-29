@@ -1,0 +1,11 @@
+{
+  "name": "@local/dsh-native-role-presets",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Harness native presets for planning, coordination, research and execution.",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

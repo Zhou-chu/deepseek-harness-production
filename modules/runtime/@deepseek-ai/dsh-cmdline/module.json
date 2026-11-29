@@ -1,0 +1,15 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "9997922bb3869438bf76fb4b421ab91d570b875054b0482c8f49015403ea5824",
+    "README.md": "8b07cb0094013ca8fe5dfd82821815634440a9169a489ed6aea77721a956bf99",
+    "README.zh.md": "c0da6d712a95fdfb4544c6a5dfcdc487abf825baf72187833b6c444921f91482",
+    "lib/index.js": "7253190611566485f8b6f836fae6e0f2a7abbc59bb807c42e874844016e6d3a0",
+    "lib/types/index.d.ts": "136135da4d83f55dae0c7de783ef17501eb60e0fd12017f6393cb3fb6048d0c0",
+    "package.json": "74698828594e2fbb6c8bf8fc87f478aa9c69613ecde1a9d49c13ae646b85b59e",
+    "src/index.ts": "943a8d9c5c1531ca8b98d081117a4c3e4c6597b53b00b5d2483a6999beaa23af"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-cmdline",
+  "version": "0.2.2-rc.5"
+}

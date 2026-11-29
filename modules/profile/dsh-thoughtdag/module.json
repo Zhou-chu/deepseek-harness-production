@@ -1,0 +1,109 @@
+{
+  "area": "profile",
+  "files": {
+    "README.md": "4d27a35bd359b445f3ca565576c4b4b4df8479a211fb23f77790ec2f19121b77",
+    "cordis.patch.yml": "41cc052cfee28ea51bb471b0e66cd61d9cef65d7e0b9778bd102d587ae0de3bc",
+    "lib/client.js": "5733c406bf12aef2b87142c0e30e1e14b41db1da77ad5ab37484ef04dabe07dc",
+    "lib/index.js": "3f9e7a3309e1480c83c8b80f88e35d9ad1197cc73b1605b00287327d20274987",
+    "lib/runtime/agents/README.md": "6d590dd91e915f718e1f0c287b95c821ef663b4cbe9a7b3606c35eac504077eb",
+    "lib/runtime/agents/claude.cjs": "339cf6c0c49595ab0dc9af721db4042957be215505a91e8a05aa495241d12401",
+    "lib/runtime/agents/codex.cjs": "d0989f9d71364035eb177f0d275445c56632763cd5f81a1afc2825bc0a6b5285",
+    "lib/runtime/agents/fs-diff.cjs": "b987fd8ca5780b9bf5e454a3ad61304da306c19be45e0b029bb6f39685beafae",
+    "lib/runtime/agents/http.cjs": "27398195d40bda4c282fcc2584a68b31430fd028a2d7b1f1cf2fab52742dac34",
+    "lib/runtime/agents/ops.cjs": "d3897d48ff5c3db8616ba34222a6903e94d3c1247a8301489fbc634ad93cf28f",
+    "lib/runtime/agents/pi-guard.mjs": "9ed969eca9b0f783eafa77b17cfca96ffd7b74cb6a99e087f65480e96e8e86af",
+    "lib/runtime/agents/pi.cjs": "6d568d002bb3279c2c8ba11bc80df91ff9bc59a44e1834ad9a5ec5281f6403eb",
+    "lib/runtime/agents/where.cjs": "0dcd3fe6ac8e494f2aded6d536a393f06a0101fbfe810b5ac9f65221b9ee13bc",
+    "lib/runtime/archive-log-stream.mjs": "3d0e588e6c0addadd311795eef5c8f528d88dea39137a1dd14bdc4e73db5930d",
+    "lib/runtime/backup-write.cjs": "074bf2859ff3c3b450d231bb0cf771e2146f79cbef9370fe6530026191813d5b",
+    "lib/runtime/sessions-fs.cjs": "493abb5dbd93eff03b94602df851d9ae15129d0666dcdd361e8ef262d0288758",
+    "lib/runtime/terminal.cjs": "0496446768c16a246fc59a45b5b785a83f7bde642e865bf7b4b706545b51bba4",
+    "lib/runtime/zstd-frames.cjs": "69ca2cdf4c64384adfe9cbf477e2ac65dcb06221649410cd0856a350b483a06f",
+    "lib/why.mjs": "78fcf2e4fbb07765e3fbc23a309521c4b1e062a9ca37d48ca998d2e654215017",
+    "package.json": "945e061943244a62b262f0c4ff1255f903ab7933486827b14d42c8c1b70173bb"
+  },
+  "overlays": {
+    "README.md": {
+      "sha256": "4d27a35bd359b445f3ca565576c4b4b4df8479a211fb23f77790ec2f19121b77",
+      "sourceSha256": null
+    },
+    "cordis.patch.yml": {
+      "sha256": "41cc052cfee28ea51bb471b0e66cd61d9cef65d7e0b9778bd102d587ae0de3bc",
+      "sourceSha256": null
+    },
+    "lib/client.js": {
+      "sha256": "5733c406bf12aef2b87142c0e30e1e14b41db1da77ad5ab37484ef04dabe07dc",
+      "sourceSha256": null
+    },
+    "lib/index.js": {
+      "sha256": "3f9e7a3309e1480c83c8b80f88e35d9ad1197cc73b1605b00287327d20274987",
+      "sourceSha256": null
+    },
+    "lib/runtime/agents/README.md": {
+      "sha256": "6d590dd91e915f718e1f0c287b95c821ef663b4cbe9a7b3606c35eac504077eb",
+      "sourceSha256": null
+    },
+    "lib/runtime/agents/claude.cjs": {
+      "sha256": "339cf6c0c49595ab0dc9af721db4042957be215505a91e8a05aa495241d12401",
+      "sourceSha256": null
+    },
+    "lib/runtime/agents/codex.cjs": {
+      "sha256": "d0989f9d71364035eb177f0d275445c56632763cd5f81a1afc2825bc0a6b5285",
+      "sourceSha256": null
+    },
+    "lib/runtime/agents/fs-diff.cjs": {
+      "sha256": "b987fd8ca5780b9bf5e454a3ad61304da306c19be45e0b029bb6f39685beafae",
+      "sourceSha256": null
+    },
+    "lib/runtime/agents/http.cjs": {
+      "sha256": "27398195d40bda4c282fcc2584a68b31430fd028a2d7b1f1cf2fab52742dac34",
+      "sourceSha256": null
+    },
+    "lib/runtime/agents/ops.cjs": {
+      "sha256": "d3897d48ff5c3db8616ba34222a6903e94d3c1247a8301489fbc634ad93cf28f",
+      "sourceSha256": null
+    },
+    "lib/runtime/agents/pi-guard.mjs": {
+      "sha256": "9ed969eca9b0f783eafa77b17cfca96ffd7b74cb6a99e087f65480e96e8e86af",
+      "sourceSha256": null
+    },
+    "lib/runtime/agents/pi.cjs": {
+      "sha256": "6d568d002bb3279c2c8ba11bc80df91ff9bc59a44e1834ad9a5ec5281f6403eb",
+      "sourceSha256": null
+    },
+    "lib/runtime/agents/where.cjs": {
+      "sha256": "0dcd3fe6ac8e494f2aded6d536a393f06a0101fbfe810b5ac9f65221b9ee13bc",
+      "sourceSha256": null
+    },
+    "lib/runtime/archive-log-stream.mjs": {
+      "sha256": "3d0e588e6c0addadd311795eef5c8f528d88dea39137a1dd14bdc4e73db5930d",
+      "sourceSha256": null
+    },
+    "lib/runtime/backup-write.cjs": {
+      "sha256": "074bf2859ff3c3b450d231bb0cf771e2146f79cbef9370fe6530026191813d5b",
+      "sourceSha256": null
+    },
+    "lib/runtime/sessions-fs.cjs": {
+      "sha256": "493abb5dbd93eff03b94602df851d9ae15129d0666dcdd361e8ef262d0288758",
+      "sourceSha256": null
+    },
+    "lib/runtime/terminal.cjs": {
+      "sha256": "0496446768c16a246fc59a45b5b785a83f7bde642e865bf7b4b706545b51bba4",
+      "sourceSha256": null
+    },
+    "lib/runtime/zstd-frames.cjs": {
+      "sha256": "69ca2cdf4c64384adfe9cbf477e2ac65dcb06221649410cd0856a350b483a06f",
+      "sourceSha256": null
+    },
+    "lib/why.mjs": {
+      "sha256": "78fcf2e4fbb07765e3fbc23a309521c4b1e062a9ca37d48ca998d2e654215017",
+      "sourceSha256": null
+    },
+    "package.json": {
+      "sha256": "945e061943244a62b262f0c4ff1255f903ab7933486827b14d42c8c1b70173bb",
+      "sourceSha256": null
+    }
+  },
+  "package": "dsh-thoughtdag",
+  "version": "0.5.28"
+}

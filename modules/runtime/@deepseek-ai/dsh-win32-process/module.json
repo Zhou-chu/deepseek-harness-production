@@ -1,0 +1,27 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "7f444a9190b3ba05f5b4007cae6d14c06564c6c5f308e45bc19409e7d1766378",
+    "README.md": "8861bf336f7caf887cacd555cd681ba668bbae3bb29e262be174cf3722573ad4",
+    "README.zh.md": "e54a6df68f88f743fc13e93b4897aa2b20f57390283d1e4a47380aa9f8052438",
+    "lib/index.js": "1073f39ebed3abaaec44f1f708de19b87dc4d739d14ac7bd4cd9be895edfd98b",
+    "lib/types/abi.d.ts": "c7ced31b1890cd3b9e33465e3c22ba1e55ee673ed2cdd894220c3e160931fd86",
+    "lib/types/control-stdio.d.ts": "48414c6bc13d74f969e96d851a248ab13f45cf8cda2379dabc82a2c2437b7344",
+    "lib/types/errors.d.ts": "18fc76678e396f9a45b0d94a4fcf61f8789e683462f94e5253a806a425f9cf36",
+    "lib/types/ffi.d.ts": "97b655f4772634e9a081f17eb35bcbd1c0e0c60dbb633388a59bfd75a730a456",
+    "lib/types/index.d.ts": "d8f59e65d406d13d66b90cbe1c6cf73536b89a43166186890c8ac16fab6d09b8",
+    "lib/types/koffi.d.ts": "e42544841f7ef5a39de8cfa949e468e73af665d27c56f79e9e157bcedf588679",
+    "lib/types/process.d.ts": "61e308e9ca2b8dc572af4a232037eefd5a95c0099886212b788eb24a27e0d811",
+    "package.json": "cf8c57cc4f6bd7f63e3a513ce230e695ce7d9b4eb256966d59010f83e4920ceb",
+    "src/abi.ts": "02983fd084440c864300ab5c5c4c10bbbcf2e2b1575c01dc2589917b68721126",
+    "src/control-stdio.ts": "8870419b7d48e58acef5e18f98cdfcdb4cc462ec549b3ed853d60a04c3a93c37",
+    "src/errors.ts": "e6543e0010f49b36c3595d7cd0a7cb5b105ca76122ee8dcfc7a74fcd0de9cb47",
+    "src/ffi.ts": "988331864f460138336a29f9290b46e4cd6b46ba5042b39b74621bfb3f72f940",
+    "src/index.ts": "ef120e78e18da1f01fe27066d41eda6eca9ec214f2473e866c7e245b94b2d0bd",
+    "src/koffi.ts": "13aa290917b636816e17a2656e01a776014b7ea4990bdf799de74d962ce4fec6",
+    "src/process.ts": "2043f59d97f320f83d731fb2f81ec15c77065d4ff98f305be3a95cebb5e776be"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-win32-process",
+  "version": "0.2.2-rc.5"
+}

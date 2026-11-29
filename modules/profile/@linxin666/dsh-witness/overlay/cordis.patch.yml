@@ -1,0 +1,19 @@
+# dsh-witness bundle patch.
+#
+# What this row does: it inserts the dual-sided plugin into the web profile
+# composition roster, so the Host half (exports ".") runs inside the DSH host
+# process (witness service / HTTP routes / read-only agent), while package.json
+# "dsh.client" makes the browser half (exports "./client") load into the Web GUI
+# from /plugins/<id>/client.js.
+#
+# Standalone install (without the family bundle):
+#   1. In ~/.dsh/profiles/web/package.json add:
+#        "@linxin666/dsh-witness": "file:D:/code/dsh_witness"
+#      then run pnpm install inside the profile directory;
+#   2. Append the insert block below to that profile's cordis.patch.yml
+#      (scripts/install.ps1 does steps 1-2 idempotently);
+#   3. Restart DSH.
+
+- insert:
+    - id: web-ui-witness
+      name: '@linxin666/dsh-witness'

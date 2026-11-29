@@ -1,0 +1,33 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "988fb479c20aa784ca1c5f98e4fa5fbf006d8c87c9a17c1e1e621f9fc62a8aac",
+    "README.md": "9a57cb13805ce4e0e090c43024fad7be3337d530b009f028d53e4b7077fa5cb5",
+    "README.zh.md": "2b033cbb314d13ba7ece6cbf174cce84df772a8b1e596ebe419fedae38332047",
+    "lib/index.js": "d12864e5a5d7a850b93682455cd839a6bcf7648f8bc4f90a96b68d435ba5f2e0",
+    "lib/types/index.d.ts": "cad74e448a8428ec5329b69a794e41b50c27b5b52b06602991670796fe37f971",
+    "lib/types/query-activity.d.ts": "f4019dcda6d427a21178540e0f6dcadba50ea80cf1848af9fb7d5e27b7a15d9b",
+    "lib/types/query-content.d.ts": "b2b1f64224754b8ddee623ed566105de4bb7851943b101428da0b8eef6b16604",
+    "lib/types/query-input.d.ts": "2d7d03172c4e153e384fb11a602a9cc40500193b0f1130b18d88662f7f9bcae2",
+    "lib/types/server.d.ts": "b9b1d66530b0fd794b2c3e538eff701c8551afb29f03e33fc8079f6f56c2e79b",
+    "lib/types/user-questions.d.ts": "888e99206ee390090aa726d4844e64b0c00e3dde8a75f800911769dc5838d2c8",
+    "locale/de.json": "0ea4acc87e2d2972a5e28c2ae5d3bf121a9575c4677e1aee82a3687ec00a6045",
+    "locale/en.json": "3b6b0cf975e0c1aeb0fa05e742f5f16ba240d044d93050b49cb40d55f2d95830",
+    "locale/es.json": "daea066a673c4fb56a792c325f2b5c55c7fcfc5912c8a804c8d2b8b11885fd08",
+    "locale/fr.json": "188f540d9f63b7cab5fb45a08721435f3869f3c01f5c454744c2559b5c37b8ba",
+    "locale/ja.json": "cc438f69da8d43e2fffb65d66a909bf649c68058ce6347227d330cbe63af501f",
+    "locale/pt.json": "5e64d307d8468bf5ed9596a3c9563f09bfa891ea54eae12306dc87a16d236b4b",
+    "locale/ru.json": "fe2782551240ff3694903cb084d7bde6f7340a8d8b930d791cb66e59002268b6",
+    "locale/zh.json": "ed4d4a2aea5ecf6a9038465f1a69bf330eddb1e7049060c3f4b99c495d5cfe90",
+    "package.json": "f8be22353c4382a214fea4d0879b5e428bb31c717c80be15b0bbb6a05638af14",
+    "src/index.ts": "f45d40e53f308b4c79f642079820857f003f1ab375dbf305a3e9f42b1db5a287",
+    "src/query-activity.ts": "916dd4e9012340f01eedcf724013692a09c40ebbbb3a75ac15082f00614ced29",
+    "src/query-content.ts": "b327f66f43210a9e8e99ea6829580f6115591af0cb0d1001a81ade9fd964d446",
+    "src/query-input.ts": "4a4ae8657bdadb5a91f575bd281f294b6d8f43430a360da0b5a8499af9249374",
+    "src/server.ts": "d64bdfc1b76af96645378e02e2a1d1fe8b2416a09e41b37512084c7899472122",
+    "src/user-questions.ts": "f12ea915416c725403230e09bea2e97c3de7328fbe4f561d7001302c7aa2c68a"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-sdk-jsonrpc-server",
+  "version": "0.2.2-rc.5"
+}

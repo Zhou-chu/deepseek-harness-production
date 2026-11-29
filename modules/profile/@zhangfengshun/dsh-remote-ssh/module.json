@@ -1,0 +1,15 @@
+{
+  "area": "profile",
+  "files": {
+    "CHANGELOG.md": "b7c778bb5dcd90e73c15e98de69c6cbbd21c261b5b2e961873bb5bfb2309460b",
+    "README.md": "6c15c217e95c13784f8e2b7013d73beedc20bf0c28504da6bc7d1ccf6d0acdf6",
+    "README_EN.md": "8630e5e4ba3d6043d9e79e321cc82fe5264012ee5fc8b90c5d8b0b36362e0441",
+    "cordis.patch.yml": "63e679202250d612a97d1f4d64cb9350ffbf77a9892d90b2edf4711e6ccf8145",
+    "lib/client.js": "d6efeb58be3725f4006964c718729a0e3c0eff730bf1945bad22986178ee69b9",
+    "lib/index.js": "a7021ca865dc720893d9094f027ec78de63a203329811376a523633a9b890ca4",
+    "package.json": "e3a1c3cb0bca3484ecb3687a5ee7b236db7511f064761e98f37f96355e63af32"
+  },
+  "overlays": {},
+  "package": "@zhangfengshun/dsh-remote-ssh",
+  "version": "2.4.48"
+}

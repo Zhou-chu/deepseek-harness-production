@@ -1,0 +1,33 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "18beea767306193965ccc933f0bd34c883e0152697dab3a4346f862fa1fd05b3",
+    "README.md": "d845ef04c52eaa2cfd9a79ef074ec418924b7af5dc3f361a46731ced50414f19",
+    "README.zh.md": "eafc45d2013c2a96512fd06595eddb71448b77c251964e17e628c215c928b95a",
+    "lib/client.js": "37623ad63925f5dfba45c1d62cfdf0dfe4bda6e9344f6d2eb61f5e860c386c58",
+    "lib/index.js": "bf98a375d42680907401b909d83fc89f85533a9dc1e66683b020628309b5b496",
+    "lib/types/client/WorkflowRunPanel.d.ts": "adfaede93ce8d9b44bfa51650a61d5718d6f0dd3c2f54ef5bc1dd6f6007eb0e3",
+    "lib/types/client/index.d.ts": "aff38d8c425b69a39d8f804d3cb0bccebd4c63151876b71785d2c696c7f9efe6",
+    "lib/types/client/locales.d.ts": "deb9cd0b6622a289fe1c9b56880169ac3ddcde7c19bab966c799cd77bc6776d4",
+    "lib/types/client/workflow-definition.d.ts": "bca1fa408ce020901d285eaa11117edf482cc381a3e7c9e187dc26fd6d128de9",
+    "lib/types/index.d.ts": "1a1127da36a3eb9fa98f1285a4e6c11488317d63d686802d0a20783f94eee40a",
+    "locale/de.json": "c19dfe2cca524213d9e2effb0946d76322ab57167228abc3db834d0d6c46cda7",
+    "locale/en.json": "54e47de6efeb5c9c18150a5a451bca9d0978565bdd2b2ed740d6b1da2805e37f",
+    "locale/es.json": "67522c0ce06f6c1d2112a65124c5577a4f4d67bd64ef31ff8a016b8e80d4c882",
+    "locale/fr.json": "ac42229f82a581dd5cc9c7859bf68329cf5415aecb586191b3926a302520d27b",
+    "locale/ja.json": "ce4d84187fca425d50090b14d2a126473a81a96489ab8fae2dda67a1b4e31dcc",
+    "locale/pt.json": "cbff884ef8806c92c3153d377ba3ba2a6f1f47688c89e460246caf6a51dc9dd8",
+    "locale/ru.json": "496f91a39d89992411507675da075ea55eeaf2c1fa83ec523d1f8a05bff62d8b",
+    "locale/zh.json": "041ce995b60f6947e71b06ab137161eb0de13a62500c822f25bdc8ecf8f8e11d",
+    "package.json": "971a2917beeb28bd670ea1ac8467da5aa7a755c7119bcb075b69716afdb16546",
+    "src/client/WorkflowRunPanel.module.css": "fa04126bf3cd35ed9ba3bc24d8255dc9e602dbd586647ce53753d0542ef67316",
+    "src/client/index.ts": "223ddbae7d0b439cffa363ac46d45be10f56bc9043382c3e4ba2b984f7e2255c",
+    "src/client/locales.ts": "1ff393e5fa186dacce3ccea869207a7609d5c57fc20b16265429c26f788fdf61",
+    "src/client/workflow-definition.ts": "9377c9588c29d4b0e2b8245efe327a84f27bb8de6e414333892988c3edc5d57a",
+    "src/css-modules.d.ts": "e28410d74a0d763364c04fa690c2ca2202ad3019c74f8f5205e8dc6cba69c02f",
+    "src/index.ts": "62d739a66fd35f8d24589253d9f180c64374b3e19b6c59944df791aa515fe8d0"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-client-ui-workflow-run",
+  "version": "0.2.2-rc.5"
+}

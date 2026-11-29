@@ -1,0 +1,15 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "e29c2709a648ecb100387468e3512c5f2a71145ef5bb7d529d7e28390beabb46",
+    "README.md": "478635adb120677f84ca890fb646afdd98847fb1035858993646aa8e38265927",
+    "README.zh.md": "29170c30f79440d01de10e1a97e6cfaf0fd9188ba139c891c808e655c0efe41e",
+    "lib/index.js": "872d7c1e6e9b267775199bdd3632870f82780d0a5ba047febc93fde94fde53f7",
+    "lib/types/index.d.ts": "d02c3c156895c34eeb208367b37dab7bbe867983859c24a7c13c4328b0ec1441",
+    "package.json": "0326bc7a7441fb5a6df53f6934d88d4980925bd6ce1675cdc514130438f4bc27",
+    "src/index.ts": "dfcdf7ab738f1cc9c5fcbc583dd4b96c5f299f4c707e1a47ffdeb7fcbe18ad2e"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-atomic-write",
+  "version": "0.2.2-rc.5"
+}

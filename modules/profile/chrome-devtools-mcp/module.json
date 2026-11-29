@@ -1,0 +1,24 @@
+{
+  "area": "profile",
+  "files": {
+    "README.md": "c419e4a59a6ca70691848cd7c11b1a1e72d03765f34bce093e99e9dc6e42a8e9",
+    "package.json": "5161df0a69a3084e634810f03f72bda02c67b8631cffcb19fd4896d7834e7f31",
+    "skills/a11y-debugging/SKILL.md": "e6e1620e4c1d54bef04c3de1bdabb327602b62b7b3db703557865eac84b871b1",
+    "skills/a11y-debugging/references/a11y-snippets.md": "93a02d8889738300461b63da77c1647d4d0156fd9b75107574fbed0a931c20ab",
+    "skills/chrome-devtools-cli/SKILL.md": "3544faec2e9d27ffd4e1f134d7b77e823c913ceae7cdf4e26f7f8418dd27d80f",
+    "skills/chrome-devtools-cli/references/installation.md": "e1517c49bfd8f22117fcd2cfb2193e082d0e8d0f96d0675619c346f48a1b6e32",
+    "skills/chrome-devtools/SKILL.md": "d5f7a3272f1f233397aa6340e9f61b63a973970b78ae1563c80bc60dd5668756",
+    "skills/cookie-debugging/SKILL.md": "f0f0daa1d75def39492c7430ccd5d98e7ff54ba370f3677147dd3b93b0712e05",
+    "skills/debug-optimize-lcp/SKILL.md": "d6486b728d7c891ed67280d05880dc396499242b02f3041d9e62c8e83c1ba5f3",
+    "skills/debug-optimize-lcp/references/elements-and-size.md": "a99e9e5f93ad2e5b5b65e84abd2bb220e0560be66cc87059361f1d5f7ef2aed7",
+    "skills/debug-optimize-lcp/references/lcp-breakdown.md": "c63bb071fa465c41464446100f4afc069118eab9092cbec0b284dd452404a947",
+    "skills/debug-optimize-lcp/references/lcp-snippets.md": "b54d0c26e9df7eea1e58cc118bbbe1ef2037d097a146603ef31c17fe47a6b8b8",
+    "skills/debug-optimize-lcp/references/optimization-strategies.md": "786691daf6216f1aacb0e2bafdc08ef8450067a392ab26814337ac9837c048c1",
+    "skills/memory-leak-debugging/SKILL.md": "895127ac55a3f2c4e0ca9be496e84165eee6408637c2bcc5516d69170a8de80e",
+    "skills/memory-leak-debugging/references/common-leaks.md": "2d41e075d8d22e69bc420a9eb4bc180eb2466669ffd0939c201723d80b2673a1",
+    "skills/troubleshooting/SKILL.md": "80357d865f9604c12403b9754c1a513d4ee8afcfda84423c7a0e62a246c472f7"
+  },
+  "overlays": {},
+  "package": "chrome-devtools-mcp",
+  "version": "1.13.0"
+}

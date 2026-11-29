@@ -1,0 +1,33 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "a1dbd7d635b613381e3a687d765e0e69eccf7d0fa0d964f25555d1b60017d05d",
+    "README.md": "57247039caf11c393d8c9851e2e88d6b6f28c7fc72639bb1a8cbce04cea5f705",
+    "README.zh.md": "e8fc48efc1d56fac2a2739c4b44b7f508c40a4f2d9927eac3408ee996b91cae8",
+    "lib/index.js": "a9f01a42bf804dda6b07cb915e7dfd9b45204a4d0cba5dd4a9b1d703a5aac3ef",
+    "lib/types/index.d.ts": "47164df729149dd8e63fe23c1f6d54a17c77b02c5c2b84bd173ce4a613e3d9bb",
+    "lib/types/input.d.ts": "6bf2b51cba72ee047812a5ca98801968af9788e52ab5bbb2cb924285de2c9f87",
+    "lib/types/operations.d.ts": "55d859d008f8eb93a1f35823d5a7de848ea7cc4cb317c44f24153c6bf68bf6fe",
+    "lib/types/presentation.d.ts": "7e9458002a54080a25ba06d0385d25a59653b233c7390687245c57f0316ebf9b",
+    "lib/types/service-boundary.d.ts": "5e0b50dde278317a4999c60f098f7f267fb11ab5853f870794b51364896c92e3",
+    "lib/types/workspace-access.d.ts": "ad397a171a54bf749c192e998064bfaa4bb9ab378fd93fb3ab5482b09286bf22",
+    "locale/de.json": "5e6f615b1fa0484ccad723d6dba006b502a0bf9b2b9c219a197fe124190b3263",
+    "locale/en.json": "58fbaf5ff05c664c05cd235e58cf5c95d80170574e4715b66f9be52b1038deb7",
+    "locale/es.json": "d39f2f6e350d838c63e2f162fe7b5580cb9a1923e963ba351434c3cdc3870d78",
+    "locale/fr.json": "7da8e3e358afa5b01cf5aaafcdb62d4be4296a6fbaff12c900c360fb6736a3f5",
+    "locale/ja.json": "7fa541e47d1c06771bc64d4f0e17f915d8051bed8bffeeffdf82307d592cbf7a",
+    "locale/pt.json": "87e29e4fc4f817a18393d2cffc1addb9b5d46c0b37a2037054b8164bd2d7b18d",
+    "locale/ru.json": "25752d206af9f0ff1bfc0f2258a65c2a1a5e6373a63b16c269f5ee62137c5095",
+    "locale/zh.json": "94f9dbf260200c16fc98aad5337335fc2da530cf6081b1e1bd1d5d17bf20dbab",
+    "package.json": "75f2ba925ce075d8be2c5c38d10be54f4eac0f53aa6f5e97612699d53a46c803",
+    "src/index.ts": "84a4fc31325ba19b74d368c6c8160788e3e2294458b882ed2172905305337632",
+    "src/input.ts": "d27d365537360ec82402b91d24092d715906ffae74fb9ca947dfa35d58a5cb3f",
+    "src/operations.ts": "5ed4f520841b0ebd0f55c0c8cdfe990ddbb8e8245eb729ca2739ab900c7c194a",
+    "src/presentation.ts": "f05f5fa18507d03cab12ea1c689e4f72fb448e1dab21245f0074a289520bf462",
+    "src/service-boundary.ts": "f67e74bdf163d79ec399c8f63865e9180346623ba970c60ea0d2cea76b20bd99",
+    "src/workspace-access.ts": "3cd7875933cf0ee5d24327e681ed8468b5630c6314de97f9f501b3514b7d88ef"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-tool-session-query",
+  "version": "0.2.2-rc.5"
+}

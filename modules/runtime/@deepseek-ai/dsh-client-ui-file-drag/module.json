@@ -1,0 +1,31 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "7749a0b6feae3a5e3666619b362141c6c6a6d52757cf21959bb5bcafafd924f7",
+    "README.md": "10b47e84be574579b7a126bbefb1e4fa885cb3a01fc0bfb2147eb99588b7a94e",
+    "README.zh.md": "5af6baf715e9c04faa29348cf5ff74d402a3cc32c6874658bbb0be66adaf408e",
+    "lib/client.js": "3af3763f4785ad7912a5c90e1747b05bccff1081b9aa79258669dc099e186665",
+    "lib/index.js": "3e15bc46a82456d847705e5cf95735e4ee1b925673503dd5d35d815de151a66c",
+    "lib/types/client/feedback.d.ts": "cb4170c0a2642c10b3bf40b12c4a3857643855adf4b9f16e1c0c21916acc9ed5",
+    "lib/types/client/index.d.ts": "4e7549e8c5bb2b1ef7b27293c80355d9dd9b8a5b07b2dc89e59c77c22806fb14",
+    "lib/types/client/locales.d.ts": "72ed35245126582ee5ebbb0fbbb34c39cd211e9b7313de7b43308e1917c64239",
+    "lib/types/client/transfers.d.ts": "4cf314ca6f86efb8645bdb886c2481cc1d0bcc9505ace13a314bd1cafa9a64d0",
+    "lib/types/index.d.ts": "9f757b9931fb537aa355b1e21596784e30f7b823102b05e91c1c4f0c70870725",
+    "locale/de.json": "88943739f49d663fa7fcf864d8846b5d636fbeaf48f7bfae5b8c2ba8eb9c83bd",
+    "locale/en.json": "bf6612207958b15c1ecc853154d3245b61b86d9a6185a63c9310808c3c362ad7",
+    "locale/es.json": "35f84f171753e359741efb53e1c8a90dea473bc5d6687ebc7fdc4bd277241d8a",
+    "locale/fr.json": "cabff9dcb914d698c6a12d6af5b00ed821538d07fb6d024e4c96705f0ca39e98",
+    "locale/ja.json": "032a62fd6b82de877564d703199e95677cd8760fcd4c79f6a577859ea3a2cd6a",
+    "locale/pt.json": "fc8da8fa57fd79857d93f8bdfce1ae7308cf3d730ba9dc83fe0faa3fcaec9468",
+    "locale/ru.json": "df8c77dc9119bf480ed0384a4cf25f8da142fc48a566cf680e0a318a021f919e",
+    "locale/zh.json": "9c213b4cab2979e9cb398834300de822ddd74610649d7bfce6a6be9fc0eb2589",
+    "package.json": "247682e5b6d04d9a28e31565a7da67567cdc7c484618dadaeb5b932d6a031327",
+    "src/client/index.ts": "30a7ee24ecc81ccc9c48c1a11d2a7277164c1af632095e2342a5136ad1a7f3a5",
+    "src/client/locales.ts": "b0a48a82de7b1dbdfb5ef23d7ca41883a3aa063d36c55136ddeb18d0fe4cfc24",
+    "src/client/transfers.ts": "405a2e292d507c1ac73b704bbbf24164c5cd29dc3e6fb4aeca6c470255d5e0e2",
+    "src/index.ts": "7f3e8d172930a5e4006daecfdce25b217b8a1ecf8b4c32ff694eeb14b04a9300"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-client-ui-file-drag",
+  "version": "0.2.2-rc.5"
+}

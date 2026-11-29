@@ -1,0 +1,15 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "90f1aa322c7f9d610fc7163e77ec29d11eae8f8b30e8a7d6190ae5d2859279fd",
+    "README.md": "6f4a62dd6171009b1c50f26c5ed33e78be614f396539327e63d636c53bb01f62",
+    "README.zh.md": "ad887afd9cee122476d5f36eb121c8034925d14aa3d8bce371b02edad60e3615",
+    "lib/index.js": "640b26c8e5a1156c6c8e8749a22f805c9c0e34444778eb4ee9529be3e88ec862",
+    "lib/types/index.d.ts": "1a4e1ab1d9d6b1af76a3677cd308b10f5550b6b2709e3bbc6cb91ad0c3a477cf",
+    "package.json": "20bb0f35294ec39876e6cad2534f93105bfec96a96ec59ba8f8dec8a289e4e7d",
+    "src/index.ts": "6d314b677a163808a732c53fc509eebea1f8b8cc34b67031644dcfa4a97e28f0"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-util-crypto",
+  "version": "0.2.2-rc.5"
+}

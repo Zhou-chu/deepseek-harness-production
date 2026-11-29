@@ -1,0 +1,210 @@
+diff --git a/lib/index.js b/lib/index.js
+index 479993a81addc234b44be10a1380827f579444f2..00d602b9a4e372efc19ca0b95b331eb571237c80 100644
+--- a/lib/index.js
++++ b/lib/index.js
+@@ -1594,59 +1594,25 @@ function unwrapVolatiles(value) {
+ 	}
+ 	return value;
+ }
+-function isPlainObject(value) {
+-	return typeof value === "object" && value !== null && !Array.isArray(value);
+-}
+-function deepMerge(base, patch) {
+-	if (!isPlainObject(base) || !isPlainObject(patch)) return patch !== void 0 ? patch : base;
+-	const result = { ...base };
+-	for (const [key, value] of Object.entries(patch)) {
+-		if (value === void 0) continue;
+-		result[key] = isPlainObject(value) && isPlainObject(result[key]) ? deepMerge(result[key], value) : value;
+-	}
+-	return result;
+-}
+-/**
+-* Read a foreign settings namespace's resolved value (the llm adapter
+-* profiles, the agent default model). Resolves across pre-0.1.7 settings.get(),
+-* 0.1.7 SettingsForms.describe(), live loader entries, and configEditor.
+-* Unregistered namespaces read as undefined; nothing here throws into the poll loop.
+-*/
++/** Read one live provider configuration without rebuilding the settings document. */
+ function readNamespace(ctx, ns) {
+ 	try {
+ 		const settings = service(ctx, "settings");
+-		if (settings !== void 0) {
+-			if (typeof settings.get === "function") {
+-				const value = settings.get(ns);
+-				if (value !== void 0) return unwrapVolatiles(value);
+-			}
+-			if (typeof settings.describe === "function") {
+-				const descriptors = settings.describe({ redactSecrets: false });
+-				if (Array.isArray(descriptors)) {
+-					const match = descriptors.find((d) => d.ns === ns || ns === "llm-pi-ai" && (d.ns === "llm" || isPlainObject(d.value?.providers)) || ns === "llm-deepseek" && (d.ns === "llm-deepseek" || d.ns === "llm-deepseek-api-key"));
+-					if (match !== void 0 && match.value !== void 0) return unwrapVolatiles(match.value);
+-				}
+-			}
++		if (typeof settings?.get === "function") {
++			const value = settings.get(ns);
++			if (value !== void 0) return unwrapVolatiles(value);
+ 		}
+ 		const loader = ctx.root?.loader ?? ctx.loader;
+-		if (loader !== void 0 && typeof loader.entries === "function") for (const entry of loader.entries()) {
+-			const id = entry.options?.id;
+-			const name = entry.options?.name;
+-			if (id === ns || name === `@deepseek-ai/dsh-${ns}` || name?.endsWith(`/${ns}`) || ns === "llm-pi-ai" && (id === "llm" || name === "@deepseek-ai/dsh-llm-pi-ai") || ns === "llm-deepseek" && (id === "llm-deepseek-api-key" || name === "@deepseek-ai/dsh-llm-deepseek-api-key")) {
+-				if (entry.fiber?.config !== void 0) return unwrapVolatiles(entry.fiber.config);
+-			}
+-		}
+-		const editor = service(ctx, "configEditor");
+-		if (editor !== void 0 && typeof editor.configuration === "function") {
+-			const match = editor.configuration().find((r) => {
+-				const id = r.entry.options.id;
+-				const name = r.entry.options.name;
+-				return id === ns || name === `@deepseek-ai/dsh-${ns}` || name?.endsWith(`/${ns}`) || ns === "llm-pi-ai" && (id === "llm" || name === "@deepseek-ai/dsh-llm-pi-ai") || ns === "llm-deepseek" && (id === "llm-deepseek-api-key" || name === "@deepseek-ai/dsh-llm-deepseek-api-key");
+-			});
+-			if (match !== void 0) {
+-				if (match.entry.fiber?.config !== void 0) return unwrapVolatiles(match.entry.fiber.config);
+-				return unwrapVolatiles(deepMerge(match.inherited, match.override));
+-			}
++		if (typeof loader?.entries !== "function") return;
++		for (const entry of loader.entries()) {
++			const { id, name } = entry.options;
++			const matches = id === ns || name === `@deepseek-ai/dsh-${ns}` || name?.endsWith(`/${ns}`)
++				|| (ns === "llm-pi-ai" && id === "llm")
++				|| (ns === "llm-deepseek" && (id === "llm-deepseek-api-key" || name === "@deepseek-ai/dsh-llm-deepseek-api-key"));
++			const fiber = entry.fiber;
++			if (!matches || fiber === void 0 || (fiber.state !== void 0 && fiber.state !== 2)) continue;
++			const value = fiber.effectiveConfig ?? fiber.config;
++			if (value !== void 0) return unwrapVolatiles(value);
+ 		}
+ 	} catch {
+ 		return;
+diff --git a/src/host/usage-service.ts b/src/host/usage-service.ts
+index 300a39333f6770b4097475af38af2654c2d62d73..69252ca16ec2e57ce0d8983449641a761469ed71 100644
+--- a/src/host/usage-service.ts
++++ b/src/host/usage-service.ts
+@@ -181,106 +181,30 @@ function unwrapVolatiles(value: unknown): unknown {
+   return value
+ }
+ 
+-function isPlainObject(value: unknown): value is Record<string, unknown> {
+-  return typeof value === 'object' && value !== null && !Array.isArray(value)
+-}
+-
+-function deepMerge(base: unknown, patch: unknown): unknown {
+-  if (!isPlainObject(base) || !isPlainObject(patch)) return patch !== undefined ? patch : base
+-  const result: Record<string, unknown> = { ...base }
+-  for (const [key, value] of Object.entries(patch)) {
+-    if (value === undefined) continue
+-    result[key] = isPlainObject(value) && isPlainObject(result[key]) ? deepMerge(result[key], value) : value
+-  }
+-  return result
+-}
+-
+-/**
+- * Read a foreign settings namespace's resolved value (the llm adapter
+- * profiles, the agent default model). Resolves across pre-0.1.7 settings.get(),
+- * 0.1.7 SettingsForms.describe(), live loader entries, and configEditor.
+- * Unregistered namespaces read as undefined; nothing here throws into the poll loop.
+- */
++/** Read one live provider configuration without rebuilding the settings document. */
+ function readNamespace(ctx: Context, ns: string): unknown {
++  type ConfigLoader = { entries(): Iterable<{
++    options: { id: string; name?: string }
++    fiber?: { state?: number; config?: unknown; effectiveConfig?: unknown }
++  }> }
+   try {
+-    // 1. Try legacy settings.get(ns) or 0.1.7 settings.describe()
+-    const settings = service<{
+-      get?(ns: unknown): unknown
+-      describe?(options?: unknown): Array<{ ns: string; value: unknown }>
+-    }>(ctx, 'settings')
+-    if (settings !== undefined) {
+-      if (typeof settings.get === 'function') {
+-        const value = settings.get(ns)
+-        if (value !== undefined) return unwrapVolatiles(value)
+-      }
+-      if (typeof settings.describe === 'function') {
+-        const descriptors = settings.describe({ redactSecrets: false })
+-        if (Array.isArray(descriptors)) {
+-          const match = descriptors.find((d) =>
+-            d.ns === ns
+-            || (ns === 'llm-pi-ai' && (d.ns === 'llm' || isPlainObject((d.value as { providers?: unknown })?.providers)))
+-            || (ns === 'llm-deepseek' && (d.ns === 'llm-deepseek' || d.ns === 'llm-deepseek-api-key'))
+-          )
+-          if (match !== undefined && match.value !== undefined) {
+-            return unwrapVolatiles(match.value)
+-          }
+-        }
+-      }
+-    }
+-
+-    // 2. Try ctx.root.loader or ctx.loader entries
+-    const loader = (ctx as unknown as {
+-      root?: { loader?: { entries(): Iterable<{ options: { id: string; name?: string }; fiber?: { config?: unknown } }> } }
+-      loader?: { entries(): Iterable<{ options: { id: string; name?: string }; fiber?: { config?: unknown } }> }
+-    }).root?.loader
+-      ?? (ctx as unknown as {
+-        loader?: { entries(): Iterable<{ options: { id: string; name?: string }; fiber?: { config?: unknown } }> }
+-      }).loader
+-    if (loader !== undefined && typeof loader.entries === 'function') {
+-      for (const entry of loader.entries()) {
+-        const id = entry.options?.id
+-        const name = entry.options?.name
+-        if (
+-          id === ns
+-          || name === `@deepseek-ai/dsh-${ns}`
+-          || name?.endsWith(`/${ns}`)
+-          || (ns === 'llm-pi-ai' && (id === 'llm' || name === '@deepseek-ai/dsh-llm-pi-ai'))
+-          || (ns === 'llm-deepseek' && (id === 'llm-deepseek-api-key' || name === '@deepseek-ai/dsh-llm-deepseek-api-key'))
+-        ) {
+-          if (entry.fiber?.config !== undefined) {
+-            return unwrapVolatiles(entry.fiber.config)
+-          }
+-        }
+-      }
++    const settings = service<{ get?(ns: string): unknown }>(ctx, 'settings')
++    if (typeof settings?.get === 'function') {
++      const value = settings.get(ns)
++      if (value !== undefined) return unwrapVolatiles(value)
+     }
+-
+-    // 3. Try configEditor service
+-    const editor = service<{
+-      configuration?(): Array<{
+-        entry: { options: { id: string; name?: string }; fiber?: { config?: unknown } }
+-        inherited: Record<string, unknown>
+-        override: Record<string, unknown>
+-      }>
+-    }>(ctx, 'configEditor')
+-    if (editor !== undefined && typeof editor.configuration === 'function') {
+-      const rows = editor.configuration()
+-      const match = rows.find((r) => {
+-        const id = r.entry.options.id
+-        const name = r.entry.options.name
+-        return (
+-          id === ns
+-          || name === `@deepseek-ai/dsh-${ns}`
+-          || name?.endsWith(`/${ns}`)
+-          || (ns === 'llm-pi-ai' && (id === 'llm' || name === '@deepseek-ai/dsh-llm-pi-ai'))
+-          || (ns === 'llm-deepseek' && (id === 'llm-deepseek-api-key' || name === '@deepseek-ai/dsh-llm-deepseek-api-key'))
+-        )
+-      })
+-      if (match !== undefined) {
+-        if (match.entry.fiber?.config !== undefined) {
+-          return unwrapVolatiles(match.entry.fiber.config)
+-        }
+-        return unwrapVolatiles(deepMerge(match.inherited, match.override))
+-      }
++    const host = ctx as unknown as { root?: { loader?: ConfigLoader }; loader?: ConfigLoader }
++    const loader = host.root?.loader ?? host.loader
++    if (typeof loader?.entries !== 'function') return undefined
++    for (const entry of loader.entries()) {
++      const { id, name } = entry.options
++      const matches = id === ns || name === `@deepseek-ai/dsh-${ns}` || name?.endsWith(`/${ns}`)
++        || (ns === 'llm-pi-ai' && id === 'llm')
++        || (ns === 'llm-deepseek' && (id === 'llm-deepseek-api-key' || name === '@deepseek-ai/dsh-llm-deepseek-api-key'))
++      const fiber = entry.fiber
++      if (!matches || fiber === undefined || (fiber.state !== undefined && fiber.state !== 2)) continue
++      const value = fiber.effectiveConfig ?? fiber.config
++      if (value !== undefined) return unwrapVolatiles(value)
+     }
+   } catch {
+     return undefined

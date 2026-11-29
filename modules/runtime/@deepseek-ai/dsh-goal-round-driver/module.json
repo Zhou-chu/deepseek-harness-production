@@ -1,0 +1,25 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "6ad78f15af72d0a5937a9125dcb8e5ec59e6605651faccdaa60ee966e2689681",
+    "README.md": "0ce10ba494b0992f2fd5e21456a1e2f96858fc55a79d78e14c2c963b82f6d905",
+    "README.zh.md": "572a868096d4e699b2475adfaca0d51369ae2e7b15b4f00a07bbe964b43b62aa",
+    "lib/index.js": "8c56696eaac68e61a38b1068ea0f0dff976440e72b49ef4814fbea93c8b48b0c",
+    "lib/types/index.d.ts": "9bf716f0cbebcd5d5e07b24e1943cc6e3f3fdfaeb5ac0ddee380a06cd760e643",
+    "lib/types/prompt.d.ts": "61303256f1e93277475d144eb680af7408fd116d4a4b7e75ba8b0630d36886ba",
+    "locale/de.json": "eee8b1bda0342d51221f3319962278d4426c31f5e5bc169e3cee9a80e25332ed",
+    "locale/en.json": "ed8dac74f367173685ff1abb9070787d0142949c84f58ccd212a84c32dc0d73f",
+    "locale/es.json": "fb6b60e704230dc728c1cc4e175652c1103601f89c4be4efaf4546108c8275ca",
+    "locale/fr.json": "8af42f6723ed6e103b97e7e63a50644434d1d634da42325e91916377140738b0",
+    "locale/ja.json": "e0de0bc4785cf9d0578d4a92fc5813cbdceb99e70ed9841e0a7c2b156e50d605",
+    "locale/pt.json": "e1c10d068bef749b1493170b231dfb5e6d4b6c6aac2aee9e3f5577f3340298d8",
+    "locale/ru.json": "35aa0d4fc4c4caa5f67049471c1b810253c4577d08fa3f1f73db5ea952359f10",
+    "locale/zh.json": "94c08744fc2fd682333781b846c6b3fd16057700f32edf12a0dbea8b3c4be6e3",
+    "package.json": "d14c1484b8c662f004061ff7eab82342651d0c44ebbe4391ad4d5e8153121a51",
+    "src/index.ts": "fd7a5e4c436f951ca5d236df83a7b0dd662c2ebbffffe49a30714fe55ce4bfe7",
+    "src/prompt.ts": "48410d77077e88053cded777736a425534e91b36402ab46dc151ea9867a3db97"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-goal-round-driver",
+  "version": "0.2.2-rc.5"
+}

@@ -1,0 +1,29 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "0e72708a841ad84d1a3d203b52f50ed39e35b48d3ffdad54ffc1c116b40d172a",
+    "README.md": "7fcbf2235eca9f949a9aea88a5e18e7fa7bd6aea0dce29d438943a286b72b286",
+    "README.zh.md": "463c3d2621ef62de3f4b97fa368d8bc448d6104d6c237d83ca889d44c6600ea3",
+    "lib/index.js": "f5ca7e2fcced7cdb4edac7ceea803b6f0dbdb7c27b34190419f58bb075629519",
+    "lib/types/fetch.d.ts": "1a386b05ab6853b6cb944d3c51df6545a469500b62787fa6d4f71dfea3d55484",
+    "lib/types/index.d.ts": "5e986cfa7d31a8314a4e8c506b4aeaf54b96f4e99e6b60774c994350f47390b8",
+    "lib/types/search.d.ts": "b7c9b86d478343b905ab96e7af25930c6a6fc91839d12bf6289af6bc916812a9",
+    "lib/types/transport.d.ts": "c431445c4fc33e17fcdb7b9f50edd12d5ea2f49e158d4d17117a01a034924fc7",
+    "locale/de.json": "2d61d324bac1639359603d97a47f933a442cc3d7f1c9cadb4201e728188c55c8",
+    "locale/en.json": "6d877318b046c43ec5117f95435680080d3bd3761ad524070df73492f8b0cf6d",
+    "locale/es.json": "373b06e74013ab91a7227f70695be92c38a834e6ad5c5433f341856e21b394b3",
+    "locale/fr.json": "d4ef7a097989e0876d04ac84283fdc6e775f0ca2928fc989156d879629853505",
+    "locale/ja.json": "34c82a0011a8cf464b3801a697b629323ae540501a96f6e198a8071abfcb829a",
+    "locale/pt.json": "0e822fbe88d00dc99e5b7c6ddf2eabc6818ce2a9391f5d8d3cb2ea1e25cb7db1",
+    "locale/ru.json": "32c413701b719ef83f20f0c238d097e8515bb8ea0a9fb89f84fc05243a549026",
+    "locale/zh.json": "d9ec27b6939253ca71ab6d6b510cc962ae1729f249234915ef3b592af1bcb2f0",
+    "package.json": "69492d6c76c61a8596fc508d647e4ae057f46a07b74abeaeffbdb0c5b503a7cf",
+    "src/fetch.ts": "32cce3954f6bca2b171fa32f99d99c2c6c438266745de4abd70f63d5345eb9fc",
+    "src/index.ts": "0ff6a4feaf236576324dc3ec37a60e3bff977834a0263453652df5eb94a2c76b",
+    "src/search.ts": "894d8de457e18954c8172f556d3d6ed745b61190b67b90f6227257195c2193f5",
+    "src/transport.ts": "2548da01bfa1807d2e2bce95f4ad97a1706c1ff310fda4ce3026c9f52d36968c"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-web-deepseek-api",
+  "version": "0.2.2-rc.5"
+}

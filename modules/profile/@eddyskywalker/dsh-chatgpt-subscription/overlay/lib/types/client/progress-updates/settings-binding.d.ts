@@ -1,0 +1,134 @@
+/**
+ * 「进展更新」设置卡片的**数据通道**：把本插件 Config 里的两个字段接到共享设置表单上。
+ *
+ * ## 和源实现（独立插件 dsh-progress-updates）的区别
+ *
+ * 那边绑的是一个**自己的命名空间** `dsh-progress-updates` 的 `enabled` /
+ * `nudgeThreshold`。搬进本插件之后设置项已经并进了本插件的 Config，字段名是
+ * `progressUpdates` / `progressUpdatesNudgeThreshold`（见 `src/index.ts` 的
+ * `Config` schema），两个都是 `volatile()`——保存即生效、不重挂插件行。
+ * 所以这里绑的是**本插件自己的 profile 条目**，字段名也必须逐字对上：表单写入
+ * 走的是条目配置的根字段路径，写错一个字母就是写到别处（或者被 schema 拒掉）。
+ *
+ * ## 条目 id 从哪来
+ *
+ * 0.1.7 之后的设置面按 profile 条目 id 寻址一张表单（`ctx.configForms.get(entryId)`），
+ * 而插件只知道自己的名字。条目 id 随安装形态而变：独立安装是 `cordis.patch.yml`
+ * 那行的 `id: dsh-chatgpt-subscription`；聚合安装（dsh-web-all 一类）会套一层
+ * 家族前缀。所以这里**先问镜像**：`describe()` 会把每个活跃条目的解析值都列出来，
+ * 谁的值里带 `progressUpdates` 这个键，谁就是本插件的那一条——这比硬编码一串
+ * 候选 id 更准，而且不含任何允许清单。
+ *
+ * 镜像还没答上来时先按第一个候选绑定，镜像一答上来就重绑到它真正服务的那一个。
+ *
+ * @module @eddyskywalker/dsh-chatgpt-subscription/client/progress-updates/settings-binding
+ */
+export interface ConfigFormSnapshot<T> {
+    status: 'loading' | 'ready' | 'unavailable';
+    value: T | undefined;
+    base: unknown;
+    user: unknown;
+    revision: number | undefined;
+    writable: boolean;
+}
+/**
+ * 本卡片驱动的两个字段。
+ *
+ * 名字与 `src/index.ts` 的 `Config` schema **逐字一致**（`progressUpdates` /
+ * `progressUpdatesNudgeThreshold`），不是源实现那套 `enabled` / `nudgeThreshold`。
+ */
+export interface ProgressUpdatesSettingsValues {
+    /** 总开关。 */
+    progressUpdates?: boolean;
+    /** 催促阈值：连续多少轮无进展就提醒一次。 */
+    progressUpdatesNudgeThreshold?: number;
+    /**
+     * 输出语言：auto 跟随对话、zh 中文、en 英文。
+     *
+     * 这里手写这三个字面量而不是从宿主侧 import 类型：浏览器半边是另一个运行时
+     * 的独立 bundle，把宿主模块拉进来只为拿一个联合类型不值得。两边的取值必须
+     * 逐字一致（宿主 Config schema 里的枚举就是这三个）。
+     */
+    progressUpdatesLanguage?: 'auto' | 'zh' | 'en' | 'ru';
+    /** 既有日志/命令结果投影开关（默认开启）。 */
+    cacheWarmup?: boolean;
+    /** 检索型结果投影独立开关（默认开启）。 */
+    cacheWarmupRetrieval?: boolean;
+    /** 等待子代理期间的缓存持续续热开关（缺键 = 开）。 */
+    cacheWaitWarmup?: boolean;
+    /**
+     * 号池的账号缓存亲和开关（缺键 = 开）。
+     *
+     * 与宿主 src/index.ts 的 Config 同名同义：轮换时优先选「这条前缀的缓存还热着」
+     * 的账号，前提是它剩余额度不低于 20%。宿主那边是 default(true)，所以缺键时
+     * 界面必须同样读成开。
+     */
+    cacheAffinity?: boolean;
+    /**
+     * 计划模式管线开关（缺键 = 开）。
+     *
+     * 与宿主 `src/index.ts` 的 `Config` 同一个对象里的字段、名字逐字一致；
+     * 宿主那边是 `default(true)`，所以老配置没有这个键时界面必须同样读成开，
+     * 否则「设置里显示关着」与「实际是开着的」会同时成立。
+     */
+    planModePipeline?: boolean;
+    /**
+     * 调度执行守卫开关（缺键 = 开）。
+     *
+     * 与宿主 src/index.ts 的 Config 同一个对象里的字段、名字逐字一致；宿主那边是
+     * default(true)，所以老配置没有这个键时界面必须同样读成开，否则「设置里显示
+     * 关着」与「实际是开着的」会同时成立。
+     */
+    dispatchExecutionGuard?: boolean;
+    /** 工具失控治理开关（缺键 = 开）；非 Kimi 线路只提醒，不强停。 */
+    toolRunawayGuard?: boolean;
+    /** 五个图片/视频工具的注册期总开关（缺键 = 开；重载插件或重启后生效）。 */
+    mediaTools?: boolean;
+    /**
+     * Agent Teams 策略段缓存守卫开关（缺键 = 开）。
+     *
+     * 与宿主 src/index.ts 的 Config 同一个对象里的字段、名字逐字一致；宿主那边是
+     * default(true)，所以缺键时界面必须同样读成开。
+     */
+    teamPolicyCacheGuard?: boolean;
+}
+/** 输出语言的三种取值，供界面侧声明变量类型。 */
+export type ProgressUpdatesLanguage = NonNullable<ProgressUpdatesSettingsValues['progressUpdatesLanguage']>;
+/** 表单可写的那三个字段名（联合类型，写错名字编译期就报）。 */
+export type ProgressUpdatesField = 'progressUpdates' | 'progressUpdatesNudgeThreshold' | 'progressUpdatesLanguage' | 'cacheWarmup' | 'cacheWarmupRetrieval' | 'cacheWaitWarmup' | 'cacheAffinity' | 'planModePipeline' | 'dispatchExecutionGuard' | 'toolRunawayGuard' | 'mediaTools' | 'teamPolicyCacheGuard';
+/**
+ * 候选条目 id，按可能性从高到低。
+ *
+ * 第一项来自 `cordis.patch.yml` 的行 id（独立安装的唯一形态）；后两项是聚合安装
+ * 可能套的前缀。镜像答上来之后不再用这张表的顺序，改用"值里带 `progressUpdates`
+ * 的那一条"。
+ *
+ * 这三个字段挂在**核心那一行**（`src/index.ts` 的 Config）而不是「进展更新」那一行：
+ * 用户/profile 早就在核心行的 config 里写过 `progressUpdates`，而 loader 的 profile
+ * 层是按 id 替换整行 config 的——字段若搬去新行，profile 一写就等于把那行的开关
+ * 抹成默认值，于是「设置里显示打开」和「实际是关的」同时成立。
+ */
+export declare const PROGRESS_SETTINGS_ENTRY_IDS: readonly string[];
+/** 卡片真正用到的那几个成员，外加一个释放函数。 */
+export interface ProgressSettingsForm {
+    /** 当前快照（引用必须稳定，供 useSyncExternalStore 使用）。 */
+    getSnapshot(): ConfigFormSnapshot<ProgressUpdatesSettingsValues>;
+    /** 订阅快照变化。 */
+    subscribe(listener: () => void): () => void;
+    /** 写一个根字段；返回宿主是否接受。 */
+    set(field: ProgressUpdatesField, value: boolean | number | string): Promise<boolean>;
+    /** 释放镜像订阅与内部表单订阅（插件卸载时调用）。 */
+    dispose(): void;
+}
+/**
+ * 创建本插件设置卡片的表单。
+ *
+ * 共享表单服务缺席时返回 undefined：调用方据此把开关渲染成只读（禁用），
+ * 而不是造一个点了存不住的假开关。
+ * @param ctx - 浏览器根上下文。
+ * @returns 表单通道，或 undefined（这个部署没有设置服务）。
+ */
+export declare function createProgressSettingsForm(ctx: {
+    get(name: string): unknown;
+}): ProgressSettingsForm | undefined;
+//# sourceMappingURL=settings-binding.d.ts.map

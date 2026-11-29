@@ -1,0 +1,74 @@
+{
+  "area": "profile",
+  "files": {
+    "README.md": "1032a5ffeebeeb38d4fc4c99469eb17eceebe0d1d17ec966368793bd7ef358d6",
+    "cordis.patch.yml": "1a83058c36078b4a64c748a525bb2170696ee1c53337ab9e58d6b4ffea527c1b",
+    "lib/doctor.mjs": "b22995d69b17eb2319ebb713d9f8e3fd2e3ea8b4c53eec902efd9d8366a79121",
+    "lib/index.mjs": "9b54d3f65d9bc9d32674021d7e13f7c147acf342c246c62917937ef1083cc6d9",
+    "lib/workbench.mjs": "354ed43b332bbff6b8addea8ad19a65e1684ccaec86cecb7b77023b40843e221",
+    "package.json": "228140f48c21a87cb8d1923039087b8951bd4838f4db99ee603ae9f5d98ac2fa",
+    "skills/pcb-bench-bringup/SKILL.md": "9689d3ad7f408a6b603e710f5666017cea0ca1682f2cbbb857a0d4fa690ed754",
+    "skills/pcb-circuit-simulation/SKILL.md": "a357352a51e995d09d6ff852615d87a4365840ff90b9125e416cd40149451422",
+    "skills/pcb-easyeda-manufacturing/SKILL.md": "dd40e5be69f6453416cad104a184f9d535c5e8d0fe793689577fc615f1b11981",
+    "skills/pcb-evidence-release/SKILL.md": "c58d0cf693d8594f88c1f06b9def92bfcda380c89265c211b8fc8c874683242b",
+    "skills/pcb-field-simulation/SKILL.md": "09cd84afbac35486fe1969d0248dd515c3bbe00aab3538794f330a75b8b2f21e",
+    "skills/pcb-workbench/LESSONS.zh.md": "91a173265d0ae85d8b04a76426e290ffdb3e99c3768d7940a396d72a486ce6b2",
+    "skills/pcb-workbench/SKILL.md": "44f5e7a3f79218493138ed7d0364ecf9c182006ae064254b41fc32eb0c117f03"
+  },
+  "overlays": {
+    "README.md": {
+      "sha256": "1032a5ffeebeeb38d4fc4c99469eb17eceebe0d1d17ec966368793bd7ef358d6",
+      "sourceSha256": null
+    },
+    "cordis.patch.yml": {
+      "sha256": "1a83058c36078b4a64c748a525bb2170696ee1c53337ab9e58d6b4ffea527c1b",
+      "sourceSha256": null
+    },
+    "lib/doctor.mjs": {
+      "sha256": "b22995d69b17eb2319ebb713d9f8e3fd2e3ea8b4c53eec902efd9d8366a79121",
+      "sourceSha256": null
+    },
+    "lib/index.mjs": {
+      "sha256": "9b54d3f65d9bc9d32674021d7e13f7c147acf342c246c62917937ef1083cc6d9",
+      "sourceSha256": null
+    },
+    "lib/workbench.mjs": {
+      "sha256": "354ed43b332bbff6b8addea8ad19a65e1684ccaec86cecb7b77023b40843e221",
+      "sourceSha256": null
+    },
+    "package.json": {
+      "sha256": "228140f48c21a87cb8d1923039087b8951bd4838f4db99ee603ae9f5d98ac2fa",
+      "sourceSha256": null
+    },
+    "skills/pcb-bench-bringup/SKILL.md": {
+      "sha256": "9689d3ad7f408a6b603e710f5666017cea0ca1682f2cbbb857a0d4fa690ed754",
+      "sourceSha256": null
+    },
+    "skills/pcb-circuit-simulation/SKILL.md": {
+      "sha256": "a357352a51e995d09d6ff852615d87a4365840ff90b9125e416cd40149451422",
+      "sourceSha256": null
+    },
+    "skills/pcb-easyeda-manufacturing/SKILL.md": {
+      "sha256": "dd40e5be69f6453416cad104a184f9d535c5e8d0fe793689577fc615f1b11981",
+      "sourceSha256": null
+    },
+    "skills/pcb-evidence-release/SKILL.md": {
+      "sha256": "c58d0cf693d8594f88c1f06b9def92bfcda380c89265c211b8fc8c874683242b",
+      "sourceSha256": null
+    },
+    "skills/pcb-field-simulation/SKILL.md": {
+      "sha256": "09cd84afbac35486fe1969d0248dd515c3bbe00aab3538794f330a75b8b2f21e",
+      "sourceSha256": null
+    },
+    "skills/pcb-workbench/LESSONS.zh.md": {
+      "sha256": "91a173265d0ae85d8b04a76426e290ffdb3e99c3768d7940a396d72a486ce6b2",
+      "sourceSha256": null
+    },
+    "skills/pcb-workbench/SKILL.md": {
+      "sha256": "44f5e7a3f79218493138ed7d0364ecf9c182006ae064254b41fc32eb0c117f03",
+      "sourceSha256": null
+    }
+  },
+  "package": "@local/dsh-pcb-fullstack",
+  "version": "1.0.4"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "@local/dsh-opencode-zen-fix",
+  "version": "0.1.0",
+  "description": "Inject the missing prepareCall into dsh-opencode-zen's OpenCodeZenAdapter for newer dsh-llm",
+  "main": "lib/index.js",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "3aaf462683112ae1011cc0f85318f10ebb7444f8baf31142db1ba9420bfc0a48",
+    "README.md": "69db66e130eec457ba36f416c97685223ef9bc6e268f95accb76d20270ba2cab",
+    "README.zh.md": "d9b1bffc81a5324268103682feedc29d7977eafd52aefb964546941f8d4b2577",
+    "lib/index.js": "5a4b2862aa53a16b9ff6cd02a833667b13eb970a74c6acefc758451c1b248b2d",
+    "lib/types/index.d.ts": "4bdeb3053ef07d827fabbe3977785ebaadd677ce61fafac5cf2c706651a5d6a4",
+    "package.json": "951bd35af3bf40ad8c236bec5983afdc03eab1bb33bc4a0fbff1c1c3c9d78c01",
+    "src/index.ts": "ba2120bc4b58f1261ef38e43e88f2726aa0b85a25675865b87aa01dcc2b4506d"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-session-title-llm",
+  "version": "0.2.2-rc.5"
+}

@@ -1,0 +1,16 @@
+{
+  "area": "profile",
+  "files": {
+    "CHANGELOG.md": "de58adeab3cf976edc4d92fd919d4a5bedc2ab0af21567e8dee2f35e01327250",
+    "README.md": "b1a3f43481d4538a10e10fc9949d05d774053f2cb7740ca0b682fec864f8b37e",
+    "README.zh-CN.md": "a5be3cbb35cd81e12756f9b785dd5eece79acee6a81abaddb4809ddc81821fb7",
+    "cordis.patch.yml": "6bab3a057d9f7907bc1d52aed694a59cfe9efb92cb7e27617fe7230a12055705",
+    "lib/client.js": "48cb9ee603e213093f8cc9c201277e2ed41dd6f8a669ba4da2942f7dc0d539d9",
+    "lib/index.js": "2bbcf6f22ee3c6aa8be3e6a119985c5204defa28d9a2d4b82f6d6b674ddd0367",
+    "lib/mermaid-runtime.js": "6c2c29f058c1ed67802c91351354b8e23a90a5b14dc1023b2c645f2a89094986",
+    "package.json": "685d0146a87c3491f34d8661f74b6edcb1417c09dfc3e93467f18b5eb79b4560"
+  },
+  "overlays": {},
+  "package": "dsh-mermaid",
+  "version": "0.4.5"
+}

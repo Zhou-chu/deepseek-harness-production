@@ -1,0 +1,30 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "24b8c3558b3a3da03c82a711382fab45477b9b85698adbe64b0b54f7428ec718",
+    "README.md": "34fc99c18329f30c1bc455b83a9ca019d2e41f53001b4a4eedf62a9d82d741fc",
+    "README.zh.md": "1078a9ee3d62a5621beaaa05e4eaeb4a1566f4177b147c4cf56525289903e65f",
+    "lib/index.js": "7420d436d6f4d3c8cf61e8d783ea1962c371c5c8d8116d1655a1be0d095e0b66",
+    "lib/types/brand.d.ts": "47484bccdd28c5b496d0ed7b984cd539cddef739c776c4762d5cac2dff93f4d9",
+    "lib/types/brand.js": "77bc1374785e99ba9c7f0266609354fd7dabf344b463200e1f8026c477799e56",
+    "lib/types/index.d.ts": "a5d5c2d53f029498bebf95ec6bd3701bb9a0991cfc3a551113b4b2a0ffa0a23e",
+    "lib/types/index.js": "b32a2cc6c15a478f4e8739fc95d75951219b1744b9fdf4ebd0b6ac1d76b08e96",
+    "lib/types/types.d.ts": "f9457963d07a32bf72a85086fdd09f2dd071bc347c5ad7a3a1c085e4849a1421",
+    "lib/types/types.js": "01ae2a5b120382f9a648ced7ee8507493a134f216d100fc61600c6c9738235d2",
+    "locale/de.json": "98a59fa14915223b1c2f04bf3ec36e9ca7a7f6e323e29c3ddcdf42fd5a50613a",
+    "locale/en.json": "9f9448d04241737b051f563cd02b60c11f79b7d5d471ab5030330cb6b18d86d3",
+    "locale/es.json": "3eabd5383c445f427653a9cf4419252258a2b4c894a3cb732fd21cb880eefa54",
+    "locale/fr.json": "504188cc8592d5e9f2dee4b7ffb297b48f2bb23b2e355626bf8baf1288c2c16c",
+    "locale/ja.json": "fc6ef4b6e590d99fb0a13dca33fd799a862f588e4645f74d1d0fd3521fb1d527",
+    "locale/pt.json": "f6d1e902439ddcbb7394da56152a8b9a9f423481127eede71fda9081d2e22994",
+    "locale/ru.json": "49d43661cb8925650eb6084548c218b0f2420dc626af046a233520157fa56493",
+    "locale/zh.json": "0a0cbd8b2c9730e55bd2b7218f3098593df6c8b3107788a4d03cbdfa69c08559",
+    "package.json": "b28c3809b4fa1e8439bec60939e1401ca7e1096f5f403d576517a357a406df7f",
+    "src/brand.ts": "3c30dc58c1ea674128a5ed98a6158fba654147c06b245522ccb1b1b08d45d721",
+    "src/index.ts": "3e16b7603771fcf4476d7e07ae1fd2715bb5bfd8fa7afe6bcb431f02aa149c8e",
+    "src/types.ts": "9c377ed575053427da1f0cef97c056aee0f6c4a80d413dea0f70086bbd05fb0b"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-llm-retry",
+  "version": "0.2.2-rc.5"
+}

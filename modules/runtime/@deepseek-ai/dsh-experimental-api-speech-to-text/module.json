@@ -1,0 +1,31 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "5ad9514e9ea0df9599bc6860b12595a0d7ddcbfa46cc14912b08b02770cce174",
+    "README.md": "a95bf33c200820158a900b52205e4c88e4046a7559efa5c5721abba3a61888b9",
+    "README.zh.md": "ede274731ba690782240178c4f4d2659f7368060dae3af1ce3429c085d740ffc",
+    "lib/index.js": "1c1746d39f81b1de49acb92623119d8e66f31724912a3e3d99a8d3d86a49ffdb",
+    "lib/typert.host.d.ts": "5e2d26ee86d0fe170dac8cd3f5854e67bdea334c57f40a5766ace57b8304c17d",
+    "lib/typert.host.js": "330635807adb11ae15dfbd3899cb0b7773f1b2c99a5fa78ddf98ee485ab39789",
+    "lib/typert.remote-client.d.ts": "921ecaa3b282e2845b4fd86d381a5aefc8014352efe364b04374b4c982c81232",
+    "lib/typert.remote-client.js": "90b88e665f9effd4aceef68580100f1c3fc3c7eb1e48286ee207a6b602750341",
+    "lib/types/index.d.ts": "fe9c14b35f3fd6dcc326d222f87a97bba1d2fecaad214bb0a1bee6da92b744a0",
+    "lib/types/index.js": "f4e9f1c1cdfc201fded7ce2d49f8912408f2a160483fbc82e8c9441694861484",
+    "lib/types/types.d.ts": "361ec6d40377798d607029f2c773457d751c99bc0d8274dbdeb7e07f1f97413e",
+    "lib/types/types.js": "01ae2a5b120382f9a648ced7ee8507493a134f216d100fc61600c6c9738235d2",
+    "locale/de.json": "34288f4579214d34febd17a6b9f2d6474a2c7363cae1c03cbce757edbc37b8f2",
+    "locale/en.json": "da9cb80074d8fb9f0744b351cf7feb391fc084242e55367d3766ca74717fe6c1",
+    "locale/es.json": "36902607c141d7a8c5fad3e78201d2e29afcaab51e86a98ea6a49079e69122cd",
+    "locale/fr.json": "176e30885fc9f7852a1a23a8933c68e5d56a00a9da7be4abacb91c38c11f21a1",
+    "locale/ja.json": "0004446294f1092e66ecac697021df5a61a0a41d40ec3dee425d6c2266c6ec7d",
+    "locale/pt.json": "2e3872b97b7bafe8430fe20250156e66974790ab5071e5416cb079e90aabd1bf",
+    "locale/ru.json": "876a199cca776e4ea1c1204b2713c48c1395022923f51fbbb45feda4232767bc",
+    "locale/zh.json": "74d423cd9d9bb7ce98e0ffdc776670f5d6c93addf4a69b3cb497c208d4f45a80",
+    "package.json": "3b72bf9b160bf7f31959111a20d0c955cc2b4181a616b455358dfa558bde4aa5",
+    "src/index.ts": "714b9bb48ba4340f216960b0f811d76fff0642f895b2e3ac097cc0ceecc65f1e",
+    "src/types.ts": "3af4a96b3d30d37be468d6cb53bef570625f6bea305b3df4cfbbca301768c6f4"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-experimental-api-speech-to-text",
+  "version": "0.2.2-rc.5"
+}

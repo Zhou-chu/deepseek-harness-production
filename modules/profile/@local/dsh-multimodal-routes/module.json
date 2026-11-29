@@ -1,0 +1,24 @@
+{
+  "area": "profile",
+  "files": {
+    "README.md": "e3fda7ff3b4adb5c27f730cf09fece1c5978a24943fa5781472db2fd6a3b8330",
+    "lib/index.js": "159c19ce4759ef584a44805f6bbd49bdd515a0db8784dfbd9adcf83ceea29e5a",
+    "package.json": "302eb0759f3e51aae8cd06291e4d6704e1b6c747a32aa58bfc4260287e8ead4c"
+  },
+  "overlays": {
+    "README.md": {
+      "sha256": "e3fda7ff3b4adb5c27f730cf09fece1c5978a24943fa5781472db2fd6a3b8330",
+      "sourceSha256": null
+    },
+    "lib/index.js": {
+      "sha256": "159c19ce4759ef584a44805f6bbd49bdd515a0db8784dfbd9adcf83ceea29e5a",
+      "sourceSha256": null
+    },
+    "package.json": {
+      "sha256": "302eb0759f3e51aae8cd06291e4d6704e1b6c747a32aa58bfc4260287e8ead4c",
+      "sourceSha256": null
+    }
+  },
+  "package": "@local/dsh-multimodal-routes",
+  "version": "1.0.0"
+}

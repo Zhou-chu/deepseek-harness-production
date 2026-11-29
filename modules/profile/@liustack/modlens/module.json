@@ -1,0 +1,21 @@
+{
+  "area": "profile",
+  "files": {
+    "CHANGELOG.md": "c75c2b8740c1461131ed54541248956f12995827f205f214e08528fc54fbfbe4",
+    "README.md": "dc9e28a16eb7f30395422767ee2a6f74e995ece31b09b8263641d797a5f9144f",
+    "README.zh-CN.md": "845ec93afca29652c064d2965efcfc1924ce35c78fa0c4a3a80dc9d8fc7110e6",
+    "SECURITY.md": "148d83438a9d8241d3860900a8d9f89a88edc42794c74a95affcdb11d7774114",
+    "cordis.patch.yml": "b190ef90625c1417a7a798b2982a84c0219f0030f0fea11133c7602815c3f00b",
+    "dist/main.js": "792c87752244c42bbbeec16628c7a80817402bb068dadcb83864ea15566f2724",
+    "package.json": "86afa3d87bb4bd1b18d57294a0d22e1c473b0956ff4132d924e12d151dd9fae8",
+    "skills/modlens/SKILL.md": "fa72f696707ecd61015df8fa5b5e00b2558dda487ee8517ea0851be592367c70",
+    "skills/modlens/references/configure.md": "4fc880874f45d7882e85526a702bc862bfc12cfc7d325e148634bd1dbbf1597c",
+    "skills/modlens/references/configure.zh-CN.md": "8fddd97c501df389e957894aa26ca4838d7c2c2070b22f80fa1e591f9f58e5e7",
+    "skills/modlens/references/find-image.md": "bc3c989446ac794b8d92fcbece5436cf867c5eb381a93d2b92cd3512d88dd528",
+    "skills/modlens/references/onboard.md": "2e8685534a828893c55c914b08b8cbafe47bfebafe5f5436cd6b7bb9f51e8a70",
+    "skills/modlens/references/runtime.md": "53ba835a3c23299089fa5d0f6edf136ae95b1df26176b10c8a531ffb9aa41caf"
+  },
+  "overlays": {},
+  "package": "@liustack/modlens",
+  "version": "3.27.5"
+}

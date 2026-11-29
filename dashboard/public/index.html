@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Harness 发布流程</title>
+<link rel="stylesheet" href="/style.css">
+<main>
+  <h1>Harness 发布流程</h1>
+  <ol>
+    <li><h2>验证</h2><p>锁定依赖、校验模块文件，并用 Playwright 测试原生会话历史。</p></li>
+    <li><h2>部署</h2><p>台式机获取验证通过的发布包，备份变更文件后部署。</p></li>
+    <li><h2>验收</h2><p>检查生产侧栏和历史分页。验收失败时恢复上一个版本。</p></li>
+  </ol>
+  <footer>本页说明发布流程。运行和验收结果可在私有仓库查看。</footer>
+</main>
+</html>

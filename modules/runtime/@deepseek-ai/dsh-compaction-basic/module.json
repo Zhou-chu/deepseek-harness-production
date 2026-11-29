@@ -1,0 +1,31 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "f11bb67cd95f905c933161c3a5a8453e6a04422a349b7e4572d3e7297c5788ae",
+    "README.md": "c89320abc365da40a4779af0811b24cd27e527ec93251cddbcc2fb38ccdef0d7",
+    "README.zh.md": "554cab425867d45b6f9cf87421181d3b9e23c3976b66677a79ba89a3fea89f9a",
+    "lib/index.js": "e1a3019949d01b22baa91d6eb672d9559d76b97fb5bb45e0428715a316bf11d4",
+    "lib/types/config.d.ts": "735c49c03ec4fa24ab2cc77f98ac67a9f9719f6d2487446d719cf616e97a2265",
+    "lib/types/index.d.ts": "55678e07cf48061a7650a6da47075815ff55d9ee15d1cad153f3fb23c3238800",
+    "lib/types/region.d.ts": "2bff84d4c749bc5fa21c867a129f55a7a78596988931b8479609f997b001da4d",
+    "lib/types/summarizer.d.ts": "f0a3eaf246fa4b262e1fb31755d2afadb67eed4df9a887dd5cfa8a502dc59914",
+    "lib/types/types.d.ts": "079123e61c62b4c58d3a93865306de4917981b6a7759c7b73b6f6231800e27fd",
+    "locale/de.json": "337455caf23cf965cfe70bbf130c76e8cc64a1ab7cfb600db0e0e8c3dade67bc",
+    "locale/en.json": "f89f6574040f293cbf4e251a4a5a9bfc6a6378efed601ed3ba07278f221b0a3e",
+    "locale/es.json": "40c8681ff4922036aeff2db756b04ac5344b3be44dd912b5b670b7932fc49271",
+    "locale/fr.json": "590d66598c7f29431f3af6bb5efeed23cbcb763d004e9ad6e9b108c5dc7cbe3c",
+    "locale/ja.json": "1ac1ef2eff465083e6a695c593f2b8bf5fd320ad4560682690bc25bdd346e2b8",
+    "locale/pt.json": "ba283af2620a5e68160cc7388885f90567ffefbf4f12b971fab63c7e2f87a872",
+    "locale/ru.json": "0eda79a79b7f09c1a2c9c8dc7378b2ba402ed696ba1ab7ded0d27bf8218617e0",
+    "locale/zh.json": "036c01b0612620d5ee38b2e595a3b2df39f399b4121b951fff53433f07cb61e2",
+    "package.json": "748e76785b65a95f738260b9466f36df5eb5080e96708e1ce70ab0ea55361b9f",
+    "src/config.ts": "4972edc6447dcff87eab54c3a9c5984171238aa06aa0eb34ffde4bfac4ce1275",
+    "src/index.ts": "1d2ecc563147967f86842b37289682a4dd7feabccc9d9d8d55cfb01810166f54",
+    "src/region.ts": "295b53cc9e924f7cb2e843e0d0d296e89ead73da2aab9790282db30736e2e063",
+    "src/summarizer.ts": "4f16b70148ffc9042e51bba2b0a8f3b35da55fcaba28d0c8cbf36102c9eecc99",
+    "src/types.ts": "65fc3147b4b5a6d7ef422131374aa9f7a6e246d56feabca37755b9ca432ab57d"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-compaction-basic",
+  "version": "0.2.2-rc.5"
+}

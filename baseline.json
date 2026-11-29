@@ -1,0 +1,9 @@
+{
+  "packageRoot": "source/home/profiles/web/node_modules",
+  "profileInUse": "web",
+  "profileModules": 33,
+  "replayLimitMiB": 256,
+  "runtime": "0.2.2-rc.5",
+  "runtimeModules": 327,
+  "runtimeModulesWithOverlays": 4
+}

@@ -1,0 +1,33 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "94ed8549ddca5bdc4a52bfa6368fa4556f858efe1e0d96d7d1875ef611c5cfd8",
+    "README.md": "f1b2b88ebcfce3c8c5e0db820bf6bfe5fb8f4e0f6a8062307540bd3e859607c3",
+    "README.zh.md": "b0bcc462d5dfb5709f1e2510c6c5af9451d158bf878cf0a54be67e683758a446",
+    "lib/index.js": "724f09b4c13de7cfb2b0a5ed5ccf776217e9e7d08ec6f458be8784e65069d78a",
+    "lib/types/client.d.ts": "1a85447916ce00864a1dc02de9e3d7cf89146fc243967d8f8601f1b245e5790e",
+    "lib/types/client.js": "43153eeebc71b411adf44e55565756485570aa42b125a817d0896277ad998055",
+    "lib/types/index.d.ts": "c13647555a95b8e7de842d9ad1142e0973c1ec96214be065ee980c6fe556159a",
+    "lib/types/index.js": "d6ec7c0dfaef9560d45415785b1f4f57a60a65b261a2470b41ec62c62c145e70",
+    "lib/types/projection.d.ts": "3e41bac13a4396a71b2ead2eaef40e04a70c4db03a453c35126c5624446998dc",
+    "lib/types/projection.js": "81a0570bd66386a4b93c0241ee2fbbe648d59e4dfc96dc6861b790bf156be690",
+    "lib/types/types.d.ts": "79d16b1eddadde75e1680e61364b16043086d11989ee4473e3e3f5e1490f8e15",
+    "lib/types/types.js": "348e320531821299ab38f26f2f05512691f543719e85c9a3af1e48b9b2da7ec1",
+    "locale/de.json": "e88fd432a26fc78cc1ad443867a113db4aa9c764e8c3ae773b638ecc33c8d7dd",
+    "locale/en.json": "ec391f8e5273de648b459b61162f366643d881ec5a1e34d41aafbb5c5f378570",
+    "locale/es.json": "3b4be4e45653dc0f075b734db81c3f3f370d235d9b43ded1c4d592aaf764bc1b",
+    "locale/fr.json": "360167ad3f18a6793767234e70de36038595562aa8c60fdc1ef28f7a3b8d57b7",
+    "locale/ja.json": "3426cf062f9f62df7e9f273d4bfac03c457a002d3a843f442fbac1a924297915",
+    "locale/pt.json": "eaf222964bdc2f102a894116e36f587e8a47bf01ce8efd4a30263413b3dbe129",
+    "locale/ru.json": "dc2835da9baf6b24a0c31f3562db8d549861470c0aab4cce470fad0654db3579",
+    "locale/zh.json": "ae796f5aa165c4fdbb96ee10a207008417b0f92eb10fae29ac9f8412663526e3",
+    "package.json": "4ef2f21eb1ba5ae4c7590991f671b36db4af42fbbc6a69c6f108f6d12ed83d90",
+    "src/client.ts": "f5cb0aea4b0158e5b63dceaebafc4036dabc6a3b95384986687008aea297aec5",
+    "src/index.ts": "988b96ba944a66e298709cb5dd8b71a0f9f5e598d0c7691e5e16168cbc264287",
+    "src/projection.ts": "8645d96d7ffde00e6b12e09703fb8ccccb7c29105e9697a0de71a43def5ac824",
+    "src/types.ts": "f635487fa640cb2e5036fd850a767604722b247efe82d96cc7cea28c89bed091"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-session-turn-outline",
+  "version": "0.2.2-rc.5"
+}

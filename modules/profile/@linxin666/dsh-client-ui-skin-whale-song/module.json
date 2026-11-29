@@ -1,0 +1,15 @@
+{
+  "area": "profile",
+  "files": {
+    "README.i18n.yaml": "55730834fcd381da70176f55922b649ef9bfbd4ee8cdb62e65a8f0b48afd3962",
+    "README.md": "b5eb11eef37fbe0b80f0e86f8c2f9a7315cfb9c8ace46bddf81aae112d4413af",
+    "README.zh.md": "bf5eb038b689d3271a1839dbfd74465dc96fc3f9580b02a1b5d2ccf229358044",
+    "lib/client.js": "a35577d469afcd2407e69ebd75c18d7af56f788749c6e85111d269d09ae50e1d",
+    "lib/index.js": "a40ac37ef8eff572bdb1849f84c013e0db00cbb66e90b53dbc33eee12ca41224",
+    "package.json": "25ad2dcdd724337d6a270305705d88ea0d0e63424dd3f943538e1c50eca10561",
+    "skin.json": "45e9a16eefe913e1a0ba300032055ae348f0e333e9d3bf5820e9aebfd414d463"
+  },
+  "overlays": {},
+  "package": "@linxin666/dsh-client-ui-skin-whale-song",
+  "version": "0.2.0"
+}

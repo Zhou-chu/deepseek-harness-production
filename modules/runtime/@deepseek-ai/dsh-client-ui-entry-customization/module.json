@@ -1,0 +1,31 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "8439f1127c78dbc164c99ee2ed05917ed21185fcedf36c177ea3bfb6cf7ad503",
+    "README.md": "b2600e2a67fe9cb9a12832dd3bed79749394af7314fabe11fa09bc478d84a095",
+    "README.zh.md": "22512e3ecfde8dec234803f0eb3c670bf1e71e3ed7d8a95ef53e1d84eb03b072",
+    "lib/client.js": "d7f65b5f629c3e3e2c16a1ee609fbb328a7d2613a6e1f03714e38eda41b53260",
+    "lib/index.js": "b2af415d48ab1a9c8f156395d324cbcb899fd7d150a62abde0573bffaee54c27",
+    "lib/types/client/EntryMenuContent.d.ts": "a2f19eefaa4d2bfed6e51f1d025f270d94a677882cd81dd20b51e67f1f96e514",
+    "lib/types/client/index.d.ts": "085ff0ed8517c5a9fb611368c9f99757742357ad13c2eaa734fc01c3f0729224",
+    "lib/types/client/locales.d.ts": "0d590e9eaf7d18bdc9ed1284d5207f96489a306925631366575f560b0d12b9f1",
+    "lib/types/index.d.ts": "1583dbb9c1e96f99fca6cee1ce0f18af5545e71231bcf523cc3b6fd224d59f4e",
+    "locale/de.json": "efa524404d4e683360c8e96604cbcb40097fd8f25c178f8c54fd8467ea4989be",
+    "locale/en.json": "a97f9ad0e047ee9274300011c4f7c8629a20b3791157714e3d7ea7c8fb5b72f2",
+    "locale/es.json": "fc4fea6a7cff2c1d5792e095b690b4488ab6cbebad349fdf8d66fb380fd55987",
+    "locale/fr.json": "7e2d1987b486ee7211968e5e40fe6959cd71b35ee2dadf7412dfab76bba3fccf",
+    "locale/ja.json": "8e8b8aeed5bee63b19d3e801d65a4b41bd073cb9d94bba2fb2c6ede47b4b2ec3",
+    "locale/pt.json": "e2970f6752634b3c93cc8ed87f83c8a566d4feb591319fa88d5b6a257e5ce7ea",
+    "locale/ru.json": "9ef52aea827d014ebbafc0d22dff6ac7d9fed617a39c1af6ebf3a4eb9e0dce2c",
+    "locale/zh.json": "3230129b7fa0962f64714f6fbeca4c21a3968acd924f0a66a5c76659ab0ac3a3",
+    "package.json": "384ccf951db80fc273a7e62942efba6830d95765a1673d207018304ac210fc6c",
+    "src/client/EntryMenu.module.css": "79c29447d5577e722351ed6cc1ee675f9a4814b7ff180712e63b50324f29500c",
+    "src/client/index.ts": "c65846c26db959a8e5dd24f1988acf0a1a92011db819ce116b945159854143f9",
+    "src/client/locales.ts": "dbc88dba9efc5d261b441cf778d94efc63a26c1727d5fd4a42028380c19f96f7",
+    "src/css-modules.d.ts": "2ce8069a353a0346245afe3788f0ff369848a3cf9ba94917be5b330ea6e864f7",
+    "src/index.ts": "167bca7e457bc78890716cb7e1275f49b6677d3fe3c64f6c7938172fd7846d4c"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-client-ui-entry-customization",
+  "version": "0.2.2-rc.5"
+}

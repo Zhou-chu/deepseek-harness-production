@@ -1,0 +1,32 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "0e457d5d1f9dd728e0659426869b0b617d4734142d2588ef77d8350c27d2aa09",
+    "README.md": "d1c3380c4dcf719967bd8e37196ae0786a4598f14a33f825c9898a84e36cd5ed",
+    "README.zh.md": "081bf80f58491489583387232231fbca4f5766858eb7230942c4fb92489d070a",
+    "lib/client.js": "28058c03ce09e23b1781b6a4b465f36ee54bbe1b1092b9184493709fae424dba",
+    "lib/index.js": "9a032a987af2e18cbe913f79b99154157c3e4398dbd1ec41c53dc92449b2ec73",
+    "lib/types/client/AgentLoopCard.d.ts": "4c1acb7246da6f77c3dbd363298fee8432227ca070998dc60be32b26d8689835",
+    "lib/types/client/agent-loop-card-controller.d.ts": "d0609cef1b6d98d577cb331d42188ac0855cb44c4283707023d92ce4e0afbc09",
+    "lib/types/client/index.d.ts": "8f008edfedbb6bbf16fed81a798852ff1964f80979984132d841e9dc8f67a636",
+    "lib/types/client/locales.d.ts": "02c42f4f67aaae193150c39662d199fe3ac85db3c43c59aca569060844eb982e",
+    "lib/types/index.d.ts": "7d50d19b983b90da2ca0c99c7883be35227d920550fa2ab386494f3f4a4f4c80",
+    "locale/de.json": "236b4f921793c675b949f1a7f130bd7c7b637042f798c0ad4bbd1f9d3ae03022",
+    "locale/en.json": "2ce4e10e5f688c3f27305de09ec4f905fe88c8f6e04ba62768f633322ddfc637",
+    "locale/es.json": "2c9a51a8f1f91c0821ee3451eb6d1c54bdb962ff9849118454140b6be2c5adc7",
+    "locale/fr.json": "ffe8c8d763cd69278bb22606cee55f7c6acadd6e38ee8b0f497659801e33b192",
+    "locale/ja.json": "6511c12a3ae689b4304221e5d32736e9997135dc4e42ede082466fecd624eba5",
+    "locale/pt.json": "3ac87cf359b20571de423eda42577680c0d14d7809dc197d232a53a1e4734d32",
+    "locale/ru.json": "f90d9d9e9ce44ab8e8f33f68bb5b279ae1a7d6ed47fe148df4449cf4ac349e6e",
+    "locale/zh.json": "38267c078c96d3d13bd656d6b2c992518804bd986dc092a0147865987db116d4",
+    "package.json": "8469130b53f85b2736472ec1d6458d7e1e7f5dd4f74441b880296d52d83a1b2d",
+    "src/client/agent-loop-card-controller.ts": "8e696b0224b11937635526d43ee2c5dfb6dab71b28e12d4bd01803fee92b7835",
+    "src/client/index.ts": "19561b39b5dae99251bdba31cf5554e4e9e682089b07ff4b10a45ab2c51bb58e",
+    "src/client/locales.ts": "ad845d58435bde6499d25e9407fe73858e52d420484ba3e79d87b5966a3069b4",
+    "src/css-modules.d.ts": "d4395f8ef04ea16601b9b84979df7de5af4ccfeb7b094c510f1442f3d8d5785a",
+    "src/index.ts": "3aef8765331ffb9b59a557c35ae8e87530e90739bd4a3aa958ac6965f9db9b63"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-client-ui-settings-agent-loop",
+  "version": "0.2.2-rc.5"
+}

@@ -1,0 +1,21 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "f94405bbe8f96912cc3a1b3e61db0fbfb4619a8934abeb6373c57a2f4197716e",
+    "README.md": "0c904f91a4af22dfaedd726946155fc3209fe799e8d96d6c7e2021ba0a83df65",
+    "README.zh.md": "8a0622a9e2fca685546d3d8473ed0f7a425c8cc9062a13ab7c6a437d51d4e020",
+    "lib/index.js": "8ab7b656752709ea805c186f19b85219e974655a8d61b07146ff9d38aa0ae4c0",
+    "lib/types/bundles.d.ts": "7a28d159dd339d72c926d24c4768100b424e74eb736bc38e8fdaf836c4971d6a",
+    "lib/types/catalog.generated.d.ts": "dacd889047b83c16f4833a16ac47da877c838fbe52a83df2d15640f92b3d58b9",
+    "lib/types/index.d.ts": "2e855b85950f5ec7561ca1679e70bd34ec0fdb86b4d9537c83f3d10fcfa1d74a",
+    "lib/types/plugin-manager.d.ts": "5fa68a60a55e9967a796b00b45db857fe6b781e17b835ee78371fb1074cad990",
+    "package.json": "168201555aeba4ada6fc7c509e0a6cc2fe0e1fc87faf4539a2433b42de0ea533",
+    "src/bundles.ts": "dc9f06ad9541a39284a28f509d8877413e2506037476d7c1e7b056f58e04f826",
+    "src/catalog.generated.ts": "dff4aed1c7b1819395b45a2bc3ab86e8b6b398c49a8955f0771c83230e235fd4",
+    "src/index.ts": "fe3c6ee65859c831246d4d1e2d40ad222ee63d5d0d120ec71af2fcdf30bed7c4",
+    "src/plugin-manager.ts": "bd27c11e85b15a1b2c415b395436cd55ce0433a3ed92ae6130df860edd828782"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-official-bundles",
+  "version": "0.2.2-rc.5"
+}

@@ -1,0 +1,31 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "3612fb13d90589580c9cd32b6edd55b472a564a2fc4894ea3a699d6c6837d5ee",
+    "README.md": "1e05b978060b6504b4a801224bbdc4ba59ea0f8e0acd272b041d9ca5fb7ed442",
+    "README.zh.md": "b0bbd6c6e22211d1ff60edab170646a7db2273a22e85149e762b2f4a677fe103",
+    "lib/index.js": "ab37b2fe568c261584e5fdea5f36ffa43d72f793b23cd2ac045ecdbf0a008a69",
+    "lib/types/backend.d.ts": "36fa0b02f8d40ff41c2984b423793726660748b14aa2c439f8c10f9983ee30c6",
+    "lib/types/config.d.ts": "cc0db1b211bf96c6f6f588b77f681b39533458bb12988fe4450176c2edba0b2c",
+    "lib/types/index.d.ts": "374ad29b0dfc69d9cedad39d52003608c00011206a745788b88a99d98a556645",
+    "lib/types/session.d.ts": "470a63ab747d32edb9101b9debd992adc052920ea4006f8cbc206279bf3cadda",
+    "lib/types/tools.d.ts": "1450d6dd0a12b446d3d2352bd179a83f94faaf5d3a5a8937ba6250d77cc5e61a",
+    "locale/de.json": "0489e82004e208468f634063dfdab2c6964f3a7aff52fa72af19a4a3f68bb29e",
+    "locale/en.json": "e4db29cb4f42f2e5dbda21a332b725086410c27b99c1be35f2f7e3ee2c463ab6",
+    "locale/es.json": "a7863d0947468c20b6b0636f243cc31832827b4ff4a8453aaabaf8485223d145",
+    "locale/fr.json": "a0a6d75f2809cc40a0fecb10120e5e7a387dff90eaba5bdc9befb729f29e9e8e",
+    "locale/ja.json": "fbca5c8144f78a9bd9d0883df32a798adfa0c6cc0aad63d0aa466fca2b8e74d5",
+    "locale/pt.json": "50b90237a1bd0e8e7dd4fe33b20b90770f5bd7e4222f8143b3c5704a9a2f60ff",
+    "locale/ru.json": "eed8466d13979f61938d3c96b1135dfe020e7d375400face7f509e2af59ea1ed",
+    "locale/zh.json": "2964f8440b9806ffb45447cc549ef077b1ed9bdfe2709240eccf7d99f2611168",
+    "package.json": "cf252617f23c287f4d6b70d4d3dd573c08343e1fe9e2dc222944d4fce18381ea",
+    "src/backend.ts": "69101440483217a0949cc36fa8d834f2dc8f359d2aa74ef977a020a171648377",
+    "src/config.ts": "4c80693c3c7ce090b15a743ca3bdf9ccfb5d99ff58c582aaa1227ef445331666",
+    "src/index.ts": "252bfc4cf59a38fa5bb1776a096ea7727bccdd53c8a272111ea3edc4681cf02a",
+    "src/session.ts": "89af707a66c3f10071ad2492c1bbc85816180946cd6ffc82e64a7b3d9f04ce50",
+    "src/tools.ts": "f55d81f16ff53ed8f8b2d36ce5222ec3019c7cdd614a73479fa4294bd353243d"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-terminal-panel",
+  "version": "0.2.2-rc.5"
+}

@@ -1,0 +1,31 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "c9bcc284a9d474f84516e59ccc5246c6f178a0fb6a2f54ffe48dd7098dd824b5",
+    "README.md": "62e17cd29c001ff226f0c25c77f15bc15f7a064999486f03aed14fc2befe4758",
+    "README.zh.md": "bf1083f63246051fb5c846816102f2b630161ddde2d35244b415ff19c51970c0",
+    "lib/client.js": "99bf7db5babf6a7ca517de59f13338afa2e4fac91be84d6f396e9a1f1317fee2",
+    "lib/index.js": "f2952a39752456b42d9049038ea30850543d7014b98eed6966531edfe204d274",
+    "lib/types/client/FileReference.d.ts": "bc5291f690ed9582cdf74b985a2e7ba5f2495e7dcf09525e59a6bdc21b90836d",
+    "lib/types/client/index.d.ts": "c570657eee290a84dca5ccfc45b4925ca5fc88c1e2384f7c48d1389c504baf52",
+    "lib/types/client/locales.d.ts": "5c0d25b209acab0c480712fc34cff8f28e4b1d6af0c4c11d5c15800f6bdc2933",
+    "lib/types/client/user-text-rules.d.ts": "48913c821970bacf8cb9b17fa96679f06e5b2702a0e63db1c78ec164eef9a131",
+    "lib/types/index.d.ts": "bd2ca3546154dfa2908431b9572858dafc5388dc029091ffc919a5311c3b382c",
+    "locale/de.json": "2ad53e317350b4c1db575651857de2ab9f7f20c571920f71546dad95a6ac7e99",
+    "locale/en.json": "0e713a6ef1762dd1264a32f9362c83cb64b26ebb90f3cbb3596a068748f4e2f9",
+    "locale/es.json": "4db45c807beeb40161a335b78cda75b41c414a3a3c45e5e37c44baa913100752",
+    "locale/fr.json": "d37a154ba70fc570969dc795da9381f015e1e989b14d2724a586566e4a031c56",
+    "locale/ja.json": "456c202db56e4ca8c100e8c1113fdcae7d4986ad809e09f6bfaf75cb3d373c37",
+    "locale/pt.json": "693bb2dce1b74ae1033f55bd228ee3b946f064f4f2a26d4c2c50e0b319ca0331",
+    "locale/ru.json": "2a91cbe871b1c38d7610ea791a1d2b698c475313a16e816840fce5592b3644e6",
+    "locale/zh.json": "cbd2f883d8829ce6f04eda0c09a1eda656a421eee99e6716cf838f048508a4ed",
+    "package.json": "5fa085bf5f10c6f92551c3d34050f71c8cad640b27ea972bba9c0d7e1a0d9b38",
+    "src/client/index.ts": "c450a2f2a3f9b6e8054c85fbb4ed3b1f575590750c570c2f7e1698aa149c9b34",
+    "src/client/locales.ts": "00aee6b5cb882791d33261eb359b1401141d0851b29c57bff02f06c2fc5ffd58",
+    "src/client/user-text-rules.ts": "8afe7a527f38b0d27af101fe10c8ba24d0b245983f284206a251ed64fb490933",
+    "src/index.ts": "445113dde5c46c2d726282db23f35e350ab9f567b97c166f00fe7ef34d41b939"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-client-ui-reference",
+  "version": "0.2.2-rc.5"
+}

@@ -1,0 +1,29 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "9e679c5edd4e9fb8796f1e58711c3d0e9f01b2a0ad6670d3048f2efe7eb3cdfe",
+    "README.md": "76b7f59aaade6182108f1723bbc4b245efa5da5c245e2da5e94847389a4cb070",
+    "README.zh.md": "c6eb21d3c5004d85d4891d2fa75c619fe952a22a444e6ba2dccca1efcf307723",
+    "lib/index.js": "593f991354df4c60f47293a56579fdace4e85b9472a88b10afd3371d4c78c60b",
+    "lib/types/identity/index.d.ts": "56395cf29c9f358c4aad9c79a5bb437d0c4c9c46564a044a0655359ef076f0f5",
+    "lib/types/identity/keys.d.ts": "8339aa33645173586209f9477ed64587c0ebe84037c4a28ff2d0cf7a71ca44de",
+    "lib/types/identity/mock.d.ts": "d549b5e8bd09c9d0980bd2254a5c976b9dc887e481d3909d2ceb2d429eb98d9a",
+    "lib/types/identity/types.d.ts": "0c80197f75bfb06b04d2a106176efd38ba0e411f81b52ca22c9c9c24792e41a0",
+    "lib/types/index.d.ts": "03576e63a3376132a69e8c57a45faea33871c60bbcde43a92576dbda5c3d89ca",
+    "lib/types/tunnel-protocol.d.ts": "e5ae94675bf4911d2bc4db313da9d7f658adb226c9dbd5a679b7efa3dd29fef0",
+    "lib/types/viewer-carrier.d.ts": "2f8747dac7f3aff6e27da2a62e3b1709bb1f404517defe7dc68f2bb16e7dd4bc",
+    "lib/types/viewer-states.d.ts": "ba0d2bd1d51ec018f9a85f4004081e57e51a68b8e09b64d42959a8fe52300254",
+    "package.json": "05eacf1108a1c0237d79bcf6f7ea48387d8691d06015b64d525250417b380d0c",
+    "src/identity/index.ts": "5bb8e1517c42c322fdf78265225cbefd01782d4fea2028cb989d0a5eb187d362",
+    "src/identity/keys.ts": "4a87360d95d85deb6d97af5f708d0a0879193590dfde1945b7e4e8eae086173b",
+    "src/identity/mock.ts": "310a27dbc1bbd0b5331a889a498a4b011959041aa4b663681cf0780616288b1e",
+    "src/identity/types.ts": "fe748de739619d21505bfdcd583ac3bdc03cff168e63cc2fbdc904cc5b8940df",
+    "src/index.ts": "ee92e88e93c10bcd6ea1a21865e1a07142cdfbc714a89b320b553cc3d2617301",
+    "src/tunnel-protocol.ts": "d7674271e38ed3c7b5b9077ee43e3c813fcae8156021a6c8d97b7135c132ea67",
+    "src/viewer-carrier.ts": "112044fe3bac66e31cfe87e6899fc0c53579a5c248f12ac3ab6f3d7befd32407",
+    "src/viewer-states.ts": "e9328b5f304baa919d79ce21077f7fd18c3a929f1db86fbf205db1f4bba6ef4d"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-experimental-liveshare-protocol",
+  "version": "0.2.2-rc.5"
+}

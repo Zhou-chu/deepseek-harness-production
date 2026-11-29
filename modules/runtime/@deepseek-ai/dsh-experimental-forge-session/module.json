@@ -1,0 +1,33 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "c8e19e9858547913b0037ebd2e98c6632827c1458f79e6001a770d4cf59c7387",
+    "README.md": "0c3cdd0d35698679a1f6b2b11f23fedd37c3506614c5b33ffd508f1874870407",
+    "README.zh.md": "32559c250f86c8f0eb7d53918d0040beff5cc2405b7e05eb4a02df5fde6813df",
+    "lib/index.js": "cd22fc56cd06af75a5f8a8064d73b17c410a5267b92e6880b26e265b3df50640",
+    "lib/types/commands.d.ts": "5c31cb11b4b1f6c2558db09673ee44f613fcf8cfed096345c94a2c75221b062f",
+    "lib/types/index.d.ts": "06cb25298be92272a0e7f494affdf587212da41172930eb7e8450c2856e767e2",
+    "lib/types/projection.d.ts": "a6821ce3a31efc3b06c855f1169d3051563bc1b473e67deb85dc1377e10e0f20",
+    "lib/types/reference-lookup.d.ts": "702bc529afdeca3f3763ce071b78b3155ffe4a83e15a6761ed66e4bce1444834",
+    "lib/types/references.d.ts": "19e43a6385968f9b0a4889e39b8487633cea6aead25dfe9143ca8c15d911ec49",
+    "lib/types/types.d.ts": "23e326380434285f44918df6e90c4ee1ec916f5629bf9062ad87cee52e384b6a",
+    "locale/de.json": "6ee5aec3a3a954ebd3e42f03ccd3ae2cf55053300454b849a6bff26bfc0d98b5",
+    "locale/en.json": "7e0b0c62ff5fde676464f1ab527113af4327cc34b28f2f7e01afdc57c1a05683",
+    "locale/es.json": "632aebcb9153f54cfee1649b80c56b8892642b898bb460d0b2527acc8bdef78a",
+    "locale/fr.json": "11e1634c1c2a1a4d0bf993f6a7c5fce45007eece0cb8b9111bd96dae480ab44e",
+    "locale/ja.json": "dcb08852a8c97e45321871aeaea635b7277fa1016d58a4ff36c780c105411c6d",
+    "locale/pt.json": "0420a588350d46dcb02273350cf44222cf8889d3473fb823a2f1dbff34f51c65",
+    "locale/ru.json": "01137b1659c0930958b060fef9dbe216d238d8be412cab0862c144f9c5d1432a",
+    "locale/zh.json": "17bef6bb8bf06a136893f9b90228fb5ce7bf9842925ac749c456316e136c9c39",
+    "package.json": "f0696dcf49169b31dfaef09f065073f688792c8a3240147f3602e30db842b4e3",
+    "src/commands.ts": "59a1626d1e446b90eebb49455c8a8abdf9f4f158715b56bcd6f7199d71692866",
+    "src/index.ts": "bdbd8403a02533b5a66fcbc95cab51c1a781298153754d9c98f0aef6dd5a7005",
+    "src/projection.ts": "b108e4ff49994c8aeba42a6adb18b25380edb627130783885aed75fa5aa0d0c6",
+    "src/reference-lookup.ts": "edc9862f1ca31499444ffa179f8d78cfaeb6fb60036951de60feb1258e0c7d70",
+    "src/references.ts": "432f78bc11ee8d938a3dde9aca67b5925fc59e579efb5f5367222c1c2354fae0",
+    "src/types.ts": "dfb4b50ae15d815ff6784160e8c266ec408c5b0010febed966ef5f57b9feded5"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-experimental-forge-session",
+  "version": "0.2.2-rc.5"
+}

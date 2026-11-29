@@ -1,0 +1,23 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "0dd0aedc37c70db1229383444cf5cb922cb63b768ae46a571adf3503a223edc4",
+    "README.md": "5f254a5fe9fd57c77f42da5b19f5c0359f0bfc161df57d109783d38f03664c68",
+    "README.zh.md": "8042e414c4b520a43d1779cc659753766b540e8ce9400366150e65d3e55c952b",
+    "lib/index.js": "c25a50bdd837b2b77599f020868087077140fd699ab07f82ecb4265915d3619a",
+    "lib/types/index.d.ts": "11367446b751879de938efb0dbea2e37e926c554287e570fadccea878a7789f6",
+    "locale/de.json": "00a4b9292e4d1cb0aaac2e55de0ea88d9f4901c5df4211bc06fdeebbf3d866f4",
+    "locale/en.json": "b40f439f3efe522bbc238ffb77c2d057d5638397a5d8ee7e40417d27327f0cb5",
+    "locale/es.json": "3467452f8081f2ab55570b5c6ed9853f72cbdd4d4a16bada7dcefe44af1619c5",
+    "locale/fr.json": "b3fbd9f405de52be99b5f14f75da99356a8d8fefd7b0f077161671767dc52a3e",
+    "locale/ja.json": "62f1af86cf9c9163b1f5b052dcb371c182790e2abfc4a51db042a3131ddb43b9",
+    "locale/pt.json": "9aaecb336b13b8d8ba9238c51d7cc8a45f366a47f86155cd5d6d176422e64fc0",
+    "locale/ru.json": "5846f3db8c774bdee3efd6079be02616a8401c763d0bf5b2d92817f8c7e7dfcf",
+    "locale/zh.json": "e14550e4d6aefaa1d5c5bf8741b0ce0a73806f2683a1abafb38fa37aeeed38b1",
+    "package.json": "f9f60a94f81f8799ca8bf47e4eac79fa215c43e5b72c04ae673e758b65166f88",
+    "src/index.ts": "8062795b9c10a8826eb1429ebdb1dd5b10ebb44572210a3109f78ae36e588ac4"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-host-product-telemetry-otel",
+  "version": "0.2.2-rc.5"
+}

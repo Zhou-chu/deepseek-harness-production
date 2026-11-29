@@ -1,0 +1,15 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "1b7c7d6ea3d00ca2cab752fcb90f8fd48ec0aef0c944e0339081311ab67d4b56",
+    "README.md": "eafaf6e8588450ba6ed73d6c41646df58e1df8817554b6baa8ea1bc876d69175",
+    "README.zh.md": "f6a06212519f264f25718c5253c1a4b7f5a26db8db60f16a45d2d1b0a69823b2",
+    "lib/index.js": "9877a6117c5def69b61fae12f70a7a7400894a9dc4a9f7069ce4cc58aeb66e9d",
+    "lib/types/index.d.ts": "afe55779c089af62d6d6f9cfac4543d0d19286d5070a30a4e5a720bd1848b89e",
+    "package.json": "678d9182e06bf2df50cb57d01de27c8c2a2b961f20b18a3d27d1d936be07a3e3",
+    "src/index.ts": "143a1583d9f5203f000da672de1dd27fe9994db9332d8c25f101c149c91cb643"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-home-paths",
+  "version": "0.2.2-rc.5"
+}

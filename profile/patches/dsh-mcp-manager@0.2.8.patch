@@ -1,0 +1,115 @@
+diff --git a/lib/index.js b/lib/index.js
+--- a/lib/index.js
++++ b/lib/index.js
+@@ -2449,7 +2449,16 @@
+     this.emitStatus();
+   }
+   /** 读取/复用某项目根的 store（工作区缓存命中直接返回，不重复读盘）。 */
+-  async projectStoreFor(root) {
++  projectStoreLoads = new Map();
++  projectStoreFor(root) {
++    let pending = this.projectStoreLoads.get(root);
++    if (pending === void 0) {
++      pending = this.loadProjectStore(root).finally(() => this.projectStoreLoads.delete(root));
++      this.projectStoreLoads.set(root, pending);
++    }
++    return pending;
++  }
++  async loadProjectStore(root) {
+     if (typeof root !== "string" || root === "")
+       return void 0;
+     const { configStore, upgrade } = orchestratorPorts.get();
+@@ -2886,14 +2895,20 @@
+     await this.connect(name2, scope);
+   }
+   /** 面板数据：配置 + 实时状态 + 工具列表 + 项目信息。 */
+-  summary() {
++  async summaryFor(cwd) {
++    const { workspace } = orchestratorPorts.get();
++    const root = await projectRootForCwd(cwd, workspace.findProjectRoot);
++    const store = root ? await this.projectStoreFor(root) : void 0;
++    return this.summary(root ?? null, store ?? null);
++  }
++  summary(root = this.projectRoot, store = this.projectStore) {
+     const servers = [];
+     for (const server of this.store.data.servers) {
+       servers.push(this.summarize(server, SCOPE_GLOBAL));
+     }
+-    if (this.projectStore !== void 0) {
+-      for (const server of this.projectStore.data.servers) {
+-        servers.push(this.summarize(server, SCOPE_PROJECT));
++    if (store != null) {
++      for (const server of store.data.servers) {
++        servers.push(this.summarize(server, SCOPE_PROJECT, root));
+       }
+     }
+     for (const server of this.runtimeRegistry.values()) {
+@@ -2903,8 +2918,8 @@
+     for (const server of servers)
+       byStatus[server.status] = (byStatus[server.status] ?? 0) + 1;
+     return {
+-      cwd: this.projectRoot ?? void 0,
+-      projectRoot: this.projectRoot ?? void 0,
++      cwd: root ?? void 0,
++      projectRoot: root ?? void 0,
+       servers,
+       counts: byStatus
+     };
+@@ -2913,17 +2928,17 @@
+    * 投影单元：该 (server, scope) 归属的中间层单元。单池后全部条目都在池里，
+    * 只剩「单元还没建出来 / 无项目 root」这两种缺失。
+    */
+-  middlewareUnitFor(serverName, scope) {
++  middlewareUnitFor(serverName, scope, projectRoot = this.projectRoot) {
+     const mw = this.middleware;
+     if (mw === void 0)
+       return void 0;
+-    const root = scope === SCOPE_PROJECT ? this.projectRoot : MIDDLEWARE_GLOBAL_ROOT;
++    const root = scope === SCOPE_PROJECT ? projectRoot : MIDDLEWARE_GLOBAL_ROOT;
+     return root === void 0 ? void 0 : mw.units.get(root);
+   }
+-  summarize(server, scope) {
++  summarize(server, scope, projectRoot = this.projectRoot) {
+     const { catalog: catalogPort, pipeline } = orchestratorPorts.get();
+     const base = projectServerForSummary(server, pipeline.maskSecretArgsForDisplay);
+-    const unit = this.middlewareUnitFor(server.name, scope);
++    const unit = this.middlewareUnitFor(server.name, scope, projectRoot);
+     const entry = unit?.connections.get(server.name);
+     if (unit === void 0 || entry === void 0)
+       return summarizeAbsent(base, scope, server);
+@@ -3260,7 +3275,7 @@
+         return;
+       if (method === "GET") {
+         try {
+-          writeJson(res, 200, manager.summary());
++          writeJson(res, 200, url.searchParams.has("cwd") ? await manager.summaryFor(url.searchParams.get("cwd")) : manager.summary());
+         } catch (error) {
+           helpers.handleError(res, error);
+         }
+diff --git a/lib/client.js b/lib/client.js
+--- a/lib/client.js
++++ b/lib/client.js
+@@ -1656,7 +1656,11 @@
+     }
+     async function doRefresh(state, actions) {
+       try {
+-        const payload = await api(state.API.servers);
++        let cwd, payload;
++        do {
++          cwd = state.currentCwd ?? "";
++          payload = await api(state.API.servers + "?cwd=" + encodeURIComponent(cwd));
++        } while (cwd !== (state.currentCwd ?? ""));
+         state.servers = payload.servers ?? [];
+         state.counts = payload.counts ?? {};
+         state.projectRoot = payload.projectRoot;
+@@ -2288,7 +2292,9 @@
+         const maybeRecoverSession = () => {
+           const now = Date.now();
+           if (now - lastRecoverAt < 1e4) return;
+-          void api(state.API.servers).then((payload) => {
++          const requestedCwd = state.currentCwd ?? "";
++          void api(state.API.servers + "?cwd=" + encodeURIComponent(requestedCwd)).then((payload) => {
++            if (requestedCwd !== (state.currentCwd ?? "")) return;
+             if (payload?.projectRoot !== void 0) return;
+             const cwd = state.currentCwd;
+             if (typeof cwd !== "string" || cwd === "") return;

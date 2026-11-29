@@ -1,0 +1,15 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "7ce7887cb814cd4ecc876f82055135654f5381ffd2447ed5ff607b0ea9fef87e",
+    "README.md": "34ca1cdf4c043b6f79bad61e04ac941347accd2100162468cfdca425e18b4e61",
+    "README.zh.md": "b73c233914b1db08da33158c685380bbd3fef72bd9b58981d515e20e2206bbc1",
+    "lib/index.js": "6aab33b43d6caa4ee483f7d796a17afb400fca02b7a259fb55d486626e6bb7f0",
+    "lib/types/index.d.ts": "453cd83423580ca2b9dd5bdc3dbbc4429b97152a9c28d7e5ad527daf4ca1a0e1",
+    "package.json": "2c338527284d3379e4dcfeba2d865a2e949dec638a04b415240e7c939fe2bc1c",
+    "src/index.ts": "4b9cb39fd421108a1b4d3a38fe98814efad96b36770c2508ef223a090b5c1695"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-launch-environment",
+  "version": "0.2.2-rc.5"
+}

@@ -1,0 +1,29 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "eb219dcbc85dfd95bd71cb34cdfc0f6a55458a3f3be5d99f0810c67c43f861d1",
+    "README.md": "043217a57116b7770f38ae3a07212d72197097c755885fb0c9686705e8996748",
+    "README.zh.md": "30b123151090fc8ada99cf5c11dbc710f8a8c123ecd983b57ef3dbb79dc165f9",
+    "lib/index.js": "30ba8ff500823e5faeaa3a52564672d9e97b994974824c39762f77b5eb260c5a",
+    "lib/types/config.d.ts": "08b324c29516ee6c8f1597c35d61b088deb810a072aa8ea984d69b00efac160a",
+    "lib/types/index.d.ts": "3508b681d202d055a7acee0a0e57385661fc81913956ac5de7a43d90a6b62c8d",
+    "lib/types/sanitize.d.ts": "7245dd047d1ef67587daa60418c3a7895f138c77802fd8360f9264a90016331f",
+    "lib/types/session.d.ts": "225aa2e92a0173ec19b74dace5de7c17fe788b6d0a92946d7d203369d163f30c",
+    "locale/de.json": "06b55f0a5fe29c54b8354e31916e6b33948973b08606dd531c24943c1c03a0c9",
+    "locale/en.json": "54478599fed4df6f9ff7f1adf3da2cf0dc56f5195b3de57898a37652771311b8",
+    "locale/es.json": "81795678b4aecf0cbfab913b0d08fe0a0519d8b33d4771140ba09c9c19bd6d82",
+    "locale/fr.json": "d5d147bfc9c2b41092627f48dc50526034afea658894dc75c0c4737cd4aece12",
+    "locale/ja.json": "de78fb534b4b0bfa5a75722c2f8b4dc52c2e8a07900cc3245f518485a079f9b6",
+    "locale/pt.json": "a65b5bce189b20adf6e0886fd26cd9c87ecb832177c868da81d517fe5eed0f23",
+    "locale/ru.json": "cb9251503a5084c0bd13c88ddf76879ef12814b42c6c5db75eaa4e5e0e3f6060",
+    "locale/zh.json": "9eef29a7fe2e42428ac220a574c01ac5b4c09d86979200205e369f241187c312",
+    "package.json": "551e0163676e8d9c9f1a27a2464dedc4a7d101f6bc802a9ebbdf55bf4bcfbd0b",
+    "src/config.ts": "2d8d6731ca5951b5665e5072e80f569de7780cc00baf48a02b1e3d8c0fe5abf3",
+    "src/index.ts": "10e130aaa9d52baf26dc4a21cb00c5fb3d67c87ea7560bd2a6d840fe19489545",
+    "src/sanitize.ts": "2f829af818a1219292adf4132be9cbacd43bc5c9da331c9e365435b0773b78ad",
+    "src/session.ts": "f6fe872615650f580a6bf0351f61e3f18f8d310576bd64c88ab248ebd0e0ee54"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-terminal-bash",
+  "version": "0.2.2-rc.5"
+}

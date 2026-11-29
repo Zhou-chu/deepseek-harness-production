@@ -1,0 +1,29 @@
+{
+  "area": "runtime",
+  "files": {
+    "README.i18n.yaml": "827c4d6c5e1d0637dd284b51f4a4e950066062f8f87fff410f70a4fca31e0db9",
+    "README.md": "044b5a3e90282963dd98939373f746b3fc3e4d8f877cbda4d65246bcec4ca0eb",
+    "README.zh.md": "7f6373ef7b3374212b3d02e0217fa30551261f230c1331cb6acbe060ccbf0c65",
+    "lib/index.js": "6c7417ec2cd555e2781197d91c4566c88ffcf2728f362d7a2937859be57226ec",
+    "lib/types/catalog.d.ts": "673d699860f7cc31732bfea577b8482a130d7627fd62a0fbffaf40c26ae678c7",
+    "lib/types/chain.d.ts": "4ad5db4631c99c46784ab43d8a395c53c566ee2eb73962c7de3b5d0e67cd8ae4",
+    "lib/types/context.d.ts": "553a86f1799b813a9e889456c4aec079db06d0e18b861b21282a2ef4288b5549",
+    "lib/types/error.d.ts": "29ea2e2064740ee5aedd6495b8aaa171d336c2a83f7323f74aeca8a67ca9d30e",
+    "lib/types/filename.d.ts": "ea080ac1fcc223636e9ee15598410e2c63dc1b9422ee89fc15bcd0dad2081291",
+    "lib/types/index.d.ts": "a344e6e28699c3b1e15fa07aa6cf85bb7d12afb2fae4d70e050227e53812eb28",
+    "lib/types/json.d.ts": "d57ec3ede0c1d98c8c73fcbbbacfcc297bb78466d7f49acc77b195ac00a67c42",
+    "lib/types/types.d.ts": "ff93ee58268bdc59ea8c57d62107f8f63555a5fbe136116644c6e3d760b4d5c1",
+    "package.json": "32817301d345afb515200fb97a1c98ae2234939f9fa27aff500963cc275c0801",
+    "src/catalog.ts": "5ed89a5cede7ba93a36dadc6901c5a5142de1e85dc2a1e036aec04e4db476ef4",
+    "src/chain.ts": "c96b1577a77bd19f527085f1677eec9f2e95cc053b316225425b18aa2f5e3ec1",
+    "src/context.ts": "15b1782e8c73e5dc8da37f1be114af982c4619c2ed2608c685e3539c150fabd2",
+    "src/error.ts": "3e70871b5a20791326763edd2d15fe466e353ec5110694dd08365cf70b688f2a",
+    "src/filename.ts": "2ac6a0d7e4a422d595b515214555129137f6f6ee2643adf470c786de7c539c55",
+    "src/index.ts": "b0e9cd526c5824b47a95c474e26c9c5538a2a2d46b10670c9ed65a205d12ffe7",
+    "src/json.ts": "58fb72bb042e5d9f02aa7df0622d94d89f8f67ee0e2791126c1b215ef049b2cc",
+    "src/types.ts": "0e13d108b86ebce46073057a5c6b8abe53ecc9e617bc4b3d21485a746e403dc5"
+  },
+  "overlays": {},
+  "package": "@deepseek-ai/dsh-session-format",
+  "version": "0.2.2-rc.5"
+}
