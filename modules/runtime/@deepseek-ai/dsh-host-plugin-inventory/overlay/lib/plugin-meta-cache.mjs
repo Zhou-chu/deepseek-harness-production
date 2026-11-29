@@ -1,5 +1,5 @@
 /** Bounded TTL cache for repeated plugin display-metadata lookups. */
-const DEFAULT_TTL_MS = 30_000
+const DEFAULT_TTL_MS = 300_000
 const DEFAULT_MAX_ENTRIES = 512
 const DEFAULT_MAX_BYTES = 8 * 1024 * 1024
 
