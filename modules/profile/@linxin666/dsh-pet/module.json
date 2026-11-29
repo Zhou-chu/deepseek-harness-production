@@ -1,0 +1,14 @@
+{
+  "area": "profile",
+  "package": "@linxin666/dsh-pet",
+  "version": "0.4.19",
+  "files": {
+    "lib/client.js": "9f996e3a478a7bc85b8e971999dc2a6960d2a71ea52acc7120bb88ff0789dce5"
+  },
+  "overlays": {
+    "lib/client.js": {
+      "sourceSha256": "9f996e3a478a7bc85b8e971999dc2a6960d2a71ea52acc7120bb88ff0789dce5",
+      "sha256": "24a2beac2360bd1150824107fd3c71d77ede066ed1de7b81d6bfbcb66efdd7ba"
+    }
+  }
+}
