@@ -18,6 +18,9 @@ export async function inspectHistory({ origin, token, sid, requireRecent, produc
     browser = await chromium.launch(production ? { channel: 'msedge' } : {})
     const context = await browser.newContext({ storageState: await auth.storageState() })
     const page = await context.newPage()
+    const preview = page.getByRole('dialog').filter({ has: page.getByRole('heading', { name: /Preview Notice|预览提示|预览公告/ }) })
+    const proceed = preview.getByRole('button', { name: /Continue|继续/ })
+    await page.addLocatorHandler(proceed, button => button.click(), { times: 1 })
     const list = []
     const history = []
     const requests = new Map()
@@ -37,9 +40,6 @@ export async function inspectHistory({ origin, token, sid, requireRecent, produc
     const start = performance.now()
     await page.goto(origin, { waitUntil: 'domcontentloaded', timeout: 35000 })
     await page.locator('[data-sidebar-workspace-header]').waitFor({ timeout: 40000 })
-    const preview = page.getByRole('dialog').filter({ has: page.getByRole('heading', { name: /Preview Notice|预览提示|预览公告/ }) })
-    const proceed = preview.getByRole('button', { name: /^(Continue|继续)$/ })
-    if (await proceed.count()) await proceed.click({ timeout: 10000 })
     const row = page.locator(`[data-row-key="session:${sid}"]`)
     await expect.poll(async () => {
       if (await row.count()) return true
