@@ -1,4 +1,4 @@
-import sys, unittest, subprocess, tempfile, importlib.util, types
+import sys, unittest, subprocess, tempfile, importlib.util, types, json
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'ops'))
 from desktop import failure_details
@@ -58,6 +58,36 @@ class DeploymentDiagnosticTests(unittest.TestCase):
         err = subprocess.CalledProcessError(2, ['node'], stderr=b'TimeoutError: unrelated private session text\n')
         self.assertEqual(failure_details('start-service', err), {'kind':'CalledProcessError','stage':'start-service','exitCode':2})
         self.assertEqual(failure_details('replace-managed-files', OSError('private path')), {'kind':'OSError','stage':'replace-managed-files'})
+
+class SecondaryArchiveFixtureTests(unittest.TestCase):
+    def test_selects_distinct_matching_fixture(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            primary = root / '.native-history' / 'primary' / 'manifest.json'
+            primary.parent.mkdir(parents=True)
+            primary.write_text('{}', encoding='utf-8')
+            other = 'session-aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'
+            source = root / 'sessions' / 'workspace' / other / 'session.v4.jsonl.zstd'
+            source.parent.mkdir(parents=True)
+            source.write_bytes(b'fixture')
+            data = {'id': other, 'compressedSourceBytes': source.stat().st_size,
+                    'modifiedSourceMs': source.stat().st_mtime_ns // 1_000_000}
+            secondary = primary.parent.parent / 'secondary' / 'manifest.json'
+            secondary.parent.mkdir()
+            secondary.write_text(json.dumps(data), encoding='utf-8')
+            self.assertEqual(profile_rehearsal.secondary_archive_session(primary, root, 'primary'), other)
+            with self.assertRaisesRegex(RuntimeError, 'Expected one distinct'):
+                profile_rehearsal.secondary_archive_session(primary, root, other)
+            data['compressedSourceBytes'] += 1
+            secondary.write_text(json.dumps(data), encoding='utf-8')
+            with self.assertRaisesRegex(RuntimeError, 'Expected one distinct'):
+                profile_rehearsal.secondary_archive_session(primary, root, 'primary')
+            data['compressedSourceBytes'] -= 1
+            data['modifiedSourceMs'] += 1
+            secondary.write_text(json.dumps(data), encoding='utf-8')
+            with self.assertRaisesRegex(RuntimeError, 'Expected one distinct'):
+                profile_rehearsal.secondary_archive_session(primary, root, 'primary')
+
 
 class QualificationBridgeTests(unittest.TestCase):
     def test_stages_override_only_bridge_files(self):

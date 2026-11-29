@@ -64,3 +64,9 @@ The first production promote after this audit failed at `start-service`: the new
 3. Archive the confirmed old `packages/` backups after a reference check; keep `large-fork-hotfix`, `legacy-ports`, and `windows-mcp`.
 4. Consolidate the two native-history mechanisms or add an explicit comment in `run-desktop-service.ps1`.
 5. Re-run the sterile baseline and the production qualification after each removal; do not batch unrelated removals into the GTEP fix.
+
+## Independent qualification fixture
+
+The qualification snapshot must contain the primary archive manifest and a distinct secondary archive manifest under its own .native-history directory, alongside the corresponding isolated session copies. The second manifest is selected only when its session identity, compressed source length, and source modification time match a local session. Missing or ambiguous matches fail qualification; the existing replay budget and browser checks remain unchanged. The snapshot is local-only and must not point at live session storage. Do not commit session files, archive manifests or private logs.
+
+On release 46fcdfa, a fixed local snapshot passed the full isolated qualification after recovering the secondary archive manifest from an existing backup: sidebar 5.315 s, first GTEP render 2.812 s, four history pages, and the existing replay budget check passed. This was a single isolated run, not a claim of stable production rendering.
