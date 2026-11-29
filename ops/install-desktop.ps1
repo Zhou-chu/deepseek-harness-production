@@ -9,9 +9,10 @@ $identity = [Security.Principal.WindowsIdentity]::GetCurrent().Name
 if ($Archive -notmatch '^source/home/\.native-history/[a-zA-Z0-9_-]+$') { throw 'Invalid archive path' }
 if (-not (Test-Path -LiteralPath (Join-Path 'E:/DeepSeekHarness-3199' "$Archive/manifest.json"))) { throw 'Missing local archive' }
 New-Item -ItemType Directory -Path "$control/ops", "$control/tests" -Force | Out-Null
-foreach ($name in 'desktop.py','bundle.py','activity.mjs','production-probe.mjs','profile-rehearsal.py','sidebar-trace.mjs','isolated-browser.mjs','sentry.mjs') {
+foreach ($name in 'desktop.py','bundle.py','activity.mjs','production-probe.mjs','profile-rehearsal.py','sidebar-trace.mjs','isolated-browser.mjs','sentry.mjs','warmup.mjs') {
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot $name) -Destination "$control/ops/$name" -Force
 }
+Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'manage-dsh.ps1') -Destination 'E:/DeepSeekHarness-3199/manage-dsh.ps1' -Force
 Copy-Item -LiteralPath "$root/tests/browser.mjs" -Destination "$control/tests/browser.mjs" -Force
 Copy-Item -LiteralPath "$root/tests/request-metrics.mjs" -Destination "$control/tests/request-metrics.mjs" -Force
 Copy-Item -LiteralPath "$root/package.json", "$root/package-lock.json" -Destination $control -Force
