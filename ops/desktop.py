@@ -142,7 +142,7 @@ def copy_tree(source, target):
         raise RuntimeError('Could not copy the local rehearsal fixture')
 
 
-def qualify_isolated(plans):
+def qualify_isolated(plans, *, concurrent_readers=1):
     settings = read(OPS / 'desktop.json')
     fixture = Path(settings['fixtureHome']).resolve(strict=True)
     live = (BASE / 'source/home').resolve(strict=True)
@@ -182,14 +182,14 @@ def qualify_isolated(plans):
         python = settings.get('tools', {}).get('python', 'python.exe')
         try:
             result = run(python, 'ops/profile-rehearsal.py', str(stage), str(runtime), str(index),
-                '--require-fast', '--browser', '--check-over-budget', timeout=420)
+                '--require-fast', '--browser', '--check-over-budget', '--concurrent-readers', str(concurrent_readers), timeout=420)
             return json.loads(result.decode().splitlines()[-1])
         finally:
             latest = max(stage.glob('run-*'), default=None)
             if latest is not None:
                 saved = OPS / 'preflight-logs' / latest.name
                 saved.mkdir(parents=True, exist_ok=True)
-                for name in ('runtime.err.log', 'browser.err.log', 'list.json', 'browser.json', 'verified.json'):
+                for name in ('runtime.err.log', 'browser.err.log', 'browser-1.err.log', 'browser-concurrent.json', 'list.json', 'browser.json', 'verified.json'):
                     if (latest / name).is_file(): shutil.copyfile(latest / name, saved / name)
 
 

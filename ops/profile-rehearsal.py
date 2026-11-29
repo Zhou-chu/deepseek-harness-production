@@ -184,6 +184,7 @@ def main():
     cli.add_argument('archive', type=Path)
     cli.add_argument('--full', action='store_true')
     cli.add_argument('--browser', action='store_true')
+    cli.add_argument('--concurrent-readers', type=int, choices=(1, 2), default=1)
     cli.add_argument('--require-fast', action='store_true')
     cli.add_argument('--legacy-check', action='store_true')
     cli.add_argument('--check-over-budget', action='store_true')
@@ -230,13 +231,27 @@ def main():
             request.update(throughSeq=latest['value']['cursor'], beforeSeq=first)
             older, _ = http_rpc(port, token, 'session/page', {'request': request}, 20)
             assert older and older['ok'] and older['value']['records'][-1]['event']['seq'] == first - 1
-            result = subprocess.run([NODE, 'ops/isolated-browser.mjs', str(port), str(log), target], cwd=ROOT,
-                capture_output=True, creationflags=subprocess.CREATE_NO_WINDOW, timeout=155)
-            if result.returncode:
-                (out / 'browser.err.log').write_bytes(result.stderr)
-                raise RuntimeError('Isolated browser acceptance failed')
-            browser = json.loads(result.stdout)
-            print(result.stdout.decode(), flush=True)
+            command = [NODE, 'ops/isolated-browser.mjs', str(port), str(log), target]
+            readers = [subprocess.Popen(command, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                creationflags=subprocess.CREATE_NO_WINDOW) for _ in range(args.concurrent_readers)]
+            results = []
+            try:
+                for reader in readers:
+                    stdout, stderr = reader.communicate(timeout=155)
+                    results.append((reader.returncode, stdout, stderr))
+            finally:
+                for reader in readers:
+                    if reader.poll() is None:
+                        reader.kill()
+                        reader.communicate()
+            for i, (code, stdout, stderr) in enumerate(results):
+                if code:
+                    (out / ('browser.err.log' if i == 0 else f'browser-{i}.err.log')).write_bytes(stderr)
+                    raise RuntimeError('Isolated browser acceptance failed')
+            browser = json.loads(results[0][1])
+            if args.concurrent_readers > 1:
+                (out / 'browser-concurrent.json').write_text(json.dumps([json.loads(row[1]) for row in results], indent=2), encoding='utf-8')
+            print(results[0][1].decode(), flush=True)
             (out / 'browser.json').write_text(json.dumps(browser, indent=2), encoding='utf-8')
         proof = http_check(port, token, None if args.full else 'sidebar:recent', 30)
         (out / 'list.json').write_text(json.dumps(proof, indent=2), encoding='utf-8')

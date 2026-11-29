@@ -4,6 +4,7 @@
     "README.i18n.yaml": "bacd3d3194d26ae97e60e3a7b04c803101b36c416312e103e0415b998311c900",
     "README.md": "85392cc2c4655582e2d29b7e848d08bf8681bd0cc36c6a30eacfba963821581e",
     "README.zh.md": "47e3d93e598222214773bbf9173c34d68d5d1a79ebaa7cc712ca1d9342976195",
+    "lib/artifact-header-cache.mjs": "ebbdc896cd4e95bdea2d42955626633893d67b9d0ae5b8b6592faa2af538997d",
     "lib/index.js": "1ece400e3b6acc39b0b037b0251a0c15970de710d8418388c30a7630d64c963c",
     "lib/types/catalog-migration.d.ts": "dee8e830dca13ab3aaef72c61a0aad5881089ab99095e27dd826dd72386d94a7",
     "lib/types/format.d.ts": "deccb6e31d3a84a11122b2fb5f4b244aefe5dd3c8d34fe598da7ff4e6b58d294",
@@ -43,8 +44,12 @@
     "src/zstd.ts": "fb5a0a148b0723fba4083670d6ba654794f40a30815593e99a47694df6945cd8"
   },
   "overlays": {
+    "lib/artifact-header-cache.mjs": {
+      "sha256": "ebbdc896cd4e95bdea2d42955626633893d67b9d0ae5b8b6592faa2af538997d",
+      "sourceSha256": null
+    },
     "lib/index.js": {
-      "sha256": "d40eb00504b9382fdc6df7af59d0db257a2373c35db2e5ee7515596267c1e47e",
+      "sha256": "a097cb614e30827048c55633cc8f2a20d7f7ce612dc07b24e4c1c02f21f75bf8",
       "sourceSha256": "69efef5f84dddf947032bc1425067878fa610416c8885acde2ded9b01230c9b7"
     }
   },
