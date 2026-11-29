@@ -13,11 +13,18 @@ foreach ($name in 'desktop.py','bundle.py','activity.mjs','production-probe.mjs'
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot $name) -Destination "$control/ops/$name" -Force
 }
 Copy-Item -LiteralPath "$root/tests/browser.mjs" -Destination "$control/tests/browser.mjs" -Force
+Copy-Item -LiteralPath "$root/tests/request-metrics.mjs" -Destination "$control/tests/request-metrics.mjs" -Force
 Copy-Item -LiteralPath "$root/package.json", "$root/package-lock.json" -Destination $control -Force
 $tools = @{python=$python}
 foreach ($exe in 'gh','node','pwsh') { $tools[$exe] = (Get-Command $exe -ErrorAction Stop).Source }
-$fixture = Join-Path (Split-Path $root -Parent) 'dsh-sidebar-real-20261129/home'
-@{gtepArchive=$Archive;tools=$tools;fixtureHome=$fixture;allowVerifiedLocalReleases=$true} | ConvertTo-Json -Depth 3 | Set-Content -LiteralPath "$base/desktop.json" -Encoding utf8
+$previous = if (Test-Path "$base/desktop.json") { Get-Content -LiteralPath "$base/desktop.json" -Raw | ConvertFrom-Json } else { $null }
+$fixture = if ($previous -and $previous.fixtureHome -and (Test-Path -LiteralPath $previous.fixtureHome)) {
+    $previous.fixtureHome
+} else {
+    Join-Path (Split-Path $root -Parent) 'dsh-sidebar-real-20261129/home'
+}
+$allowLocal = if ($previous) { [bool]$previous.allowVerifiedLocalReleases } else { $true }
+@{gtepArchive=$Archive;tools=$tools;fixtureHome=$fixture;allowVerifiedLocalReleases=$allowLocal} | ConvertTo-Json -Depth 3 | Set-Content -LiteralPath "$base/desktop.json" -Encoding utf8
 & npm.cmd ci --prefix $control --ignore-scripts --no-audit --no-fund
 if ($LASTEXITCODE -ne 0) { throw 'Installing desktop controller dependencies failed' }
 & $python -c 'import yaml'

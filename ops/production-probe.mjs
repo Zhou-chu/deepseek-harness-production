@@ -77,6 +77,12 @@ if (mode === 'idle') {
     proof.browser = await inspectHistory({ origin, token, sid, edge: true, requireRecent: mode === 'browser',
       step: name => { phase = name } }, expect)
   }
+  phase = 'plugin-inventory'
+  const inventoryStart = performance.now()
+  await rpc('pluginInventory/list', {})
+  const pluginInventoryMs = Math.round(performance.now() - inventoryStart)
+  if (pluginInventoryMs >= 5000) throw new Error('Plugin inventory blocked the Host')
+  proof.pluginInventoryMs = pluginInventoryMs
 }
 phase = 'same-process'
 const currentDispatch = JSON.parse((await readFile(dispatchPath, 'utf8')).replace(/^\uFEFF/, ''))
