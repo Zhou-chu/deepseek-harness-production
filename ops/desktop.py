@@ -7,6 +7,10 @@ import re
 import shutil
 import subprocess
 import tempfile
+import time
+import traceback
+import urllib.error
+import urllib.request
 import uuid
 import zipfile
 
@@ -17,15 +21,21 @@ OPS = BASE / 'operations/github-cd'
 REPOSITORY = 'Zhou-chu/deepseek-harness-production'
 
 
-def run(*args, timeout=90):
+def run(*args, timeout=90, retries=0):
     tools = read(OPS / 'desktop.json', {}).get('tools', {})
     args = (tools.get(args[0], args[0]), *args[1:])
-    return subprocess.run(args, check=True, cwd=ROOT, capture_output=True, timeout=timeout,
-        creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0)).stdout
+    for attempt in range(retries + 1):
+        try:
+            return subprocess.run(args, check=True, cwd=ROOT, capture_output=True, timeout=timeout,
+                creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0)).stdout
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+            if attempt >= retries:
+                raise
+            time.sleep(min(2 ** attempt, 10))
 
 
 def api(path):
-    return json.loads(run('gh', 'api', f'repos/{REPOSITORY}/{path}'))
+    return json.loads(run('gh', 'api', f'repos/{REPOSITORY}/{path}', retries=4))
 
 
 def read(path, default=None):
@@ -89,6 +99,30 @@ def manage(action):
 
 def probe(mode):
     return json.loads(run('node', 'ops/production-probe.mjs', str(BASE), mode, timeout=410))
+
+
+def warm():
+    return json.loads(run('node', 'ops/warmup.mjs', str(BASE), timeout=180))
+
+
+def settle(timeout=90):
+    """Wait until the freshly started Host answers light requests without a long event-loop stall."""
+    deadline = time.monotonic() + timeout
+    stable = 0
+    while time.monotonic() < deadline:
+        start = time.monotonic()
+        try:
+            urllib.request.urlopen('http://127.0.0.1:3199/', timeout=2).close()
+        except urllib.error.HTTPError:
+            pass
+        except Exception:
+            stable = 0
+            time.sleep(1)
+            continue
+        stable = stable + 1 if time.monotonic() - start < 1 else 0
+        if stable >= 3:
+            return
+        time.sleep(1)
 
 
 def replace(target, content):
@@ -245,6 +279,11 @@ def failure_details(stage, error):
         except (TypeError, KeyError, ValueError):
             pass
         break
+    prefix = 'Error: GTEP first render unavailable '
+    for line in lines:
+        if line.startswith(prefix):
+            details['browserPhase'] = line[:900]
+            break
     return details
 
 
@@ -289,6 +328,13 @@ def promote(run_id, commit, plans):
             replace(path, content)
         stage = 'start-service'
         manage('Start')
+        stage = 'settle-service'
+        settle()
+        stage = 'warmup'
+        try:
+            warm()
+        except subprocess.SubprocessError:
+            pass
         stage = 'browser-acceptance'
         production = probe('browser')
         return {'phase': 'deployed', 'files': len(changed), 'isolation': qualification, 'qualification': production}
@@ -342,7 +388,7 @@ def poll():
     if previous.get('attemptedRun') == run_id:
         return previous
     with tempfile.TemporaryDirectory(prefix='dsh-release-') as temp:
-        run(*download, '--dir', temp)
+        run(*download, '--dir', temp, timeout=600)
         plans = load(Path(temp) / 'desktop.zip', commit, previous.get('managedFiles', {}))
         if api('git/ref/heads/main')['object']['sha'] != commit:
             return {'phase': 'awaiting-current-main-checks'}
@@ -373,5 +419,13 @@ if __name__ == '__main__':
             print(result['phase'], flush=True)
         except Exception as error:
             write(OPS / 'status.json', {'phase': 'failed', 'kind': type(error).__name__})
+            try:
+                detail = traceback.format_exc()
+                if isinstance(error, subprocess.CalledProcessError):
+                    detail += '\nstdout:\n' + (error.stdout or b'')[:8192].decode(errors='replace')
+                    detail += '\nstderr:\n' + (error.stderr or b'')[:8192].decode(errors='replace')
+                (OPS / 'last-error.log').write_text(detail[-20000:], encoding='utf-8')
+            except OSError:
+                pass
             report('unavailable', 'deployment', 'failed')
             raise
