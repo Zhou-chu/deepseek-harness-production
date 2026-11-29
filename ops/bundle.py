@@ -22,7 +22,8 @@ def allowed(area, package, name):
     assert all(re.fullmatch(PART, part) and part.lower() not in {'node_modules', 'credentials'} for part in name.split('/'))
     assert PurePosixPath(name).suffix in {'.js', '.mjs', '.cjs', '.ts', '.json', '.css', '.html', '.yml', '.yaml', '.md'}
     if area == 'desktop':
-        assert package == 'gtep-native-history' and name in {'archive-bridge.mjs', 'archive-reader.mjs', 'archive-target.mjs'}
+        assert package == 'gtep-native-history' and name in {'archive-bridge.mjs', 'archive-handoff.mjs',
+            'archive-reader.mjs', 'archive-target.mjs'}
 
 
 def inventory(root=ROOT):

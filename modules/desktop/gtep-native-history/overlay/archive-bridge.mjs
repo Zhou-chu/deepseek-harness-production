@@ -1,4 +1,7 @@
+import { randomUUID } from 'node:crypto';
 import { RemoteError } from 'file:///E:/DeepSeekHarness-3199/runtime/0.2.2-rc.5/node_modules/@deepseek-ai/dsh-typert-protocol/lib/index.js';
+import { createUserMessage } from 'file:///E:/DeepSeekHarness-3199/runtime/0.2.2-rc.5/node_modules/@deepseek-ai/dsh-llm/lib/index.js';
+import { handoffText } from './archive-handoff.mjs';
 import { readNativeArchive } from './archive-reader.mjs';
 import { targetId } from './archive-target.mjs';
 
@@ -50,9 +53,11 @@ async function read(ctx, request, signal) {
 
 function checkReadOnly(id) {
   if (id === targetId) {
-    throw new RemoteError('session/agent-busy', 'The local archive is open for history only', {
-      reason: 'Open a fresh session to continue',
-    });
+    throw new RemoteError('session/agent-busy',
+      'This archived session is read-only. Use “Fork session” to continue in a new session.', {
+        reason: 'ARCHIVE_READ_ONLY',
+        action: 'fork',
+      });
   }
 }
 
@@ -79,6 +84,24 @@ function install(target, method, wrap) {
     if (descriptor === undefined) delete target[method];
     else Object.defineProperty(target, method, descriptor);
   };
+}
+
+async function continueArchive(ctx, controller, sessionAgents, signal) {
+  const archive = await read(ctx, readRequest({
+    address: { kind: 'session', sessionId: targetId },
+    maxMessages: 40,
+  }), signal);
+  const created = await controller.create({
+    cwd: archive.header.cwd,
+    ...(archive.header.agentPreset === undefined ? {} : { agentPreset: archive.header.agentPreset }),
+  });
+  const resolved = ctx.agents.get(created.sessionId) ?? (await sessionAgents.resolveAgent(created.sessionId)).agent;
+  if (resolved === undefined) throw new RemoteError('gateway/internal', 'The continuation session has no agent', {});
+  resolved.followup(createUserMessage({
+    content: [{ type: 'text', text: handoffText(archive.page.records.map(row => row.event)) }],
+    source: { kind: 'user', rpcId: `archive-continue-${randomUUID()}` },
+  }));
+  return { sessionId: created.sessionId };
 }
 
 export async function apply(ctx) {
@@ -125,7 +148,11 @@ export async function apply(ctx) {
           ...(request.assistantStream ? { assistantStream: { revision: 0 } } : {}) };
         await untilAborted(readSignal);
       }));
-      for (const method of ['prompt', 'fork', 'wait']) {
+      restore.push(install(controller, 'fork', existing => async function (request, signal) {
+        if (request.sessionId !== targetId) return Reflect.apply(existing, this, arguments);
+        return continueArchive(ctx, controller, sessionAgents, signal ?? lifetime.signal);
+      }));
+      for (const method of ['prompt', 'wait']) {
         restore.push(install(controller, method, existing => function (request, signal) {
           checkReadOnly(request.sessionId);
           return Reflect.apply(existing, this, arguments);

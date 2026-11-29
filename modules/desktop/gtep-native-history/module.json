@@ -1,20 +1,25 @@
 {
-  "area": "desktop",
-  "files": {
-    "archive-bridge.mjs": "6a68af5db29f157e69936ff78466fd241b1149bd97400035c79961072896ed49",
-    "archive-reader.mjs": "a5878cdc2533c68eaa43f75aa5f268e44a50334a3d509a9f9553da1a719cca3a",
-    "archive-target.mjs": "488389966e2bfd9ab512486b951cc90ca8fde01c2f4230964cf446c0d2dd3b6b"
-  },
-  "overlays": {
-    "archive-bridge.mjs": {
-      "sha256": "6a68af5db29f157e69936ff78466fd241b1149bd97400035c79961072896ed49",
-      "sourceSha256": null
-    },
-    "archive-reader.mjs": {
-      "sha256": "a5878cdc2533c68eaa43f75aa5f268e44a50334a3d509a9f9553da1a719cca3a",
-      "sourceSha256": null
-    }
-  },
-  "package": "gtep-native-history",
-  "version": "1.0.0"
+    "area":  "desktop",
+    "files":  {
+                  "archive-bridge.mjs":  "9d333e1137eb351cdcda3e661849033ea9ae39ceedbcb53fa8c34bcb3c7a88fb",
+                  "archive-handoff.mjs":  "9b2040273fe7660964365f81783f2a2709f688b7a95d347f79ff245eb24b1f37",
+                  "archive-reader.mjs":  "a5878cdc2533c68eaa43f75aa5f268e44a50334a3d509a9f9553da1a719cca3a",
+                  "archive-target.mjs":  "488389966e2bfd9ab512486b951cc90ca8fde01c2f4230964cf446c0d2dd3b6b"
+              },
+    "overlays":  {
+                     "archive-bridge.mjs":  {
+                                                "sha256":  "9d333e1137eb351cdcda3e661849033ea9ae39ceedbcb53fa8c34bcb3c7a88fb",
+                                                "sourceSha256":  null
+                                            },
+                     "archive-handoff.mjs":  {
+                                                 "sha256":  "9b2040273fe7660964365f81783f2a2709f688b7a95d347f79ff245eb24b1f37",
+                                                 "sourceSha256":  null
+                                             },
+                     "archive-reader.mjs":  {
+                                                "sha256":  "a5878cdc2533c68eaa43f75aa5f268e44a50334a3d509a9f9553da1a719cca3a",
+                                                "sourceSha256":  null
+                                            }
+                 },
+    "package":  "gtep-native-history",
+    "version":  "1.0.0"
 }
