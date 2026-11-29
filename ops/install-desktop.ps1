@@ -32,7 +32,9 @@ if ($LASTEXITCODE -ne 0) {
     & $python -m pip install 'PyYAML==6.0.3'
     if ($LASTEXITCODE -ne 0) { throw 'Installing the production profile parser failed' }
 }
-$action = New-ScheduledTaskAction -Execute $python -Argument "`"$control/ops/desktop.py`"" -WorkingDirectory $control
+$pythonw = Join-Path (Split-Path $python) 'pythonw.exe'
+$runner = if (Test-Path -LiteralPath $pythonw) { $pythonw } else { $python }
+$action = New-ScheduledTaskAction -Execute $runner -Argument "`"$control/ops/desktop.py`"" -WorkingDirectory $control
 $trigger = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(1) -RepetitionInterval (New-TimeSpan -Minutes 5)
 $principal = New-ScheduledTaskPrincipal -UserId $identity -LogonType Interactive -RunLevel Limited
 $settings = New-ScheduledTaskSettingsSet -Hidden -MultipleInstances IgnoreNew -StartWhenAvailable -ExecutionTimeLimit (New-TimeSpan -Minutes 30)
