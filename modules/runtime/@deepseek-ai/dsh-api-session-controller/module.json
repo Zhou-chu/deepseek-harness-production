@@ -4,6 +4,7 @@
     "README.i18n.yaml": "6a3bac767951bfc2271c6e0f9fb6fd6a5fffd7db000ae0a4f913055acd49798d",
     "README.md": "801bbfc3840459f60f5455d3f6e78893a407aec64a5fded339232cabcc308b3c",
     "README.zh.md": "4a76ba0cdf97fafba32cdc464a16bca6b123938b0baa83c6cbf23bc82d6e8c41",
+    "lib/browser-model-catalog.mjs": "ce10625af94ad15c5049a19f4f5ebcb19d2c411031cc5652f841f42b5f4bd67b",
     "lib/client.js": "e9af25a01168a8405730c107471cbd6befccfab3294e793b10e1467c57255852",
     "lib/idle-session-retirement.mjs": "ab22225e877d04b4af5cf24adcc469b1d4926abd42812e6d19d1cdec121b87d8",
     "lib/index.js": "679e8420ce9e835f41cfd0bbdd092460e103276a89ab9d7734af8d5a9241e453",
@@ -143,6 +144,10 @@
     "src/web/controller.ts": "b290b7e2965cf7fad0adc9ecafe561235942811ece1b0c17d6ecf99b5fa23738"
   },
   "overlays": {
+    "lib/browser-model-catalog.mjs": {
+      "sha256": "ce10625af94ad15c5049a19f4f5ebcb19d2c411031cc5652f841f42b5f4bd67b",
+      "sourceSha256": null
+    },
     "lib/client.js": {
       "sha256": "031a2e411432d80fa4cb4e1644aca9a15a4ad5b1888fd8c9200236e24d1d1de6",
       "sourceSha256": "e9af25a01168a8405730c107471cbd6befccfab3294e793b10e1467c57255852"
@@ -152,7 +157,7 @@
       "sourceSha256": null
     },
     "lib/index.js": {
-      "sha256": "4714ba4217d4ff7bf20d0b4a2bebf174bee35ccd88940081d23ecb907fa70c8f",
+      "sha256": "866b98cf28232b6d7c4fa3e5c74dc8b8e66f322e83cadd0fd2033c9c3c92c623",
       "sourceSha256": "c6ce8f8014d943c8f2dceaf7a9b184a56b2de757de6097938646549d2d2a9087"
     },
     "lib/native-history-page.mjs": {

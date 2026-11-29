@@ -66,13 +66,20 @@ const historyTrace = `['session/list', 'session/page'].includes(endpoint)`
 registerHooks({
   load(url, context, nextLoad) {
     const out = nextLoad(url, context)
-    const match = /\/@deepseek-ai\/(dsh-[^/]+)\/lib\/(index\.js|native-history-page\.mjs)$/.exec(url)
+    const match = /\/@deepseek-ai\/(dsh-[^/]+)\/lib\/(index\.js|native-history-page\.mjs|browser-model-catalog\.mjs)$/.exec(url)
       ?? /\/(\.native-history)\/[^/]+\/plugin\/(archive-reader\.mjs)$/.exec(url)
     if (!match || out.source == null) return out
     const name = match[1]
     if (!(name in configs) && !['dsh-client-connection', 'dsh-api-gateway', '.native-history'].includes(name)) return out
     let body = Buffer.from(out.source).toString('utf8')
-    if (match[2] === 'native-history-page.mjs' || match[2] === 'archive-reader.mjs') {
+    if (match[2] === 'browser-model-catalog.mjs') {
+      if (process.env.DSH_REHEARSAL_SLOW_MODEL === '1') {
+        body = body.replace('return read(registry.listProviders(), load, defaultSelection);', `
+          const slow = { id: 'rehearsal-slow-model', name: 'Rehearsal slow model' };
+          return read([...registry.listProviders(), slow], provider => provider === slow ? new Promise(() => {}) : load(provider), defaultSelection);
+        `)
+      }
+    } else if (match[2] === 'native-history-page.mjs' || match[2] === 'archive-reader.mjs') {
       body = body.replace('const metadata = await ctx.get', `${callTrace}('archive-start', { before: request.beforeSeq ?? null });\nconst metadata = await ctx.get`)
         .replace('const witness = await stat(', `${callTrace}('archive-metadata', { before: request.beforeSeq ?? null });\nconst witness = await stat(`)
         .replace('const lines = raw.toString', `${callTrace}('archive-block', { before: request.beforeSeq ?? null });\nconst lines = raw.toString`)

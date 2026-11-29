@@ -198,6 +198,7 @@ def main():
     env = {k: v for k, v in os.environ.items() if not re.search(r'^(DSH_|HCP_|MNEMON_|THOUGHTDAG_|NODE_|.*_PROXY$)|TOKEN|SECRET|PASSWORD|API_?KEY', k, re.I)}
     env.update(DSH_HOME=str(home), MNEMON_DATA_DIR=str(home / 'mnemon'),
         DSH_SOAK_PASSIVE_HISTORY='1', DSH_SOAK_BYTE_CACHE='1', DSH_RELAY_BIND='127.0.0.1',
+        DSH_REHEARSAL_SLOW_MODEL='1',
         HTTP_PROXY='http://127.0.0.1:1', HTTPS_PROXY='http://127.0.0.1:1', NODE_USE_ENV_PROXY='1', NO_PROXY='localhost,127.0.0.1')
     bridge = stage_bridge(home, runtime, archive)
     plugins, bundles = render_profile(home, env, bridge=bridge)
@@ -244,6 +245,10 @@ def main():
             assert proof.get('ok') and proof.get('hasOlder') and proof['ms'] < 12000
         if browser is not None:
             proof['browser'] = browser
+            models, model_ms = http_rpc(port, token, 'session/modelCatalog', {}, 12)
+            assert models and models['ok'] and model_ms < 8000
+            assert any(row['id'] == 'rehearsal-slow-model' for row in models['value']['failures'])
+            proof['slowModelCatalogMs'] = model_ms
         if args.legacy_check:
             proof['fullList'] = http_check(port, token, None, 30)
         guard = runtime / 'node_modules/@deepseek-ai/dsh-session-persistence-jsonl/lib/index.js'

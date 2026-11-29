@@ -1,3 +1,4 @@
+import { browserModelCatalog } from "./browser-model-catalog.mjs";
 import { isNativeArchive, readNativeArchive } from "./native-history-page.mjs";
 import { IdleSessionRetirement } from "./idle-session-retirement.mjs";
 import { hostname } from "node:os";
@@ -526,6 +527,46 @@ const continuationProjectionDefinition = {
 //#endregion
 //#region lib/types/catalog.js
 /** Shared projection of the live LLM registry into the browser model catalog. */
+async function readModelGroup(ctx, provider) {
+	try {
+		const models = await ctx.llm.listModels(provider.id);
+		const entries = await Promise.all(models.map(async (model) => {
+			const resolved = await ctx.llm.resolveModelInfo(provider.id, model.id);
+			const reasoning = resolved.reasoning === void 0 ? void 0 : {
+				efforts: resolved.reasoning.efforts.map((effort) => ({
+					id: effort.id,
+					name: effort.name,
+					...effort.description === void 0 ? {} : { description: effort.description }
+				})),
+				...resolved.reasoning.defaultEffort === void 0 ? {} : { defaultEffort: resolved.reasoning.defaultEffort }
+			};
+			return {
+				id: model.id,
+				name: model.name,
+				...model.description === void 0 ? {} : { description: model.description },
+				...reasoning === void 0 ? {} : { reasoning },
+				...model.badge === void 0 ? {} : { badge: model.badge }
+			};
+		}));
+		return {
+			kind: "group",
+			group: {
+				id: provider.id,
+				name: provider.name,
+				models: entries
+			}
+		};
+	} catch (error) {
+		return {
+			kind: "failure",
+			failure: {
+				id: provider.id,
+				name: provider.name,
+				message: error instanceof Error ? error.message : String(error)
+			}
+		};
+	}
+}
 /**
 * Build the browser model catalog without requiring a Session.
 * @param ctx - Host context carrying the live LLM registry.
@@ -534,46 +575,7 @@ const continuationProjectionDefinition = {
 */
 async function buildModelCatalog(ctx, defaultSelection = ctx.agentDefaultModel.currentSelection()) {
 	const providers = ctx.llm.listProviders();
-	const catalog = await Promise.all(providers.map(async (provider) => {
-		try {
-			const models = await ctx.llm.listModels(provider.id);
-			const entries = await Promise.all(models.map(async (model) => {
-				const resolved = await ctx.llm.resolveModelInfo(provider.id, model.id);
-				const reasoning = resolved.reasoning === void 0 ? void 0 : {
-					efforts: resolved.reasoning.efforts.map((effort) => ({
-						id: effort.id,
-						name: effort.name,
-						...effort.description === void 0 ? {} : { description: effort.description }
-					})),
-					...resolved.reasoning.defaultEffort === void 0 ? {} : { defaultEffort: resolved.reasoning.defaultEffort }
-				};
-				return {
-					id: model.id,
-					name: model.name,
-					...model.description === void 0 ? {} : { description: model.description },
-					...reasoning === void 0 ? {} : { reasoning },
-					...model.badge === void 0 ? {} : { badge: model.badge }
-				};
-			}));
-			return {
-				kind: "group",
-				group: {
-					id: provider.id,
-					name: provider.name,
-					models: entries
-				}
-			};
-		} catch (error) {
-			return {
-				kind: "failure",
-				failure: {
-					id: provider.id,
-					name: provider.name,
-					message: error instanceof Error ? error.message : String(error)
-				}
-			};
-		}
-	}));
+	const catalog = await Promise.all(providers.map(provider => readModelGroup(ctx, provider)));
 	const groups = catalog.flatMap((item) => item.kind === "group" ? [item.group] : []).filter((group) => group.models.length > 0);
 	return {
 		default: { ...defaultSelection },
@@ -4107,7 +4109,7 @@ let SessionController = (() => {
 		* @returns provider-grouped models, the deployment default, and isolated provider failures.
 		*/
 		modelCatalog() {
-			return buildModelCatalog(this.ctx);
+			return browserModelCatalog(this.ctx.llm, provider => readModelGroup(this.ctx, provider), this.ctx.agentDefaultModel.currentSelection());
 		}
 		/**
 		* Report whether this deployment can hand a Session workspace path to a native desktop.
