@@ -235,7 +235,7 @@ def promote(run_id, commit, plans):
         details = {'kind': type(error).__name__}
         if isinstance(error, subprocess.CalledProcessError) and error.stderr:
             lines = error.stderr.decode(errors='replace').splitlines()
-            phases = [line for line in lines if line.startswith('ExpectError: ') or line.startswith('TimeoutError: ')]
+            phases = [line for line in lines if line.startswith(('ExpectError: ', 'TimeoutError: ', 'Error: History page did not append '))]
             if phases:
                 details['browserPhase'] = phases[0][:900]
         try:

@@ -1,8 +1,17 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
+import { hasPendingTurn } from '../ops/activity.mjs'
 
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8')
+
+test('an attached session with an empty queue permits cutover', () => {
+  assert.equal(hasPendingTurn({ running: false, queue: [], pendingInput: [] }), false)
+  assert.equal(hasPendingTurn({ running: false, queue: null, pendingInput: [] }), false)
+  assert.equal(hasPendingTurn({ running: true, queue: [], pendingInput: [] }), true)
+  assert.equal(hasPendingTurn({ running: false, queue: [{}], pendingInput: [] }), true)
+  assert.equal(hasPendingTurn({ running: false, queue: null, pendingInput: [{}] }), true)
+})
 
 test('deployment remains pull-only and publishes main builds after Playwright', () => {
   const yaml = read('../.github/workflows/pipeline.yml')

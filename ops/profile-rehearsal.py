@@ -222,6 +222,13 @@ def main():
         print(json.dumps({'port': port, 'pid': process.pid}), flush=True)
         browser = None
         if args.browser:
+            request = {'address': {'kind': 'session', 'sessionId': target}, 'maxMessages': 120}
+            latest, _ = http_rpc(port, token, 'session/page', {'request': request}, 20)
+            assert latest and latest['ok']
+            first = latest['value']['records'][0]['event']['seq']
+            request.update(throughSeq=latest['value']['cursor'], beforeSeq=first)
+            older, _ = http_rpc(port, token, 'session/page', {'request': request}, 20)
+            assert older and older['ok'] and older['value']['records'][-1]['event']['seq'] == first - 1
             result = subprocess.run([NODE, 'ops/isolated-browser.mjs', str(port), str(log), target], cwd=ROOT,
                 capture_output=True, creationflags=subprocess.CREATE_NO_WINDOW, timeout=155)
             if result.returncode:

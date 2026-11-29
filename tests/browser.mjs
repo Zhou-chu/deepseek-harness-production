@@ -9,13 +9,13 @@ export async function launchToken(log) {
   return [...text.matchAll(/https?:\/\/[^\s/]+\/\?token=([A-Za-z0-9_-]+)/g)].at(-1)?.[1]
 }
 
-export async function inspectHistory({ origin, token, sid, requireRecent, production = false }, expect) {
+export async function inspectHistory({ origin, token, sid, requireRecent, edge = false }, expect) {
   const auth = await request.newContext({ baseURL: origin })
   let browser
   try {
     const login = await auth.get('/?token=' + encodeURIComponent(token), { timeout: 25000 })
     if (!login.ok()) throw new Error('Launch authentication failed')
-    browser = await chromium.launch(production ? { channel: 'msedge' } : {})
+    browser = await chromium.launch(edge ? { channel: 'msedge' } : {})
     const context = await browser.newContext({ storageState: await auth.storageState() })
     const page = await context.newPage()
     await page.addInitScript(() => performance.setResourceTimingBufferSize(3000))
@@ -25,14 +25,41 @@ export async function inspectHistory({ origin, token, sid, requireRecent, produc
     const list = []
     const history = []
     const requests = new Map()
+    const pageRequests = new Map()
     page.on('request', req => {
       const path = new URL(req.url()).pathname
       if (!['/api/session/list', '/api/session/page', '/api/session/events'].includes(path) || req.method() !== 'POST') return
       try {
         const args = req.postDataJSON()?.payload?.args
         if (path.endsWith('/list')) requests.set(req, { ms: performance.now(), cursor: args?._request?.cursor ?? null })
-        else if (args?.request?.address?.sessionId === sid && Number.isInteger(args?.request?.beforeSeq)) history.push(args.request.beforeSeq)
+        else if (args?.request?.address?.sessionId === sid) {
+          const before = args.request.beforeSeq ?? null
+          const entry = { before, path, requested: performance.now() }
+          pageRequests.set(req, entry)
+          if (Number.isInteger(before)) history.push(before)
+        }
       } catch {}
+    })
+    page.on('response', response => {
+      const entry = pageRequests.get(response.request())
+      if (!entry) return
+      entry.httpStatus = response.status()
+      entry.responseMs = Math.round(performance.now() - entry.requested)
+      if (entry.path.endsWith('/page')) {
+        void response.json().then(({ result }) => {
+          entry.ok = result?.ok
+          if (result?.ok) {
+            const records = result.value.records
+            entry.records = records?.length
+            entry.first = records?.[0]?.event?.seq
+            entry.hasMore = result.value.hasMore
+          } else entry.error = result?.error?.code
+        }).catch(() => {})
+      }
+    })
+    page.on('requestfailed', req => {
+      const entry = pageRequests.get(req)
+      if (entry) entry.failed = true
     })
     page.on('requestfinished', req => {
       const stat = requests.get(req)
@@ -58,6 +85,7 @@ export async function inspectHistory({ origin, token, sid, requireRecent, produc
     const sidebarMs = Math.round(performance.now() - start)
     const clicked = performance.now()
     await row.click({ timeout: 12000 })
+    await expect(row).toHaveAttribute('aria-selected', 'true')
     const flow = page.locator('[data-chat-flow]')
     const seats = flow.locator('[data-chat-node-key]')
     await seats.first().waitFor({ timeout: 25000, state: 'attached' })
@@ -72,12 +100,26 @@ export async function inspectHistory({ origin, token, sid, requireRecent, produc
     for (let i = 0; i < 3; i++) {
       const button = flow.locator('[data-chat-history="idle"] button:not(:disabled)')
       await button.waitFor({ timeout: 15000, state: 'attached' })
-      const count = snapshots.at(-1).nodes
+      const first = await seats.first().getAttribute('data-chat-node-key')
+      const ranges = new Set(history).size
       await button.evaluate(element => element.click())
-      await expect.poll(() => seats.count(), { timeout: 22000, message: 'Older history was prepended' }).toBeGreaterThan(count)
+      try {
+        await expect.poll(async () => new Set(history).size > ranges && await seats.count() > 0
+          && await seats.first().getAttribute('data-chat-node-key', { timeout: 500 }) !== first,
+          { timeout: 22000, message: 'Older history was prepended' }).toBe(true)
+        await expect(row).toHaveAttribute('aria-selected', 'true')
+      } catch {
+        const state = await flow.locator('[data-chat-history]').getAttribute('data-chat-history', { timeout: 500 }).catch(() => null)
+        const selected = await row.getAttribute('aria-selected', { timeout: 500 }).catch(() => null)
+        throw new Error('History page did not append ' + JSON.stringify({ page: i + 1, previous: snapshots.at(-1).nodes,
+          nodes: await seats.count(), state, selected, requests: [...pageRequests.values()].slice(-8) }))
+      }
       snapshots.push(await snapshot())
     }
-    expect(new Set(history).size).toBeGreaterThanOrEqual(3)
+    const olderRanges = [...new Set(history)]
+    expect(olderRanges.length).toBeGreaterThanOrEqual(3)
+    expect(olderRanges.every((before, i) => i === 0 || before < olderRanges[i - 1]),
+      'Each history request moved further back').toBe(true)
     for (const field of ['markdown', 'tables', 'code', 'tools']) expect(snapshots.some(s => s[field] > 0), field).toBe(true)
     await expect(page.locator('[data-session-archive]')).toHaveCount(0)
     await expect(page.locator('body')).not.toContainText('256 MiB replay budget')
@@ -96,7 +138,8 @@ export async function inspectHistory({ origin, token, sid, requireRecent, produc
       expect(sidebarMs, 'GTEP is available in the sidebar after a cold navigation').toBeLessThan(35000)
     }
     expect(list.length).toBeGreaterThan(0)
-    return { sidebarMs, openMs, list, timing, historyPages: snapshots, olderRanges: new Set(history).size }
+    return { sidebarMs, openMs, list, timing, historyPages: snapshots, olderRanges: olderRanges.length,
+      pageRequests: [...pageRequests.values()].filter(entry => entry.before !== null) }
   } finally {
     if (browser) await browser.close()
     await auth.dispose()

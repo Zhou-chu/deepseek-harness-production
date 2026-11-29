@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { randomUUID } from 'node:crypto'
 import { inspectHistory, launchToken } from '../tests/browser.mjs'
+import { hasPendingTurn } from './activity.mjs'
 
 const [base, mode] = process.argv.slice(2)
 const origin = 'http://127.0.0.1:3199'
@@ -48,7 +49,7 @@ if (mode === 'idle') {
   const active = (await get('/thoughtdag/api/sessions')).sessions
   for (const row of active) {
     const state = await rpc('session/state', { request: { sessionId: row.id } })
-    if (state.running || state.queue || state.pendingInput?.length) throw new Error('Harness has an active turn')
+    if (hasPendingTurn(state)) throw new Error('Harness has an active turn')
   }
   proof = { idle: true }
 } else {
@@ -60,7 +61,9 @@ if (mode === 'idle') {
   const older = await rpc('session/page', { request: { address, maxMessages: 120, throughSeq: latest.cursor, beforeSeq: first } })
   if (older.records.at(-1).event.seq !== first - 1) throw new Error('History range is discontinuous')
   proof = { replayLimitMiB: 256, archivePages: 2, browser: null }
-  if (mode === 'browser') proof.browser = await inspectHistory({ origin, token, sid, production: true, requireRecent: true }, expect)
+  if (mode === 'browser' || mode === 'history') {
+    proof.browser = await inspectHistory({ origin, token, sid, edge: true, requireRecent: mode === 'browser' }, expect)
+  }
 }
 const currentDispatch = JSON.parse((await readFile(dispatchPath, 'utf8')).replace(/^\uFEFF/, ''))
 if (currentDispatch.pid !== dispatch.pid) throw new Error('Harness was replaced during the test')
