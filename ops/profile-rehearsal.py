@@ -224,6 +224,29 @@ def stage_bridge(home, runtime, archive):
     return dest / 'plugin/archive-bridge.mjs'
 
 
+def secondary_archive_session(primary_archive, home, target):
+    """Find a distinct, matching archive manifest in the same isolated fixture."""
+    matches = []
+    for candidate in sorted(primary_archive.parent.parent.glob('*/manifest.json')):
+        if candidate == primary_archive:
+            continue
+        manifest = json.loads(candidate.read_text(encoding='utf-8-sig'))
+        session_id = manifest.get('id')
+        if not isinstance(session_id, str) or not re.fullmatch(r'session-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}', session_id):
+            continue
+        if session_id == target:
+            continue
+        original = next((home / 'sessions').glob(f'*/{session_id}/session.v4.jsonl.zstd'), None)
+        if original is None:
+            continue
+        stat = original.stat()
+        if stat.st_size == manifest.get('compressedSourceBytes') and stat.st_mtime_ns // 1_000_000 == manifest.get('modifiedSourceMs'):
+            matches.append(session_id)
+    if len(set(matches)) != 1:
+        raise RuntimeError('Expected one distinct oversized archive fixture matching the isolated sessions')
+    return matches[0]
+
+
 def main():
     cli = argparse.ArgumentParser()
     cli.add_argument('stage', type=Path)
@@ -328,9 +351,7 @@ def main():
         assert guard.read_bytes().count(b'const SESSION_REPLAY_MAX_BYTES = 256 * 1024 * 1024;') == 1
         proof['replayLimitMiB'] = 256
         if args.check_over_budget:
-            candidates = sorted((BASE / 'source/home/.native-history').glob('gtep-2*/manifest.json'))
-            other = next(json.loads(item.read_text(encoding='utf8'))['id'] for item in candidates)
-            assert other != target and next((home / 'sessions').glob(f'*/{other}/session.v4.jsonl.zstd'))
+            other = secondary_archive_session(archive, home, target)
             refusal, ms = http_rpc(port, token, 'session/page', {'request': {
                 'address': {'kind': 'session', 'sessionId': other}, 'maxMessages': 50}}, 40)
             assert refusal and not refusal['ok'] and '256 MiB replay budget' in refusal['error']['message']
