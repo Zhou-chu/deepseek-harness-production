@@ -106,6 +106,20 @@ var SessionCorpus = class {
 		signal?.throwIfAborted();
 		const persistence = this._persistence;
 		const persisted = persistence === void 0 ? [] : await listPersisted(persistence, signal);
+		return this.mergeSessionRecords(persisted, signal);
+	}
+	async listSidebarSessions(options, signal) {
+		const persistence = this._persistence;
+		if (typeof persistence?.listSidebar !== "function") {
+			return { records: await this.listSessions(signal), hasOlder: false };
+		}
+		const liveIds = this._ctx.sessions.list().map((session) => session.id);
+		const { records, hasOlder } = await persistence.listSidebar({
+			...options, include: [...liveIds, ...options.include],
+		}, signal);
+		return { records: this.mergeSessionRecords(records, signal), hasOlder };
+	}
+	mergeSessionRecords(persisted, signal) {
 		signal?.throwIfAborted();
 		const records = /* @__PURE__ */ new Map();
 		for (const { header, formatStatus } of persisted) records.set(header.id, {
@@ -1139,6 +1153,9 @@ var SessionQueryEngine = class extends Service {
 	*/
 	listSessions(signal) {
 		return this._corpus.listSessions(signal);
+	}
+	listSidebarSessions(options, signal) {
+		return this._corpus.listSidebarSessions(options, signal);
 	}
 	/**
 	* Read and replay-validate one complete logical session log without making it live.

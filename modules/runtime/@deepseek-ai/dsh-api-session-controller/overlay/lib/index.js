@@ -2883,9 +2883,12 @@ var ApiSessionList = class {
 	* @param signal - optional cancellation for persistence reads and summary generation.
 	* @returns visible Session summaries ordered by activity.
 	*/
-	async list(signal) {
+	async list(signal, sidebar) {
 		signal?.throwIfAborted();
-		const records = await this.ctx.sessionQuery.listSessions(signal);
+		const query = this.ctx.sessionQuery;
+		const { records, hasOlder } = sidebar === undefined || typeof query.listSidebarSessions !== "function"
+			? { records: await query.listSessions(signal), hasOlder: false }
+			: await query.listSidebarSessions(sidebar, signal);
 		signal?.throwIfAborted();
 		const items = [];
 		const cold = [];
@@ -2912,7 +2915,7 @@ var ApiSessionList = class {
 		}
 		signal?.throwIfAborted();
 		items.sort((left, right) => right.updatedAt - left.updatedAt);
-		return items;
+		return { items, hasOlder };
 	}
 	summarizeCold({ header, formatStatus }) {
 		const projections = this.projectionsFor(header, void 0);
@@ -4035,10 +4038,19 @@ let SessionController = (() => {
 		* @returns visible Session summaries ordered by activity.
 		*/
 		async list(_request, signal) {
-			return { items: (await this.listState.list(signal)).filter((item) => this.ctx.remoteAccess.allows({
-				kind: "session",
-				id: item.sessionId
-			})) };
+			const sidebar = _request.cursor === "sidebar:recent" && principalOf(this.ctx.invocation) === undefined
+				? {
+					limit: 64,
+					include: [...this.ctx.workspaceRegistry.pinnedSessionIds,
+						...(_request.include ?? []).slice(0, 128).filter(id => id.length > 0 && id.length <= 256)],
+					exclude: [...this.ctx.workspaceRegistry.archivedSessionIds],
+				}
+				: undefined;
+			const { items, hasOlder } = await this.listState.list(signal, sidebar);
+			return {
+				items: items.filter((item) => this.ctx.remoteAccess.allows({ kind: "session", id: item.sessionId })),
+				...(hasOlder ? { hasOlder } : {}),
+			};
 		}
 		/**
 		* Search visible Session content without resuming an Agent. A non-owner

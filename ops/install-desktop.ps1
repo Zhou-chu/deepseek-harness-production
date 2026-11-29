@@ -9,17 +9,22 @@ $identity = [Security.Principal.WindowsIdentity]::GetCurrent().Name
 if ($Archive -notmatch '^source/home/\.native-history/[a-zA-Z0-9_-]+$') { throw 'Invalid archive path' }
 if (-not (Test-Path -LiteralPath (Join-Path 'E:/DeepSeekHarness-3199' "$Archive/manifest.json"))) { throw 'Missing local archive' }
 New-Item -ItemType Directory -Path "$control/ops", "$control/tests" -Force | Out-Null
-foreach ($name in 'desktop.py','bundle.py','production-probe.mjs','fixture-preflight.mjs','sentry.mjs') {
+foreach ($name in 'desktop.py','bundle.py','production-probe.mjs','profile-rehearsal.py','sidebar-trace.mjs','isolated-browser.mjs','sentry.mjs') {
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot $name) -Destination "$control/ops/$name" -Force
 }
 Copy-Item -LiteralPath "$root/tests/browser.mjs" -Destination "$control/tests/browser.mjs" -Force
 Copy-Item -LiteralPath "$root/package.json", "$root/package-lock.json" -Destination $control -Force
-$tools = @{}
+$tools = @{python=$python}
 foreach ($exe in 'gh','node','pwsh') { $tools[$exe] = (Get-Command $exe -ErrorAction Stop).Source }
 $fixture = Join-Path (Split-Path $root -Parent) 'dsh-sidebar-real-20261129/home'
 @{gtepArchive=$Archive;tools=$tools;fixtureHome=$fixture;allowVerifiedLocalReleases=$true} | ConvertTo-Json -Depth 3 | Set-Content -LiteralPath "$base/desktop.json" -Encoding utf8
 & npm.cmd ci --prefix $control --ignore-scripts --no-audit --no-fund
 if ($LASTEXITCODE -ne 0) { throw 'Installing desktop controller dependencies failed' }
+& $python -c 'import yaml'
+if ($LASTEXITCODE -ne 0) {
+    & $python -m pip install 'PyYAML==6.0.3'
+    if ($LASTEXITCODE -ne 0) { throw 'Installing the production profile parser failed' }
+}
 $action = New-ScheduledTaskAction -Execute $python -Argument "`"$control/ops/desktop.py`"" -WorkingDirectory $control
 $trigger = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(1) -RepetitionInterval (New-TimeSpan -Minutes 5)
 $principal = New-ScheduledTaskPrincipal -UserId $identity -LogonType Interactive -RunLevel Limited

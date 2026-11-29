@@ -66,7 +66,7 @@ test('production runtime renders and pages the native history on a clean fixture
   try {
     await expect.poll(() => Boolean(match) || child.exitCode !== null, { timeout: 120000 }).toBe(true)
     expect(Boolean(match), 'Isolated Harness announced readiness').toBe(true)
-    const result = await inspectHistory({ origin: `http://127.0.0.1:${match[1]}`, token: match[2], sid: fixtureId, requireRecent: false }, expect)
+    const result = await inspectHistory({ origin: `http://127.0.0.1:${match[1]}`, token: match[2], sid: fixtureId, requireRecent: true }, expect)
     expect(result.historyPages.length).toBe(4)
   } finally {
     child.kill()

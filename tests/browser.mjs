@@ -18,6 +18,7 @@ export async function inspectHistory({ origin, token, sid, requireRecent, produc
     browser = await chromium.launch(production ? { channel: 'msedge' } : {})
     const context = await browser.newContext({ storageState: await auth.storageState() })
     const page = await context.newPage()
+    await page.addInitScript(() => performance.setResourceTimingBufferSize(3000))
     const preview = page.getByRole('dialog').filter({ has: page.getByRole('heading', { name: /Preview Notice|预览提示|预览公告/ }) })
     const proceed = preview.getByRole('button', { name: /Continue|继续/ })
     await page.addLocatorHandler(proceed, button => button.click(), { times: 1 })
@@ -80,9 +81,21 @@ export async function inspectHistory({ origin, token, sid, requireRecent, produc
     for (const field of ['markdown', 'tables', 'code', 'tools']) expect(snapshots.some(s => s[field] > 0), field).toBe(true)
     await expect(page.locator('[data-session-archive]')).toHaveCount(0)
     await expect(page.locator('body')).not.toContainText('256 MiB replay budget')
-    if (requireRecent) expect(list.some(t => t.cursor === 'sidebar:recent')).toBe(true)
+    const timing = await page.evaluate(() => {
+      const resources = performance.getEntriesByType('resource');
+      return { assetRequests: resources.filter(row => row.initiatorType === 'script').length, requests: resources.filter(row => new URL(row.name).pathname === '/api/session/list').map(row => ({
+        startedAt: Math.round(performance.timeOrigin + row.startTime), queuedMs: Math.round(row.requestStart - row.startTime),
+        responseMs: Math.round(row.responseStart - row.requestStart), downloadMs: Math.round(row.responseEnd - row.responseStart),
+        totalMs: Math.round(row.duration), server: row.serverTiming.map(entry => [entry.name, entry.duration]),
+      })) }
+    })
+    if (requireRecent) {
+      const recent = list.find(t => t.cursor === 'sidebar:recent')
+      expect(recent, 'The browser used the recent-session RPC').toBeDefined()
+      expect(recent.ms, 'Recent-session RPC duration in the browser ' + JSON.stringify(timing)).toBeLessThan(12000)
+    }
     expect(list.length).toBeGreaterThan(0)
-    return { sidebarMs, openMs, list, historyPages: snapshots, olderRanges: new Set(history).size }
+    return { sidebarMs, openMs, list, timing, historyPages: snapshots, olderRanges: new Set(history).size }
   } finally {
     if (browser) await browser.close()
     await auth.dispose()

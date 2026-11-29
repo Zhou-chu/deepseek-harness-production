@@ -57,7 +57,12 @@
     "src/css-modules.d.ts": "e28410d74a0d763364c04fa690c2ca2202ad3019c74f8f5205e8dc6cba69c02f",
     "src/index.ts": "7a4f9356cd158169c0e87d92eee6871ca6b1527851fb905a9c5ab8d9e87cd864"
   },
-  "overlays": {},
+  "overlays": {
+    "lib/client.js": {
+      "sha256": "7d49afbddeb0a99f7995674f5cb0d91ac57553fcaefbc58a98a2704318e885b6",
+      "sourceSha256": "3ff4116dc91b7dc5cc57e7672e0d7935f992b339be3444a7a72992df218765ba"
+    }
+  },
   "package": "@deepseek-ai/dsh-client-ui-workspace",
   "version": "0.2.2-rc.5"
 }

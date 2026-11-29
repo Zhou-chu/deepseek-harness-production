@@ -149,36 +149,69 @@ def qualify_isolated(plans):
     index = fixture / '.native-history' / Path(settings['gtepArchive']).name / 'manifest.json'
     assert index.is_file()
     production_runtime = BASE / 'runtime/0.2.2-rc.5'
+    live_plugins = BASE / 'source/home/profiles/web/node_modules'
+    companion_name = '@deepseek-harness/dsh-companion-connector'
+    companion = (live_plugins / companion_name).resolve(strict=True)
+    assert companion.is_relative_to(BASE.resolve())
+    bridge = (BASE / settings['gtepArchive'] / 'plugin').resolve(strict=True)
     with tempfile.TemporaryDirectory(prefix='dsh-desktop-preflight-') as stage:
         stage = Path(stage).resolve()
         runtime = stage / 'runtime'
         home = stage / 'home'
+        staged_plugins = home / 'profiles/web/node_modules'
         copy_tree(production_runtime, runtime)
-        copy_tree(fixture / 'sessions', home / 'sessions')
+        home.mkdir(exist_ok=True)
+        run('node', '-e', 'require("node:fs").symlinkSync(process.argv[1], process.argv[2], "junction")',
+            str(fixture / 'sessions'), str(home / 'sessions'))
         copy_tree(fixture / 'storages/session_projcache', home / 'storages/session_projcache')
         shutil.copy2(fixture / 'storages/workspace.json', home / 'storages/workspace.json')
+        copy_tree(live_plugins, staged_plugins)
+        if not (staged_plugins / companion_name / 'package.json').is_file():
+            copy_tree(companion, staged_plugins / companion_name)
         for _, path, _, content in plans:
             if path.is_relative_to(production_runtime):
                 replace(runtime / path.relative_to(production_runtime), content)
-        return json.loads(run('node', 'ops/fixture-preflight.mjs', str(runtime), str(home), str(index), timeout=290))
+            elif path.is_relative_to(live_plugins):
+                replace(staged_plugins / path.relative_to(live_plugins), content)
+            elif path.is_relative_to(companion):
+                replace(staged_plugins / companion_name / path.relative_to(companion), content)
+            elif path.is_relative_to(bridge):
+                replace(stage / 'bridge-overrides' / path.name, content)
+        python = settings.get('tools', {}).get('python', 'python.exe')
+        try:
+            result = run(python, 'ops/profile-rehearsal.py', str(stage), str(runtime), str(index),
+                '--require-fast', '--browser', '--check-over-budget', timeout=420)
+            return json.loads(result.decode().splitlines()[-1])
+        finally:
+            latest = max(stage.glob('run-*'), default=None)
+            if latest is not None:
+                saved = OPS / 'preflight-logs' / latest.name
+                saved.mkdir(parents=True, exist_ok=True)
+                for name in ('runtime.err.log', 'browser.err.log', 'list.json', 'browser.json', 'verified.json'):
+                    if (latest / name).is_file(): shutil.copyfile(latest / name, saved / name)
 
 
 def promote(run_id, commit, plans):
     changed = [(key, target, before, content) for key, target, before, content in plans if before != content]
     if not changed:
         return {'phase': 'already-installed', 'qualification': probe('archive')}
+    profile = BASE / 'source/home/profiles/web'
+    config_paths = [profile / name for name in ('package.json','cordis.yml','cordis.patch.yml','compatibility.json')]
+    config_paths.append(BASE / 'desktop-host.patch.yml')
+    fingerprint = sha(b'\0'.join([commit.encode(), *(file.read_bytes() if file.exists() else b'' for file in config_paths),
+        *(sha(before).encode() if before is not None else b'' for _, _, before, _ in plans)]))
+    qualified = OPS / ('qualification-' + fingerprint + '.json')
     try:
-        probe('idle')
-    except subprocess.SubprocessError:
-        return {'phase': 'deferred'}
-    try:
-        qualification = qualify_isolated(plans)
+        qualification = read(qualified)
+        if qualification is None:
+            qualification = qualify_isolated(plans)
+            write(qualified, qualification)
     except Exception as error:
         return {'phase': 'rejected-in-isolation', 'kind': type(error).__name__}
     try:
         probe('idle')
     except subprocess.SubprocessError:
-        return {'phase': 'deferred'}
+        return {'phase': 'deferred', 'isolation': qualification, 'commit': commit}
     snapshot = OPS / 'backups' / str(run_id)
     snapshot.mkdir(parents=True, exist_ok=True)
     write(snapshot / 'files.json', [{'path': key, 'previousSha256': sha(before) if before is not None else None,

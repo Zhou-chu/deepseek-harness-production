@@ -2425,7 +2425,12 @@ var JsonlSessionPersistence = class extends SessionPersistence {
 	* Queued tasks of a cancelled listing run and reject at their signal check.
 	*/
 	listLimit;
+	/** The recent list uses a separate admission queue with the same global I/O limit. */
+	sidebarListLimit;
 	rootEncodingCheck;
+	sidebarCatalog;
+	sidebarRefresh;
+	sidebarLifetime = new AbortController();
 	generationFormat;
 	/**
 	* Bounded LRU of parsed, validated stored logs keyed by session id and
@@ -2445,7 +2450,14 @@ var JsonlSessionPersistence = class extends SessionPersistence {
 		if (sessionFormatCatalog.currentVersion !== SESSION_FORMAT_VERSION) throw new Error(`session-persistence-jsonl: format catalog v${sessionFormatCatalog.currentVersion} does not match Session v${SESSION_FORMAT_VERSION}`);
 		this.root = resolve(config.root);
 		this.compression = config.compression ?? DEFAULT_COMPRESSION;
-		this.listLimit = pLimit(config.listConcurrency ?? DEFAULT_LIST_CONCURRENCY);
+		const listConcurrency = config.listConcurrency ?? DEFAULT_LIST_CONCURRENCY;
+		const listingIo = pLimit(listConcurrency);
+		const catalogQueue = pLimit(listConcurrency);
+		const sidebarQueue = pLimit(Math.min(listConcurrency, 2));
+		// Limit admission from each queue before it joins the shared I/O limiter.
+		// A full scan cannot put all of its queued work ahead of the next sidebar read.
+		this.listLimit = (task) => catalogQueue(() => listingIo(task));
+		this.sidebarListLimit = (task) => sidebarQueue(() => listingIo(task));
 		this.generationFormat = {
 			currentVersion: sessionFormatCatalog.currentVersion,
 			encodeHeader: (header, inheritedEventCount) => sessionFormatCatalog.encodeCurrentHeader(header, inheritedEventCount),
@@ -2453,6 +2465,7 @@ var JsonlSessionPersistence = class extends SessionPersistence {
 			isUnsupportedMigrationError: (error) => error instanceof SessionFormatUnsupportedMigrationError
 		};
 		this.assertUsableRoot();
+		ctx.effect(() => () => this.sidebarLifetime.abort(), "jsonl.sidebarCatalog");
 	}
 	/**
 	* Refusal-diagnostics hook: the absolute target path, without touching the filesystem.
@@ -2617,6 +2630,7 @@ var JsonlSessionPersistence = class extends SessionPersistence {
 	* @returns one snapshot per session, in no promised order.
 	*/
 	async list(options) {
+		const catalogStartedAt = performance.now();
 		const signal = options?.signal;
 		const snapshots = [];
 		const listed = /* @__PURE__ */ new Set();
@@ -2638,9 +2652,15 @@ var JsonlSessionPersistence = class extends SessionPersistence {
 				return;
 			}
 		}));
+		const inventory = [];
 		for (const entry of statted) {
 			if (entry === void 0) continue;
 			const { artifact, identity } = entry;
+			inventory.push(this.sidebarEntry({
+				sourcePath: artifact.path,
+				sourceVersion: artifact.sourceVersion,
+				currentPath: join(dirname(artifact.path), generationLogFilename(sessionFormatCatalog.currentVersion, this.compression)),
+			}, Number(identity.mtimeNs / 1000000n), Number(identity.size), { header: artifact.header, formatStatus: artifact.formatStatus }));
 			listed.add(artifact.header.id);
 			snapshots.push({
 				header: artifact.header,
@@ -2658,6 +2678,7 @@ var JsonlSessionPersistence = class extends SessionPersistence {
 			revision: entry.revision
 		});
 		signal?.throwIfAborted();
+		this.rememberSidebarCatalog(catalogStartedAt, inventory);
 		return snapshots;
 	}
 	/** Resolve and read one stored log, refusing loudly when the artifact is absent. */
@@ -3081,11 +3102,11 @@ var JsonlSessionPersistence = class extends SessionPersistence {
 		}
 	}
 	/** Enumerate selected physical generations without interpreting their headers or bodies. */
-	async listGenerations(signal) {
+	async listGenerations(signal, limit = this.listLimit) {
 		return (await this.mapSessionDirectories((dir) => {
 			signal?.throwIfAborted();
 			return this.resolveGenerationInDirectory(dir, signal);
-		}, signal)).filter((source) => source !== void 0);
+		}, signal, limit)).filter((source) => source !== void 0);
 	}
 	/**
 	* Apply `task` to every Session directory through the shared listing
@@ -3096,8 +3117,7 @@ var JsonlSessionPersistence = class extends SessionPersistence {
 	* @param signal - optional cancellation for directory listings.
 	* @returns per-directory results in traversal order.
 	*/
-	async mapSessionDirectories(task, signal) {
-		const limit = this.listLimit;
+	async mapSessionDirectories(task, signal, limit = this.listLimit) {
 		const projects = await settleLimited(limit, await limit(() => this.listProjectDirs(signal)), (project) => this.listSessionDirs(project, signal));
 		const dirs = [];
 		let projectFailure;
@@ -3135,12 +3155,120 @@ var JsonlSessionPersistence = class extends SessionPersistence {
 		signal?.throwIfAborted();
 		return hash.digest("hex");
 	}
-	async listArtifacts(signal) {
+	sidebarEntry(generation, mtime, size, record) {
+		return { generation, mtime, size, record, key: basename(dirname(generation.sourcePath)) };
+	}
+	rememberSidebarCatalog(startedAt, entries) {
+		if (this.sidebarCatalog?.startedAt > startedAt) return;
+		// Keep only catalog metadata and validated first-frame headers under a byte budget.
+		let bytes = 0;
+		const retained = [];
+		for (const entry of entries) {
+			const { generation, key, record } = entry;
+			bytes += 128 + 2 * (generation.sourcePath.length + generation.currentPath.length + key.length);
+			if (bytes > 8 * 1024 * 1024) { this.sidebarCatalog = void 0; return; }
+			const headerBytes = record === void 0 ? 0 : 256 + 2 * JSON.stringify(record).length;
+			if (bytes + headerBytes <= 8 * 1024 * 1024) {
+				retained.push(record === void 0 ? entry : { ...entry, record: structuredClone(record) });
+				bytes += headerBytes;
+			} else retained.push({ ...entry, record: void 0 });
+		}
+		this.sidebarCatalog = { startedAt, observedAt: performance.now(), entries: retained };
+	}
+	async readSidebarCatalog(signal, limit) {
+		const previous = new Map(this.sidebarCatalog?.entries.map(entry => [entry.generation.sourcePath, entry]));
+		const generations = await this.listGenerations(signal, limit);
+		return settledValues(await settleLimited(limit, generations, async (generation) => {
+			signal?.throwIfAborted();
+			try {
+				const identity = await stat(generation.sourcePath, { bigint: true });
+				const mtime = Number(identity.mtimeNs / 1000000n);
+				const size = Number(identity.size);
+				const old = previous.get(generation.sourcePath);
+				return this.sidebarEntry(generation, mtime, size, old?.mtime === mtime && old.size === size ? old.record : void 0);
+			} catch (error) {
+				signal?.throwIfAborted();
+				if (!isENOENT(error)) throw error;
+				return undefined;
+			}
+		})).filter((entry) => entry !== undefined);
+	}
+	refreshSidebarCatalog() {
+		if (this.sidebarRefresh !== void 0) return this.sidebarRefresh;
+		const startedAt = performance.now();
+		this.sidebarRefresh = this.readSidebarCatalog(this.sidebarLifetime.signal, this.listLimit).then(entries => {
+			this.rememberSidebarCatalog(startedAt, entries);
+			return entries;
+		}).finally(() => {
+			this.sidebarRefresh = void 0;
+		});
+		return this.sidebarRefresh;
+	}
+	// A completed catalog listing already enumerated every session directory and statted its generation.
+	async listSidebar({ include, exclude, limit }, signal) {
+		const pending = [...this.tracker.pendingEntries()];
+		signal?.throwIfAborted();
+		await this.ensureRootEncoding();
+		const sidebarLimit = this.sidebarListLimit;
+		const known = this.sidebarCatalog;
+		const available = known?.entries ?? await this.refreshSidebarCatalog();
+		signal?.throwIfAborted();
+		if (known !== void 0 && performance.now() - known.observedAt >= 30000) {
+			void this.refreshSidebarCatalog().catch(() => {});
+		}
+		const includedKeys = new Set(include.map(encodeSegment));
+		const excludedKeys = new Set(exclude.map(encodeSegment));
+		const byKey = new Map();
+		const cachedHeaders = new Map();
+		for (const entry of available) {
+			if (entry.record !== void 0) cachedHeaders.set(entry.generation, entry.record);
+			const sameKey = byKey.get(entry.key) ?? [];
+			sameKey.push(entry.generation);
+			byKey.set(entry.key, sameKey);
+		}
+		const selectedKeys = new Set(includedKeys);
+		const newest = available.filter((entry) => !excludedKeys.has(entry.key) && !includedKeys.has(entry.key));
+		newest.sort((left, right) => right.mtime - left.mtime || left.generation.sourcePath.localeCompare(right.generation.sourcePath));
+		for (const entry of newest.slice(0, limit)) selectedKeys.add(entry.key);
+		const selected = [...selectedKeys].flatMap((key) => byKey.get(key) ?? []);
+		const loaded = new Set(selected);
+		const records = [];
+		const ids = new Set();
+		while (selected.length > 0) {
+			const sources = selected.splice(0);
+			const batch = [];
+			const missing = [];
+			for (const source of sources) {
+				const record = cachedHeaders.get(source);
+				if (record === void 0) missing.push(source);
+				else batch.push(record);
+			}
+			if (missing.length > 0) batch.push(...await this.listArtifacts(signal, missing, sidebarLimit));
+			for (const { header, formatStatus } of batch) {
+				if (ids.has(header.id)) throw new Error(`duplicate JSONL session id "${header.id}" appears in multiple project directories`);
+				ids.add(header.id);
+				records.push({ header, formatStatus });
+				if (header.parentSession === undefined) continue;
+				const parentKey = encodeSegment(header.parentSession);
+				for (const source of byKey.get(parentKey) ?? []) {
+					if (loaded.has(source)) continue;
+					loaded.add(source);
+					selected.push(source);
+				}
+			}
+		}
+		for (const [id, entry] of pending) {
+			if (!ids.has(id)) records.push({ header: entry.header });
+		}
+		signal?.throwIfAborted();
+		return { records, hasOlder: loaded.size < available.length };
+	}
+	async listArtifacts(signal, selectedGenerations, limit = this.listLimit) {
 		signal?.throwIfAborted();
 		await this.ensureRootEncoding();
 		signal?.throwIfAborted();
-		const generations = await this.listGenerations(signal);
-		const headers = await settleLimited(this.listLimit, generations, async (selected) => {
+		const generations = selectedGenerations ?? await this.listGenerations(signal, limit);
+		const headers = await settleLimited(limit, generations, async (selected) => {
 			signal?.throwIfAborted();
 			try {
 				return {

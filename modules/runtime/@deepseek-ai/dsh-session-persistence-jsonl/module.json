@@ -44,7 +44,7 @@
   },
   "overlays": {
     "lib/index.js": {
-      "sha256": "1ece400e3b6acc39b0b037b0251a0c15970de710d8418388c30a7630d64c963c",
+      "sha256": "d40eb00504b9382fdc6df7af59d0db257a2373c35db2e5ee7515596267c1e47e",
       "sourceSha256": "69efef5f84dddf947032bc1425067878fa610416c8885acde2ded9b01230c9b7"
     }
   },

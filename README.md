@@ -6,9 +6,11 @@
 
 GitHub Actions 在 Windows 生成锁定版本的运行时，校验各模块，运行单元测试和 Playwright，再为 `main` 的成功推送发布 `desktop-release`。测试使用合成会话和真实 Harness WebUI。生产验收使用台式机上已有的 GTEP 历史，结果保存在本机。
 
-台式机的 `DSH GitHub CD` 计划任务每五分钟检查一次最新的 `main`。部署脚本通过 GitHub CLI 核对提交和工作流结果，只读取该构建的发布包。文件更新前先在独立目录用本机保留的生产会话副本验证侧栏和 GTEP，同时检查活动会话并备份旧文件。发布后从生产 WebUI 点开 GTEP，向前加载三页，检查 Markdown、表格、代码块、工具调用和 256 MiB 上限。验收失败时恢复文件、启动旧版并检查历史读取。相同文件的初始基线只检查生产分页接口和回放上限。
+台式机的 `DSH GitHub CD` 计划任务每五分钟检查一次最新的 `main`。部署脚本通过 GitHub CLI 核对提交和工作流结果，只读取该构建的发布包。文件更新前，`ops/profile-rehearsal.py` 在独立目录装配生产插件及兼容性配置，以生产会话副本验收。模型与外部入口置于测试配置。Playwright 要求最近会话请求在 12 秒内返回，并从侧栏打开 GTEP 后向前加载三页。未索引的超限会话必须触发 256 MiB 回放上限。
 
-生产回执和备份位于 `E:/DeepSeekHarness-3199/operations/github-cd/`。修改模块时更新对应 `module.json` 中的 `overlays` 校验值。更换 npm 包版本、迁移配置或移除已管理的文件需要显式调整版本和迁移规则。已回滚的侧栏候选补丁可单独做好回归之后通过 PR 提交。
+部署前再次检查活动会话并备份旧文件。生产 WebUI 复测最近会话、Markdown、表格、代码块、工具调用和历史分页。验收失败时恢复文件、启动旧版并验证历史读取。相同文件的基线发布只检查生产分页接口和回放上限。
+
+生产回执、隔离跟踪和备份位于 `E:/DeepSeekHarness-3199/operations/github-cd/`。修改模块时更新对应 `module.json` 中的 `overlays` 校验值。更换 npm 包版本、迁移配置或移除已管理的文件需要显式调整版本和迁移规则。
 
 GitHub Actions 无法分配 runner 时，仓库所有者可以在台式机运行 `ops/local-release.ps1`。它校验本地提交和 GitHub 的 `main` 一致，执行相同的测试，发布私有 Release 并写入提交状态。部署任务同时核对状态发布者、标签提交和发布包内容。该备用方式需要在本机启动验证。
 
