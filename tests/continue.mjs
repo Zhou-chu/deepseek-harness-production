@@ -39,7 +39,19 @@ async function dismissPreview(page, expect) {
 
 async function openArchive(page, expect, sid) {
   const row = page.locator(`[data-row-key="session:${sid}"]`)
-  await row.waitFor({ state: 'visible', timeout: 60000 })
+  await expect.poll(async () => {
+    if (await row.isVisible()) return true
+    await page.evaluate(() => {
+      const groups = [...document.querySelectorAll('[data-row-key^="workspace:"]')]
+      const candidates = groups.filter(node => /gtep/i.test(node.innerText + node.dataset.rowKey))
+      for (const group of candidates.length ? candidates : groups) {
+        if (group.getAttribute('aria-expanded') === 'false') group.click()
+        else [...document.querySelectorAll('button[data-row-key^="overflow:"][aria-expanded="false"]')]
+          .find(node => node.dataset.rowKey === 'overflow:' + group.dataset.rowKey.slice('workspace:'.length))?.click()
+      }
+    })
+    return false
+  }, { timeout: 60000, message: 'archive row is available in the sidebar' }).toBe(true)
   await row.click()
   await expect(row).toHaveAttribute('aria-selected', 'true', { timeout: 15000 })
   await page.locator('[data-chat-flow]').first().waitFor({ timeout: 60000 })
