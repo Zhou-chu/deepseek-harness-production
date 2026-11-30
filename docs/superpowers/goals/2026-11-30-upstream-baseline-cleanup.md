@@ -52,3 +52,17 @@ Build a sterile upstream DSH baseline for the exact production version, reproduc
 - Cleanup performed: removed the stale 147,409-byte `index.js.replay-budget-next`, stopped the three isolated baseline servers and 256 stale headless Edge processes, documented the runtime/profile inventory in `docs/audits/2026-11-30-local-customization-inventory.md`.
 - `DSH GitHub CD` is enabled and idempotent at the current main build; the receipt `attemptedRun` is the successful main run `46297018920`.
 - Remaining cleanup: back up the full desktop plugin directory, reduce/verify profile dependencies (`@liustack/modlens`, old `packages/` backups), and consolidate the two native-history mechanisms. These are follow-up PRs; the production GTEP fix is complete.
+
+## UI continuation follow-up (2026-11-30)
+
+The backend fork/continuation alone did not give users a path out of the read-only archive. Browser acceptance found that `session/prompt` returned `ARCHIVE_READ_ONLY` with `details.action=fork`, but the header, session menu, and error toast had no Fork/Continue entry. The fix adds a packaged web-frontend overlay, `dist/gtep-continue.js`, loaded by `dist/index.html`:
+
+- The archive header gains `在新会话继续` as the primary entry. The read-only error toast also gets the same action, and a persistent fallback banner appears because the stock toast is short-lived and `pointer-events: none`.
+- Clicking the entry calls `session/fork`, then moves the user to the new session without starting a model turn. The UI stores the draft under the child session, moves `dsh.sessions.current`, reloads directly into the child, and restores the draft for the user to send.
+- A failed fork keeps the archive, its draft, and the button available with a retry action. A successful continuation hides the entry, clears the pending marker, and leaves the original archive untouched.
+- The backend fork now creates the child in the archive's existing workspace (so the sidebar lists it), renames it, and appends the bounded handoff as a `developer/message` at `turn: 1, step: 1` instead of auto-starting a turn.
+- Verification: local Playwright covered direct header continuation, send-blocked toast/banner continuation, failure/retry, draft-restored-exactly-once, prompt acceptance, and hiding the entry on normal sessions. `ops/isolated-continue.mjs` runs the same four scenarios inside the deployment qualification rehearsal, and `tests/browser.mjs` now asserts the entry is present on the archive.
+
+History first-paint timing and archive continuation are separate acceptance results; the continuation work does not change the 256 MiB replay guard.
+
+Deployment qualification also needed its fixture back: the configured `fixtureHome` path had disappeared during cleanup. It was recreated at `E:\dsh-fixture-20261130\home` from the 303 MiB source session, a one-workspace `workspace.json`, and a junction to the hot archive; `desktop.json` now points at it. The fixture is outside the live home and is not used by the production service.

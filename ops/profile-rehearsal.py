@@ -307,6 +307,19 @@ def main():
                 (out / 'browser-concurrent.json').write_text(json.dumps([json.loads(row[1]) for row in results], indent=2), encoding='utf-8')
             print(results[0][1].decode(), flush=True)
             (out / 'browser.json').write_text(json.dumps(browser, indent=2), encoding='utf-8')
+            command = [NODE, 'ops/isolated-continue.mjs', str(port), str(log), target]
+            continued = subprocess.run(command, cwd=ROOT, capture_output=True, timeout=300,
+                creationflags=subprocess.CREATE_NO_WINDOW)
+            (out / 'continue.out.log').write_bytes(continued.stdout)
+            (out / 'continue.err.log').write_bytes(continued.stderr)
+            if continued.returncode:
+                raise RuntimeError('Isolated continuation acceptance failed')
+            try:
+                proof['continue'] = json.loads(continued.stdout)
+            except json.JSONDecodeError as error:
+                raise RuntimeError('Isolated continuation returned invalid evidence') from error
+            (out / 'continue.json').write_text(json.dumps(proof['continue'], indent=2), encoding='utf-8')
+            print(continued.stdout.decode(), flush=True)
         recent = http_check(port, token, None if args.full else 'sidebar:recent', 30)
         (out / 'list.json').write_text(json.dumps(recent, indent=2), encoding='utf-8')
         print(json.dumps(recent), flush=True)
