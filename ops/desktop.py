@@ -343,7 +343,7 @@ def poll():
     if previous.get('attemptedRun') == run_id:
         return previous
     with tempfile.TemporaryDirectory(prefix='dsh-release-') as temp:
-        run(*download, '--dir', temp)
+        run(*download, '--dir', temp, timeout=600)
         plans = load(Path(temp) / 'desktop.zip', commit, previous.get('managedFiles', {}))
         if api('git/ref/heads/main')['object']['sha'] != commit:
             return {'phase': 'awaiting-current-main-checks'}
