@@ -72,4 +72,4 @@ Deployment qualification also needed its fixture back: the configured `fixtureHo
 - Production Playwright (real Edge): header continuation created session-34321cb8-6f4c-4b9d-9091-625f954ac15f, restored the draft exactly once, and the continuation prompt was accepted; no page error.
 - Controller production acceptance opened the archive in 2.3s and paged four history pages; a warm recheck measured sidebar 5.54s / open 2.17s. The cold controller sidebar measurement was 33.9s and remains a separate history-startup item.
 - Controller hardening follow-ups: #14 artifact-download timeout, #15 warmup/settle/failure-log preservation plus continuation installer files, #16 BOM-safe settings, #17 fixture-local over-budget manifest.
-- Issue #5 stays open until dot explicitly confirms the production evidence.
+- `dot` has no objection to the acceptance direction; Issue #5 remains open pending 周楚's formal closure decision.
