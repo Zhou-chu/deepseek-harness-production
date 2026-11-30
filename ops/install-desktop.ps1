@@ -34,7 +34,8 @@ $fixture = if ($previous -and $previous.fixtureHome -and (Test-Path -LiteralPath
     Join-Path (Split-Path $root -Parent) 'dsh-sidebar-real-20261129/home'
 }
 $allowLocal = if ($previous) { [bool]$previous.allowVerifiedLocalReleases } else { $true }
-@{gtepArchive=$Archive;tools=$tools;fixtureHome=$fixture;allowVerifiedLocalReleases=$allowLocal} | ConvertTo-Json -Depth 3 | Set-Content -LiteralPath "$base/desktop.json" -Encoding utf8
+$settingsJson = @{gtepArchive=$Archive;tools=$tools;fixtureHome=$fixture;allowVerifiedLocalReleases=$allowLocal} | ConvertTo-Json -Depth 3
+[IO.File]::WriteAllText("$base/desktop.json", $settingsJson + "`n", (New-Object System.Text.UTF8Encoding($false)))
 & npm.cmd ci --prefix $control --ignore-scripts --no-audit --no-fund
 if ($LASTEXITCODE -ne 0) { throw 'Installing desktop controller dependencies failed' }
 & $python -c 'import yaml'
