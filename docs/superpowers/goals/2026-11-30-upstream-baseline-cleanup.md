@@ -66,3 +66,10 @@ The backend fork/continuation alone did not give users a path out of the read-on
 History first-paint timing and archive continuation are separate acceptance results; the continuation work does not change the 256 MiB replay guard.
 
 Deployment qualification also needed its fixture back: the configured `fixtureHome` path had disappeared during cleanup. It was recreated at `E:\dsh-fixture-20261130\home` from the 303 MiB source session, a one-workspace `workspace.json`, a junction to the hot archive, and the 212 MB `session-14e859fc` source so the 256 MiB replay refusal is still exercised; `desktop.json` now points at it. The fixture is outside the live home and is not used by the production service. The small fixture has fewer sessions than one sidebar page, so the fast rehearsal accepts `hasOlder=false` while still enforcing the recent-list latency bound; the production probe keeps the full-list check.
+## UI continuation production result (2026-11-30)
+
+- PR #13 merged; production deploy commit 8743038 with phase=deployed, 3 managed files, service PID 64608.
+- Production Playwright (real Edge): header continuation created session-34321cb8-6f4c-4b9d-9091-625f954ac15f, restored the draft exactly once, and the continuation prompt was accepted; no page error.
+- Controller production acceptance opened the archive in 2.3s and paged four history pages; a warm recheck measured sidebar 5.54s / open 2.17s. The cold controller sidebar measurement was 33.9s and remains a separate history-startup item.
+- Controller hardening follow-ups: #14 artifact-download timeout, #15 warmup/settle/failure-log preservation plus continuation installer files, #16 BOM-safe settings, #17 fixture-local over-budget manifest.
+- Issue #5 stays open until dot explicitly confirms the production evidence.
