@@ -8,6 +8,7 @@ import re
 import shutil
 import socket
 import subprocess
+import sys
 import threading
 import time
 import urllib.request
@@ -18,6 +19,8 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = Path('E:/DeepSeekHarness-3199')
+sys.stdout.reconfigure(encoding='utf-8')
+sys.stderr.reconfigure(encoding='utf-8')
 PROFILE = BASE / 'source/home/profiles/web'
 NODE = 'C:/Program Files/nodejs/node.exe'
 TOKEN = re.compile(rb'https?://[^\s/]+/\?token=([A-Za-z0-9_-]+)')

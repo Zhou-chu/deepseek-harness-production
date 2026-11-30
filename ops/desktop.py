@@ -185,7 +185,7 @@ def qualify_isolated(plans, *, concurrent_readers=1):
             result = run(python, 'ops/profile-rehearsal.py', str(stage), str(runtime), str(index),
                 '--require-fast', '--browser', '--check-over-budget', '--check-plugin-inventory',
                 '--concurrent-readers', str(concurrent_readers), timeout=420)
-            return json.loads(result.decode().splitlines()[-1])
+            return json.loads(result.decode('utf-8', errors='replace').splitlines()[-1])
         except subprocess.CalledProcessError as error:
             rehearsal_error = error
             raise
