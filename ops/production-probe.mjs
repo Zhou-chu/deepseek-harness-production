@@ -13,9 +13,10 @@ process.on('uncaughtExceptionMonitor', error => {
     code: identifier(error?.code), cause: identifier(error?.cause?.code) }))
 })
 const origin = 'http://127.0.0.1:3199'
-const settings = JSON.parse(await readFile(join(base, 'operations/github-cd/desktop.json'), 'utf8'))
+const readJson = async path => JSON.parse((await readFile(path, 'utf8')).replace(/^\uFEFF/, ''))
+const settings = await readJson(join(base, 'operations/github-cd/desktop.json'))
 if (!/^source\/home\/\.native-history\/[a-zA-Z0-9_-]+$/.test(settings.gtepArchive)) throw new Error('Invalid production archive location')
-const archive = JSON.parse(await readFile(join(base, settings.gtepArchive, 'manifest.json'), 'utf8'))
+const archive = await readJson(join(base, settings.gtepArchive, 'manifest.json'))
 const sid = archive.id
 const dispatchPath = join(base, 'service-dispatch.json')
 const dispatch = JSON.parse((await readFile(dispatchPath, 'utf8')).replace(/^\uFEFF/, ''))
