@@ -131,6 +131,8 @@ export async function inspectHistory({ origin, token, sid, requireRecent, edge =
     step('open-gtep-first-render')
     await seats.first().waitFor({ timeout: 25000, state: 'attached' })
     const openMs = Math.round(performance.now() - clicked)
+    step('archive-continue-entry')
+    await expect(page.locator('#gtep-continue-button')).toBeVisible({ timeout: 15000 })
     const snapshots = []
     async function snapshot() {
       return { nodes: await seats.count(), markdown: await flow.locator('strong,em,blockquote,h1,h2,h3').count(),

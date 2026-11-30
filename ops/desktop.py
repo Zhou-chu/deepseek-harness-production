@@ -185,7 +185,7 @@ def qualify_isolated(plans, *, concurrent_readers=1):
             result = run(python, 'ops/profile-rehearsal.py', str(stage), str(runtime), str(index),
                 '--require-fast', '--browser', '--check-over-budget', '--check-plugin-inventory',
                 '--concurrent-readers', str(concurrent_readers), timeout=420)
-            return json.loads(result.decode().splitlines()[-1])
+            return json.loads(result.decode('utf-8', errors='replace').splitlines()[-1])
         except subprocess.CalledProcessError as error:
             rehearsal_error = error
             raise
@@ -194,7 +194,8 @@ def qualify_isolated(plans, *, concurrent_readers=1):
             if latest is not None:
                 saved = OPS / 'preflight-logs' / latest.name
                 saved.mkdir(parents=True, exist_ok=True)
-                for name in ('runtime.err.log', 'browser.err.log', 'browser-1.err.log', 'browser-concurrent.json', 'list.json', 'browser.json', 'verified.json'):
+                for name in ('runtime.err.log', 'browser.err.log', 'browser-1.err.log', 'browser-concurrent.json',
+                        'continue.out.log', 'continue.err.log', 'continue.json', 'list.json', 'browser.json', 'verified.json'):
                     if (latest / name).is_file(): shutil.copyfile(latest / name, saved / name)
                 if rehearsal_error is not None:
                     (saved / 'rehearsal.out.log').write_bytes(rehearsal_error.stdout or b'')

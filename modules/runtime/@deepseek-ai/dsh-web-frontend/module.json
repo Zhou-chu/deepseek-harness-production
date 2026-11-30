@@ -69,12 +69,17 @@
     "src/main.ts": "fde2d8134e55b2f463c19453e255bb64fda2e46380ff405b6a6d27f1398e208c",
     "src/node-module-stub.ts": "cf0eac2a050ca8392fab190a648f5b0c359a3b2aa5b819ec26e901900c4a532e",
     "src/preview.ts": "6fb2d673b3e66b280d3e6f3d678e65545ccce02fd2672a5acdf8e4f3c3543c31",
-    "src/vite-env.d.ts": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5"
+    "src/vite-env.d.ts": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5",
+    "dist/gtep-continue.js": "5954afdbb07a0a9fa00437e1ed87d0262a49c8937be6e7737989f54adfcf5240"
   },
   "overlays": {
     "dist/index.html": {
-      "sha256": "717ebd965d73f8d6df680e5172f17c8294f2aaa4b11708fc23a21a314eb6b99e",
+      "sha256": "0bf115816179c0558fea8faa661d278bb63875d7ffa0b37a28319c4fa692be76",
       "sourceSha256": "271698ef62d4cc9a10a5f0aa28d0f4f6cd5e16fe04734908c3eab477a8da0ec1"
+    },
+    "dist/gtep-continue.js": {
+      "sha256": "5954afdbb07a0a9fa00437e1ed87d0262a49c8937be6e7737989f54adfcf5240",
+      "sourceSha256": null
     }
   },
   "package": "@deepseek-ai/dsh-web-frontend",

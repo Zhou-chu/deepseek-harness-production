@@ -1,12 +1,11 @@
-import { randomUUID } from 'node:crypto';
 import { RemoteError } from 'file:///E:/DeepSeekHarness-3199/runtime/0.2.2-rc.5/node_modules/@deepseek-ai/dsh-typert-protocol/lib/index.js';
-import { createUserMessage } from 'file:///E:/DeepSeekHarness-3199/runtime/0.2.2-rc.5/node_modules/@deepseek-ai/dsh-llm/lib/index.js';
+import { createDeveloperMessage } from 'file:///E:/DeepSeekHarness-3199/runtime/0.2.2-rc.5/node_modules/@deepseek-ai/dsh-llm/lib/index.js';
 import { handoffText } from './archive-handoff.mjs';
 import { readNativeArchive } from './archive-reader.mjs';
 import { targetId } from './archive-target.mjs';
 
 export const name = 'gtep-native-history';
-export const inject = ['sessionController', 'sessions', 'agents'];
+export const inject = ['sessionController', 'sessions', 'agents', 'workspaceRegistry'];
 
 const original = Symbol.for('cordis.original');
 function archiveAddress(address) {
@@ -91,16 +90,31 @@ async function continueArchive(ctx, controller, sessionAgents, signal) {
     address: { kind: 'session', sessionId: targetId },
     maxMessages: 40,
   }), signal);
+  const workspace = ctx.workspaceRegistry.list().find(candidate => candidate.sessionIds.includes(targetId))
+    ?? (archive.header.cwd === undefined
+      ? undefined
+      : await ctx.workspaceRegistry.resolveByPath(archive.header.cwd).catch(() => undefined));
   const created = await controller.create({
-    cwd: archive.header.cwd,
+    ...(workspace === undefined
+      ? (archive.header.cwd === undefined ? {} : { cwd: archive.header.cwd })
+      : { workspaceId: workspace.id }),
     ...(archive.header.agentPreset === undefined ? {} : { agentPreset: archive.header.agentPreset }),
   });
   const resolved = ctx.agents.get(created.sessionId) ?? (await sessionAgents.resolveAgent(created.sessionId)).agent;
   if (resolved === undefined) throw new RemoteError('gateway/internal', 'The continuation session has no agent', {});
-  resolved.followup(createUserMessage({
-    content: [{ type: 'text', text: handoffText(archive.page.records.map(row => row.event)) }],
-    source: { kind: 'user', rpcId: `archive-continue-${randomUUID()}` },
-  }));
+  try {
+    await controller.rename({ sessionId: created.sessionId, title: '快速交付会话（继续）' });
+  } catch {
+    // The title service is optional; the continuation still works without it.
+  }
+  resolved.session.append('developer/message', {
+    turn: 1,
+    step: 1,
+    message: createDeveloperMessage({
+      source: { kind: 'system-prompt' },
+      content: [{ type: 'text', text: handoffText(archive.page.records.map(row => row.event)) }],
+    }),
+  }, { surfaceOp: 'append' });
   return { sessionId: created.sessionId };
 }
 

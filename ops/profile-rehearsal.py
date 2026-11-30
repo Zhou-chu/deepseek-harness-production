@@ -8,6 +8,7 @@ import re
 import shutil
 import socket
 import subprocess
+import sys
 import threading
 import time
 import urllib.request
@@ -18,6 +19,8 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = Path('E:/DeepSeekHarness-3199')
+sys.stdout.reconfigure(encoding='utf-8')
+sys.stderr.reconfigure(encoding='utf-8')
 PROFILE = BASE / 'source/home/profiles/web'
 NODE = 'C:/Program Files/nodejs/node.exe'
 TOKEN = re.compile(rb'https?://[^\s/]+/\?token=([A-Za-z0-9_-]+)')
@@ -307,12 +310,26 @@ def main():
                 (out / 'browser-concurrent.json').write_text(json.dumps([json.loads(row[1]) for row in results], indent=2), encoding='utf-8')
             print(results[0][1].decode(), flush=True)
             (out / 'browser.json').write_text(json.dumps(browser, indent=2), encoding='utf-8')
+            command = [NODE, 'ops/isolated-continue.mjs', str(port), str(log), target]
+            continued = subprocess.run(command, cwd=ROOT, capture_output=True, timeout=300,
+                creationflags=subprocess.CREATE_NO_WINDOW)
+            (out / 'continue.out.log').write_bytes(continued.stdout)
+            (out / 'continue.err.log').write_bytes(continued.stderr)
+            if continued.returncode:
+                raise RuntimeError('Isolated continuation acceptance failed')
+            try:
+                proof['continue'] = json.loads(continued.stdout)
+            except json.JSONDecodeError as error:
+                raise RuntimeError('Isolated continuation returned invalid evidence') from error
+            (out / 'continue.json').write_text(json.dumps(proof['continue'], indent=2), encoding='utf-8')
+            print(continued.stdout.decode(), flush=True)
         recent = http_check(port, token, None if args.full else 'sidebar:recent', 30)
         (out / 'list.json').write_text(json.dumps(recent, indent=2), encoding='utf-8')
         print(json.dumps(recent), flush=True)
         proof.update(recent)
         if args.require_fast:
-            assert recent.get('ok') and recent.get('hasOlder') and recent['ms'] < 12000
+            assert recent.get('ok') and recent['ms'] < 12000
+            assert recent.get('hasOlder') or recent.get('rows', 0) < 64, recent
         if args.check_plugin_inventory:
             proof['pluginInventory'] = check_plugin_inventory(port, token)
             print(json.dumps(proof['pluginInventory']), flush=True)
@@ -329,7 +346,7 @@ def main():
         proof['replayLimitMiB'] = 256
         if args.check_over_budget:
             candidates = sorted((BASE / 'source/home/.native-history').glob('gtep-2*/manifest.json'))
-            other = next(json.loads(item.read_text(encoding='utf8'))['id'] for item in candidates)
+            other = next(json.loads(item.read_text(encoding='utf-8-sig'))['id'] for item in candidates)
             assert other != target and next((home / 'sessions').glob(f'*/{other}/session.v4.jsonl.zstd'))
             refusal, ms = http_rpc(port, token, 'session/page', {'request': {
                 'address': {'kind': 'session', 'sessionId': other}, 'maxMessages': 50}}, 40)
