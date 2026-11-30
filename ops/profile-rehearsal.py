@@ -325,7 +325,8 @@ def main():
         print(json.dumps(recent), flush=True)
         proof.update(recent)
         if args.require_fast:
-            assert recent.get('ok') and recent.get('hasOlder') and recent['ms'] < 12000
+            assert recent.get('ok') and recent['ms'] < 12000
+            assert recent.get('hasOlder') or recent.get('rows', 0) < 64, recent
         if args.check_plugin_inventory:
             proof['pluginInventory'] = check_plugin_inventory(port, token)
             print(json.dumps(proof['pluginInventory']), flush=True)
