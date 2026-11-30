@@ -345,8 +345,8 @@ def main():
         assert guard.read_bytes().count(b'const SESSION_REPLAY_MAX_BYTES = 256 * 1024 * 1024;') == 1
         proof['replayLimitMiB'] = 256
         if args.check_over_budget:
-            candidates = sorted((BASE / 'source/home/.native-history').glob('gtep-2*/manifest.json'))
-            other = next(json.loads(item.read_text(encoding='utf-8-sig'))['id'] for item in candidates)
+            candidates = sorted((archive.parent.parent).glob('gtep-*/manifest.json'))
+            other = next(json.loads(item.read_text(encoding='utf-8-sig'))['id'] for item in candidates if item != archive)
             assert other != target and next((home / 'sessions').glob(f'*/{other}/session.v4.jsonl.zstd'))
             refusal, ms = http_rpc(port, token, 'session/page', {'request': {
                 'address': {'kind': 'session', 'sessionId': other}, 'maxMessages': 50}}, 40)
