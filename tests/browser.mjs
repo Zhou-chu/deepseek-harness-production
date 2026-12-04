@@ -1,6 +1,6 @@
 import { request, chromium } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
-import { requestMetrics } from './request-metrics.mjs'
+import { historyRequestSummary, requestMetrics } from './request-metrics.mjs'
 
 export const fixtureId = 'session-00000000-0000-4000-8000-000000000041'
 
@@ -10,7 +10,7 @@ export async function launchToken(log) {
   return [...text.matchAll(/https?:\/\/[^\s/]+\/\?token=([A-Za-z0-9_-]+)/g)].at(-1)?.[1]
 }
 
-export async function inspectHistory({ origin, token, sid, requireRecent, edge = false, step = () => {} }, expect) {
+export async function inspectHistory({ origin, token, sid, requireRecent, edge = false, step = () => {}, onDiagnostic = () => {} }, expect) {
   step('browser-authentication')
   const auth = await request.newContext({ baseURL: origin })
   let browser
@@ -129,7 +129,14 @@ export async function inspectHistory({ origin, token, sid, requireRecent, edge =
     const flow = page.locator('[data-chat-flow]')
     const seats = flow.locator('[data-chat-node-key]')
     step('open-gtep-first-render')
-    await seats.first().waitFor({ timeout: 25000, state: 'attached' })
+    try {
+      await seats.first().waitFor({ timeout: 25000, state: 'attached' })
+    } catch (error) {
+      const now = performance.now()
+      onDiagnostic({ phase: 'open-gtep-first-render', sidebarMs, elapsedMs: Math.round(now - clicked),
+        requests: historyRequestSummary(pageRequests.values(), now), network: metrics.snapshot(now), rpcFamilies: metrics.snapshotFamilies(now) })
+      throw error
+    }
     const openMs = Math.round(performance.now() - clicked)
     step('archive-continue-entry')
     await expect(page.locator('#gtep-continue-button')).toBeVisible({ timeout: 15000 })
